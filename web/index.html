@@ -92,7 +92,7 @@ html[lang=ja] .choice,html[lang=ja] .rule,html[lang=ja] .word,html[lang=ja] .slo
 .go:disabled{opacity:.3}
 .ghost2{min-height:54px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-weight:700;padding:0 18px}
 .ghost2.wide{flex:1} .center{display:flex;align-items:center;justify-content:center}
-.sheet{position:relative;flex:none;margin:0 calc(-16px - env(safe-area-inset-right)) calc(-12px - env(safe-area-inset-bottom)) calc(-16px - env(safe-area-inset-left));background:var(--card);border-top:2px solid var(--ink);border-radius:20px 20px 0 0;padding:14px 20px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.12);z-index:5}
+.sheet{position:relative;flex:none;padding:14px 4px 4px;border-top:1.5px dashed var(--line);display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center;z-index:5}   /* 下から出るモーダルではなく、ノートのその場に書き込まれる */
 .sheet strong{font-weight:800;font-size:1.7rem;color:var(--red);line-height:1.1}
 .sheet strong.plainh{color:var(--ink);font-size:1.3rem}
 .sheet p{margin:0;font-size:.92rem}
@@ -156,8 +156,9 @@ html[lang=es] .choice,html[lang=pt] .choice{font-size:.9rem}
 @media (max-height:640px){html.large{font-size:18.5px}}
 @media (max-height:600px){html{font-size:15.5px}html.large{font-size:17px}.word,.slot{min-height:40px}.settings label{margin:5px 0 4px}.choice{min-height:40px}header{min-height:42px}.go,.ghost2{min-height:44px}}
 @media (orientation:landscape) and (max-height:500px){html,html.large{font-size:13px}.choice,.word,.slot{min-height:34px}.go,.ghost2{min-height:38px}.opt{min-height:40px}header{min-height:36px}.big{min-height:46px}.logo{font-size:2rem}.home{padding-top:8px}}
-@media (prefers-reduced-motion:no-preference){.eq.ok .mk{animation:pop .3s ease-out both}.eq.ok:nth-child(2) .mk{animation-delay:.08s}.eq.ok:nth-child(3) .mk{animation-delay:.16s}.eq.ok:nth-child(4) .mk{animation-delay:.24s}.sheet{animation:up .22s ease-out}
-.sheet.win{animation:up .22s ease-out .45s both}@keyframes pop{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}@keyframes up{from{transform:translateY(30%)}to{transform:none}}}
+@media (prefers-reduced-motion:no-preference){.eq.ok .mk{animation:pop .3s ease-out both}.eq.ok:nth-child(2) .mk{animation-delay:.08s}.eq.ok:nth-child(3) .mk{animation-delay:.16s}.eq.ok:nth-child(4) .mk{animation-delay:.24s}.sheet{animation:ink .25s ease-out}
+.sheet.win{animation:ink .3s ease-out .45s both}@keyframes pop{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}@keyframes ink{from{opacity:0}to{opacity:1}}
+@keyframes up{from{transform:translateY(30%)}to{transform:none}}}
 </style>
 </head>
 <body>
