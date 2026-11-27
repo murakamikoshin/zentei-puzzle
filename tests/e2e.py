@@ -1,0 +1,242 @@
+"""ブラウザで実際に操作する検査。 使い方: python3 tests/e2e.py  (playwright と Chrome が必要)"""
+import json, sys
+from playwright.sync_api import sync_playwright
+URL = 'file:///home/claude/zentei-app/web/index.html#all'
+fails = []
+def check(name, cond, info=''):
+    print(('ok  ' if cond else 'FAIL'), name, info if not cond else '')
+    if not cond: fails.append(name)
+SCAN = """(()=>{const out=[];const R=e=>e.getBoundingClientRect();
+for(const L of Object.keys(TXT))for(const lg of [false,true]){P.lang=L;P.large=lg;let minS=1;
+ for(let n=1;n<=300;n++)for(const state of ['init','wrong','win']){
+  start('stage',n);const c=V.cur,p=c.p;
+  if(state!=='init'&&p.t==='fill'){c.sel={c:p.ans[0],e:p.ans[1]};}
+  if(state==='wrong'){c.msg=p.eqs?explain(p.eqs[p.eqs.length-1][0],p.t==='fill'?[p.hand.find(h=>h[0]==='c').slice(2),p.hand.find(h=>h[0]==='e').slice(2)]:p.choices[0]):t().firstStep('12+34 → 46',t().rule(2));c.bad={i:0,v:1};}
+  if(state==='win'){c.won=true;V.sheet='win';P.stars[n]=3;}
+  render();delete P.stars[n];
+  const main=document.querySelector('main'),b=document.querySelector('.board'),inner=b.firstElementChild,ask=document.querySelector('.ask'),msg=document.querySelector('.msg'),ans=document.querySelector('.answer'),sheet=document.querySelector('.sheet');
+  const s=parseFloat(b.style.getPropertyValue('--s'));minS=Math.min(minS,s);
+  const bad=[];const ri=R(inner),rb=R(b),ra=R(ask),low=sheet||ans,rm=sheet?R(sheet):R(msg),rn=R(low);
+  if(ri.top<rb.top-1||ri.bottom>rb.bottom+1||ri.left<rb.left-1||ri.right>rb.right+1)bad.push('inner>board');
+  if(ra.bottom>rb.top+1)bad.push('ask/board');if(rb.bottom>rm.top+1)bad.push('board/msg');if(!sheet&&rm.bottom>rn.top+1)bad.push('msg/answer');
+  if(rn.bottom>innerHeight+1||main.scrollHeight>innerHeight+1)bad.push('below screen');
+  if(sheet){const rs=R(sheet);if(rs.top<ri.bottom-1)bad.push('sheet covers eqs');if(rs.top<0)bad.push('sheet too tall');for(const e of sheet.querySelectorAll('p,strong,button')){if(e.scrollWidth>e.clientWidth+1)bad.push('sheet text wide');}}
+  for(const e of document.querySelectorAll('.eq,.word,.slot,.choice,.rule,.opt,.go,.hintb,.back,.where')){const r=R(e);if(r.left<-0.5||r.right>innerWidth+0.5||e.scrollWidth>e.clientWidth+1)bad.push('wide:'+e.className.split(' ')[0]);}
+  for(const e of document.querySelectorAll('.word,.slot,.choice,.rule')){if(e.scrollHeight>e.clientHeight+3)bad.push('tall:'+e.className.split(' ')[0]);}
+  if(s<0.48)bad.push('eq shrunk to '+s.toFixed(2));
+  if(bad.length)out.push(L+(lg?'L':'')+n+' '+state+': '+[...new Set(bad)].join(','));
+ }
+ out.push('minScale '+L+(lg?'L':'')+' '+minS.toFixed(2));
+}P.large=false;P.lang='ja';return out})()"""
+with sync_playwright() as pw:
+    b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    def page(w=375, h=667, **kw):
+        ctx = b.new_context(viewport={'width': w, 'height': h}, locale=kw.get('locale', 'ja-JP'), has_touch=True, offline=kw.get('offline', False), reduced_motion='reduce')
+        pg = ctx.new_page(); pg.errs = []; pg.reqs = []
+        pg.on('pageerror', lambda e: pg.errs.append(str(e))); pg.on('request', lambda r: pg.reqs.append(r.url))
+        pg.goto(URL, wait_until='domcontentloaded'); pg.wait_for_timeout(300); return pg
+    J = lambda pg, s: pg.evaluate(s)
+    def tap(pg, sel, **kw):
+        # 二度押し防止(シート直後0.6秒・問題の始め0.5秒・ヒント0.5秒)はここでは外す。防止そのものは別に検査する
+        pg.evaluate("sheetAt=0;V.readyAt=0;V.hintAt=0"); pg.click(sel, **kw)
+    def solve(pg):
+        p = J(pg, 'V.cur.p')
+        if p['t'] == 'fill':
+            for sel in (f'.word[data-v="c:{p["ans"][0]}"]', f'.word[data-v="e:{p["ans"][1]}"]'):
+                if not pg.locator(sel).is_disabled(): tap(pg, sel)
+            tap(pg, '[data-a=decide]')
+        elif p['t'] == 'pick': tap(pg, f'.choice[data-v="{p["ans"]}"]')
+        else: tap(pg, f'.opt[data-v="{p["ans"]}"]')
+    # 1. 通信なしで即表示
+    pg = page(offline=True)
+    check('通信なしで表示される', J(pg, "!!document.querySelector('.logo')")); check('外部への通信がない', all(u.startswith('file:') or u.startswith('data:') for u in pg.reqs), pg.reqs)
+    # 2. 入口
+    check('初回はステージが主ボタン', J(pg, "document.querySelector('.big.primary').dataset.a") == 'stages')
+    check('初回は今日の1問が押せない', J(pg, "document.querySelector('[data-a=daily]').disabled"))
+    # 3. 最初の3問、まちがい→説明→入り直しても回数が残る
+    tap(pg, '[data-a=stages]'); solve(pg); check('1問目クリアで星3', J(pg, 'P.stars[1]') == 3); tap(pg, '[data-a=next]')
+    tap(pg, '.word[data-v="c:any"]'); tap(pg, '.word[data-v="e:dbl"]'); tap(pg, '[data-a=decide]')
+    check('まちがいの説明が出る', '8' in J(pg, 'V.cur.msg'), J(pg, 'V.cur.msg'))
+    tap(pg, '[data-a=home]'); tap(pg, '[data-a=stages]'); solve(pg); check('入り直しても星は2', J(pg, 'P.stars[2]') == 2)
+    tap(pg, '[data-a=next]'); tap(pg, '.word[data-v="c:same"]'); tap(pg, '.word[data-v="e:dbl"]'); tap(pg, '[data-a=decide]')
+    check('当てはまるが値がちがう説明', J(pg, 'V.cur.msg') != ''); solve(pg)
+    tap(pg, '[data-a=home]'); check('3問クリアで今日の1問が主ボタン', J(pg, "document.querySelector('.big.primary').dataset.a") == 'daily')
+    # 4. 当てはまらない理由の説明
+    J(pg, "start('stage',2);V.cur.sel={c:'same',e:'dbl'};render()")
+    msg = J(pg, "explain([1,3],['same','dbl'])"); check('「〜ではないので」の説明', 'ではないので' in msg, msg)
+    # 5. ヒント: 空振りしない
+    J(pg, "P.hints=5;start('stage',70);render()"); p = J(pg, 'V.cur.p')
+    tap(pg, f'.word[data-v="c:{p["ans"][0]}"]'); tap(pg, '[data-a=hint]')
+    check('正しい条件を置いた後のヒントは効果カードを消す', len(J(pg, 'V.cur.gone')) == 1 and J(pg, 'P.hints') == 4)
+    while J(pg, 'hintOk(V.cur)'): tap(pg, '[data-a=hint]')
+    check('最後のヒントで正解の組になる(ステージ)', J(pg, "V.cur.sel.c===V.cur.p.ans[0]&&V.cur.sel.e===V.cur.p.ans[1]"))
+    h = J(pg, 'P.hints'); tap(pg, '[data-a=hint]'); check('出せるヒントがないときは減らず、理由を出す', J(pg, 'P.hints') == h and J(pg, 'V.cur.msg') != '')
+    J(pg, "P.hints=5;start('stage',1);render()"); tap(pg, '[data-a=hint]'); check('条件カードが1枚だけならヒントは減らない', J(pg, 'P.hints') == 5 and J(pg, "V.cur.sel.c") == 'same')
+    tap(pg, '.slot.full.c'); check('ヒントで入れたカードを押すと理由を出す', J(pg, "V.cur.sel.c") == 'same' and J(pg, 'V.cur.msg') != '')
+    J(pg, "start('stage',2);render()"); tap(pg, '.slot.e'); check('空の枠を押すと案内を出す', J(pg, 'V.cur.msg') != '')
+    # 6. ドラッグ直後でも決定が押せる / 外へドラッグで外れる
+    J(pg, "start('stage',1);render()")
+    def drag(src, dst=None, xy=None):
+        a = pg.locator(src).bounding_box(); pg.mouse.move(a['x'] + a['width'] / 2, a['y'] + a['height'] / 2); pg.mouse.down()
+        if dst: d = pg.locator(dst).bounding_box(); xy = (d['x'] + d['width'] / 2, d['y'] + d['height'] / 2)
+        pg.mouse.move(xy[0], xy[1], steps=5); pg.mouse.up()
+    drag('.word.c', '.slot.c'); drag('.word.e', '.slot.e'); tap(pg, '[data-a=decide]')
+    check('ドラッグ直後に決定が効く', J(pg, 'V.cur.won'))
+    J(pg, "start('stage',1);render()"); drag('.word.c', '.slot.c'); drag('.slot.full.c', xy=(180, 150)); check('枠の外へドラッグで外れる', J(pg, 'V.cur.sel.c') is None)
+    check('ドラッグの影が残らない', J(pg, "document.querySelectorAll('.ghost-card').length") == 0)
+    # 7. エンドレス: まちがえたら止まる、続行は1回
+    J(pg, "for(let n=1;n<=30;n++)P.stars[n]=3;start('endless',0);render()")
+    for _ in range(3): solve(pg); tap(pg, '[data-a=next]')
+    p = J(pg, 'V.cur.p'); n0 = J(pg, 'V.cur.n')
+    J(pg, "sheetAt=0;V.readyAt=0;V.hintAt=0;(()=>{const c=V.cur,p=c.p;const el=p.t==='fill'?null:document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+((p.ans+1)%4)+'\"]');if(el)el.click();else{const cs=p.hand.filter(h=>h[0]==='c'),es=p.hand.filter(h=>h[0]==='e');for(const a of cs)for(const b of es)if(a.slice(2)!==p.ans[0]||b.slice(2)!==p.ans[1]){c.sel={c:a.slice(2),e:b.slice(2)};render();document.querySelector('[data-a=decide]').click();return;}}})()")
+    check('エンドレスはまちがいで終了', J(pg, 'V.cur.over') and J(pg, 'V.sheet') == 'over')
+    J(pg, "sheetAt=0;V.readyAt=0;V.hintAt=0;document.querySelectorAll('.choice,.opt,.word,[data-a=decide],[data-a=hint]').forEach(e=>e.click())")
+    check('終了後は裏のボタンが効かない', J(pg, 'V.cur.n') == n0 and not J(pg, 'V.cur.won'))
+    tap(pg, '[data-a=continue]'); check('続行で同じ連続数から再開', J(pg, 'V.cur.n') == n0 and J(pg, 'V.cur.contUsed') and not J(pg, 'V.cur.over'))
+    # 8. 今日の1問: 解く→入り直すと結果、日付またぎ
+    J(pg, "V.view='home';render()"); tap(pg, '[data-a=daily]'); check('今日の1問はカード形式', J(pg, 'V.cur.p.t') == 'fill'); solve(pg)
+    d = J(pg, 'today()'); check('解いた日が記録される', J(pg, f"P.daily['{d}']") == 1)
+    tap(pg, '[data-a=home]'); tap(pg, '[data-a=daily]'); check('入り直すと結果が出る', J(pg, 'V.cur.won') and J(pg, 'V.sheet') == 'win')
+    J(pg, "delete P.daily[today()];start('daily',0);V.cur.date='2026-01-05';render()"); solve(pg)
+    check('開いた日の問題として記録される', J(pg, "P.daily['2026-01-05']") == 1 and J(pg, f"P.daily['{d}']") is None)
+    txt = J(pg, "(()=>{const c=V.cur;return t().shareText(dailyNo(c.date),'1 + 1 = 4','🟩',1,false,streak())})()"); check('シェア文に式が入る', '1 + 1 = 4' in txt and 'undefined' not in txt, txt)
+    # 9. こわれた保存データでも起動する
+    for bad in ['{bad', 'null', '[1]', '{"stars":null}', '{"daily":null}', '{"lang":"fr"}', '{"stars":{"1":-1,"2":1e9,"x":3}}', '{"hints":"<img src=x onerror=alert(1)>","best":"<b>"}']:
+        pg2 = b.new_context(viewport={'width': 375, 'height': 667}).new_page(); errs = []
+        pg2.on('pageerror', lambda e: errs.append(str(e))); pg2.add_init_script(f"try{{localStorage.setItem('zentei-v2',{json.dumps(bad)})}}catch(e){{}}")
+        pg2.goto(URL, wait_until='domcontentloaded'); pg2.wait_for_timeout(150)
+        ok = pg2.evaluate("!!document.querySelector('.logo')") and not errs
+        if ok: pg2.click('[data-a=list]'); ok = pg2.evaluate("!!document.querySelector('.chrow')") and not errs
+        check('こわれた保存: ' + bad[:24], ok, errs); pg2.close()
+    # 12. エンドレスで終わったあと、ホームの「ステージ」はステージに行く(動画を頼まない)
+    J(pg, "for(let n=1;n<=40;n++)P.stars[n]=3;start('endless',0);V.cur.over=true;V.sheet='over';render();V.view='home';render()")
+    tap(pg, '[data-a=stages]'); check('終了後のステージボタンはステージへ', J(pg, "V.cur.mode") == 'stage' and J(pg, "V.cur.n") == 41)
+    check('JSエラーなし', not pg.errs, pg.errs); pg.close()
+    # 13. アプリ版(ネイティブを模擬): 動画広告・購入・広告中・レビュー依頼
+    pg = page()
+    J(pg, """window.__sent=[];window.webkit={messageHandlers:{native:{postMessage:m=>window.__sent.push(m)}}};P.hints=0;for(let n=1;n<=30;n++)P.stars[n]=3;start('stage',70);render()""")
+    sent = lambda: J(pg, "window.__sent.map(m=>m.type+(m.for?':'+m.for:''))")
+    tap(pg, '[data-a=hint]'); tap(pg, '[data-a=gethint]')
+    check('ヒント補充で動画を頼む', 'rewarded:hint' in sent() and J(pg, 'P.hints') == 0)
+    check('待っている間はボタンが押せない', J(pg, "document.querySelector('[data-a=gethint]').disabled"))
+    J(pg, "window.onNative({type:'rewarded',ok:false,reason:'noad'})")
+    check('在庫がないと知らせる・ヒントは増えない', J(pg, 'P.hints') == 0 and J(pg, 'V.notice') != '' and not J(pg, "document.querySelector('[data-a=gethint]').disabled"))
+    tap(pg, '[data-a=gethint]'); J(pg, "window.onNative({type:'rewarded',ok:true})"); J(pg, "window.onNative({type:'rewarded',ok:true})")
+    check('見終わったらヒント+3(二重の返事は無視)', J(pg, 'P.hints') == 3)
+    J(pg, "sheetAt=0;V.readyAt=0;V.hintAt=0;window.onNative({type:'pause'})"); n0 = len(sent()); J(pg, "sheetAt=0;V.readyAt=0;V.hintAt=0;document.querySelectorAll('[data-a]').forEach(e=>e.click())")
+    check('広告中はタップを無視', len(sent()) == n0 and J(pg, 'V.adOn')); J(pg, "window.onNative({type:'resume'})"); check('広告が閉じたら戻る', not J(pg, 'V.adOn'))
+    J(pg, "V.view='set';render()"); tap(pg, '[data-a=buy]'); tap(pg, '[data-a=buy]', force=True)
+    check('購入は二度送らない', sent().count('purchase') == 1)
+    J(pg, "window.onNative({type:'product',price:'¥480'});window.onNative({type:'purchaseEnd'})")
+    check('値段を表示する', '¥480' in J(pg, "document.querySelector('[data-a=buy]').textContent"))
+    J(pg, "window.onNative({type:'premium',on:true})"); check('購入でヒント使い放題', J(pg, 'P.premium') and '∞' in (J(pg, "start('stage',70);render();document.querySelector('.hintb').textContent")))
+    J(pg, "window.onNative({type:'premium',on:false})"); check('取り消されたら戻る', not J(pg, 'P.premium'))
+    J(pg, "P.asked=[];P.lastAsk=0;for(let n=1;n<=59;n++)P.stars[n]=3;window.__sent=[];start('stage',60);render()")
+    p = J(pg, 'V.cur.p')
+    J(pg, "sheetAt=0;V.readyAt=0;V.hintAt=0;(()=>{const p=V.cur.p;if(p.t==='fill'){V.cur.sel={c:p.ans[0],e:p.ans[1]};render();document.querySelector('[data-a=decide]').click()}else document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+p.ans+'\"]').click()})()")
+    pg.wait_for_timeout(1100); check('章の最後を一発で解くとレビューを頼む', 'review' in sent(), sent())
+    J(pg, "window.__sent=[];P.stars={};for(let n=1;n<=89;n++)P.stars[n]=3;P.lastAsk=Date.now();start('stage',90);render()")
+    J(pg, "sheetAt=0;V.readyAt=0;V.hintAt=0;(()=>{const p=V.cur.p;if(p.t==='fill'){V.cur.sel={c:p.ans[0],e:p.ans[1]};render();document.querySelector('[data-a=decide]').click()}else document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+p.ans+'\"]').click()})()")
+    pg.wait_for_timeout(1100); check('30日以内は頼まない', 'review' not in sent(), sent())
+    # QA追加: 広告中に20秒タイマーが止まり、あとから届いた ok を受け取る
+    J(pg, "P.premium=false;P.hints=0;start('stage',70);V.sheet='nohint';render();window.__sent=[]")
+    tap(pg, '[data-a=gethint]'); J(pg, "window.onNative({type:'pause'})"); pg.wait_for_timeout(100)
+    J(pg, "window.onNative({type:'resume'});window.onNative({type:'rewarded',ok:true})")
+    check('広告中に返事が来てもヒント+3', J(pg, 'P.hints') == 3, J(pg, 'P.hints'))
+    # 同じまちがいを2回決めてもミスは1回
+    J(pg, "P.stars={};for(let n=1;n<=69;n++)P.stars[n]=3;start('stage',70);render()")
+    m = J(pg, """(()=>{const c=V.cur,p=c.p;if(p.t!=='fill')return -1;const cs=p.hand.filter(h=>h[0]==='c').map(h=>h.slice(2)),es=p.hand.filter(h=>h[0]==='e').map(h=>h.slice(2));
+      for(const a of cs)for(const e of es){if(a===p.ans[0]&&e===p.ans[1])continue;c.sel={c:a,e};render();document.querySelector('[data-a=decide]').click();if(!c.won){const m1=c.miss;document.querySelector('[data-a=decide]')&&document.querySelector('[data-a=decide]').click();return [m1,c.miss]}}return -2})()""")
+    check('同じまちがいの再決定はミスに数えない', isinstance(m, list) and m[0] == m[1], m)
+    # ヒントで入れたカードは外せない・入り直しても残る
+    J(pg, "P.premium=true;start('stage',70);render()")
+    if J(pg, "V.cur.p.t") == 'fill':
+        tap(pg, '[data-a=hint]'); lk = J(pg, 'V.cur.lock')
+        J(pg, "sheetAt=0;V.readyAt=0;V.hintAt=0;document.querySelector('[data-a=unslot][data-v=c]').click()")
+        check('ヒントの条件カードは外せない', lk and J(pg, 'V.cur.sel.c') == J(pg, 'V.cur.p.ans[0]'))
+        J(pg, "V.view='home';render();start('stage',70);render()")
+        check('入り直してもヒントが残る', J(pg, 'V.cur.lock') and J(pg, 'V.cur.sel.c') == J(pg, 'V.cur.p.ans[0]'))
+    # アプリ版の設定画面がスクロールなしで収まる
+    for (w, h) in [(320, 568), (375, 667)]:
+        pg.set_viewport_size({'width': w, 'height': h})
+        for L in ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'es', 'pt']:
+            for lg in ['false', 'true']:
+                o = J(pg, f"(()=>{{BGM.ok=true;V.privOpt=true;V.price='US$2.99';P.lang='{L}';P.large={lg};V.view='set';render();const s=document.querySelector('.settings');return s.scrollHeight-s.clientHeight<=4&&![...s.querySelectorAll('button,a,p')].some(e=>e.getBoundingClientRect().right>innerWidth+0.5)}})()")
+                if not o: check(f'アプリ版の設定 {L} {lg} {w}x{h}', False)
+    check('アプリ版の設定が収まる(320/375)', True)
+    pg.set_viewport_size({'width': 375, 'height': 667})
+    # 二度押し: シートが出た直後と、新しい問題の始めは押しても効かない
+    J(pg, "P.premium=false;for(let n=1;n<=209;n++)P.stars[n]=3;start('stage',210);render()")
+    J(pg, "sheetAt=0;V.readyAt=0;V.hintAt=0;(()=>{const p=V.cur.p;V.readyAt=0;if(p.t==='fill'){V.cur.sel={c:p.ans[0],e:p.ans[1]};render();document.querySelector('[data-a=decide]').click()}else document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+p.ans+'\"]').click()})()")
+    pg.click('[data-a=next]'); check('勝った直後の「つぎへ」は効かない', J(pg, 'V.cur.n') == 210)
+    pg.wait_for_timeout(650); pg.click('[data-a=next]'); n1 = J(pg, 'V.cur.n')
+    J(pg, "document.querySelectorAll('.choice,.opt,.word').forEach(e=>e.click())")
+    check('次の問題の始めは押しても効かない', n1 == 211 and J(pg, 'V.cur.tries') == 0 and not J(pg, 'V.cur.won'))
+    J(pg, "sheetAt=0;V.readyAt=0;V.hintAt=0;P.hints=5;start('stage',212);V.readyAt=0;render()"); J(pg, "sheetAt=0;V.readyAt=0;V.hintAt=0;document.querySelector('[data-a=hint]').click();document.querySelector('[data-a=hint]').click()")
+    check('ヒントの二度押しで2個減らない', J(pg, 'P.hints') == 4, J(pg, 'P.hints'))
+    # 全画面広告: 「つぎへ」で区切りを知らせる / 評価を頼んだクリアは広告なし / 3回目の広告のあとだけ買い切りの1行
+    J(pg, "window.__sent=[];P.asked=[];P.lastAsk=0;for(let n=1;n<=59;n++)P.stars[n]=3;delete P.stars[60];start('stage',60);V.readyAt=0;render()")
+    J(pg, "sheetAt=0;V.readyAt=0;V.hintAt=0;(()=>{const p=V.cur.p;if(p.t==='fill'){V.cur.sel={c:p.ans[0],e:p.ans[1]};render();document.querySelector('[data-a=decide]').click()}else document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+p.ans+'\"]').click()})()")
+    check('評価を頼むクリアは cleared に review:true', J(pg, "window.__sent.some(m=>m.type==='cleared'&&m.review===true)"))
+    tap(pg, '[data-a=next]'); check('「つぎへ」で breakpoint を送る', 'breakpoint' in sent())
+    J(pg, "P.ads=2;window.onNative({type:'pause'});window.onNative({type:'resume',interstitial:true});V.cur.won=true;V.sheet='win';render()")
+    check('3回目の全画面広告のあとに買い切りの1行', J(pg, "!!document.querySelector('.promo')"))
+    J(pg, "window.onNative({type:'pause'});window.onNative({type:'resume',interstitial:true});V.promo=false;render()")
+    check('4回目は出ない', J(pg, "!document.querySelector('.promo')"))
+    y0 = J(pg, "(()=>{V.promo=false;render();return document.querySelector('[data-a=next]').getBoundingClientRect().top})()")
+    y1 = J(pg, "(()=>{V.promo=true;render();return document.querySelector('[data-a=next]').getBoundingClientRect().top})()")
+    check('買い切りの案内が出ても「つぎへ」の位置は同じ', abs(y0 - y1) < 1, (y0, y1)); J(pg, "V.promo=false;render()")
+    J(pg, "(()=>{for(let n=1;n<=150;n++)P.stars[n]=3;start('stage',151);let k=151;while(V.cur.p.t!=='calc'){k++;start('stage',k)}V.readyAt=0;render();const p=V.cur.p;document.querySelector('.opt[data-v=\"'+((p.ans+1)%4)+'\"]').click()})()")
+    check('計算問題のまちがいは赤字', J(pg, "!document.querySelector('.msg').classList.contains('info')"))
+    # 広告が閉じても返事が来なければ5秒で戻る
+    J(pg, "P.hints=0;start('stage',70);V.sheet='nohint';render()"); tap(pg, '[data-a=gethint]')
+    J(pg, "window.onNative({type:'pause'});window.onNative({type:'resume'})"); pg.wait_for_timeout(5300)
+    check('返事が来なくても5秒で戻る', not J(pg, 'V.wait') and J(pg, "!document.querySelector('[data-a=gethint]').disabled"))
+    # 保存の控え: localStorage が古い/空なら控えを使う
+    ctx2 = b.new_context(viewport={'width': 375, 'height': 667}); pg3 = ctx2.new_page()
+    pg3.add_init_script("""localStorage.setItem('zentei-v2', JSON.stringify({at:1,stars:{1:3}}));window.__savedState=JSON.stringify({at:5,stars:{1:3,2:3,3:2}});window.webkit={messageHandlers:{native:{postMessage:()=>{}}}}""")
+    pg3.goto(URL, wait_until='domcontentloaded'); check('控えのほうが新しければ控えを使う', J(pg3, 'Object.keys(P.stars).length') == 3)
+    pg3.close(); pg3 = ctx2.new_page(); pg3.add_init_script("""localStorage.setItem('zentei-v2','[]');window.__savedState=JSON.stringify({at:5,stars:{1:3,2:3}})""")
+    pg3.goto(URL, wait_until='domcontentloaded'); check('localStorage が壊れていたら控えを使う', J(pg3, 'Object.keys(P.stars).length') == 2)
+    pg3.close(); pg3 = ctx2.new_page(); pg3.add_init_script("""localStorage.setItem('zentei-v2',JSON.stringify({hs:{s5:{lock:true,e:'constructor'},s6:{e:'__proto__'}}}))""")
+    errs3 = []; pg3.on('pageerror', lambda e: errs3.append(str(e))); pg3.goto(URL, wait_until='domcontentloaded')
+    J(pg3, "start('stage',5);render();start('stage',6);render()"); check('壊れたヒント記録でも開ける', not errs3, errs3); ctx2.close()
+    # 救済は続けて使えない
+    J(pg, "P.daily={};const d=today();P.daily[shift(d,-2)]=0;P.daily[shift(d,-3)]=2;V.view='home';render()")
+    check('救済した日の次の日は救済できない', not J(pg, 'canRepair()'))
+    pg4 = b.new_context(viewport={'width': 375, 'height': 667}).new_page(); pg4.add_init_script("localStorage.setItem('zentei-v2',JSON.stringify({lastAsk:Date.now()+400*864e5}))")
+    pg4.goto(URL, wait_until='domcontentloaded'); check('未来の lastAsk は今に直す', J(pg4, 'P.lastAsk<=Date.now()')); pg4.close()
+    check('JSエラーなし(アプリ版)', not pg.errs, pg.errs); pg.close()
+    # 14. ブラウザ版の制限(#all なし)
+    ctx = b.new_context(viewport={'width': 375, 'height': 667}); pg = ctx.new_page(); pg.goto(URL.replace('#all', ''), wait_until='domcontentloaded'); pg.wait_for_timeout(200)
+    J(pg, "for(let n=1;n<=60;n++)P.stars[n]=3;V.view='home';render()"); tap(pg, '[data-a=stages]')
+    check('ブラウザ版は61問目でアプリへ案内', J(pg, 'V.sheet') == 'getapp')
+    J(pg, "P.hints=0;start('stage',30);render()"); tap(pg, '[data-a=hint]'); check('ブラウザ版はヒント補充なし', J(pg, 'V.sheet') == 'nohint' and J(pg, "!document.querySelector('[data-a=gethint]')"))
+    J(pg, "V.cur.mode='endless';V.cur.over=true;V.sheet='over';render()"); check('ブラウザ版は続行なし', J(pg, "!document.querySelector('[data-a=continue]')"))
+    pg.close()
+    # 言語: 端末の言語で切り替わる / 全言語で全キーが文字列を返す
+    for loc, want in [('ja-JP', 'ja'), ('en-US', 'en'), ('zh-CN', 'zh-Hans'), ('zh-TW', 'zh-Hant'), ('zh-HK', 'zh-Hant'), ('zh-Hans-HK', 'zh-Hans'), ('zh-Hant-TW', 'zh-Hant'), ('ko-KR', 'ko'), ('es-MX', 'es'), ('pt-BR', 'pt'), ('th-TH', 'en')]:
+        pg = page(locale=loc); check(f'端末の言語 {loc} → {want}', J(pg, 'P.lang') == want, J(pg, 'P.lang')); pg.close()
+    pg = page()
+    miss = J(pg, """(()=>{const out=[];for(const L of Object.keys(TXT)){for(const k of Object.keys(TXT.en)){const v=TXT[L][k];if(v===undefined)out.push(L+'.'+k);}
+      for(const side of ['c','e'])for(const k of Object.keys(PH.en[side]))if(typeof PH[L][side][k]!=='string'||!PH[L][side][k])out.push(L+'.'+side+'.'+k);
+      for(const k of Object.keys(TXT.ja.coach))if(!TXT[L].coach[k])out.push(L+'.coach.'+k);}return out})()""")
+    check('全言語で文言が欠けていない', not miss, miss)
+    same = J(pg, """(()=>{const out=[];for(const L of Object.keys(TXT)){if(L==='en')continue;let n=0,tot=0;for(const k of Object.keys(TXT.en)){const a=TXT.en[k],b=TXT[L][k];if(typeof a==='string'&&a.length>3){tot++;if(a===b)n++;}}out.push(L+':'+n+'/'+tot);}return out})()""")
+    print('     英語のまま残っている文言数', same); pg.close()
+    # 10. 英語
+    pg = page(locale='en-US'); check('英語圏では英語になる', J(pg, 'P.lang') == 'en' and J(pg, 'document.title') == '1+1=4: Make the Rule')
+    J(pg, "for(let n=1;n<=300;n++)P.stars[n]=3;"); allt = J(pg, "(()=>{let s='';for(const n of [91,123,160,215]){start('stage',n);render();s+=document.querySelector('main').innerText;V.cur.won=true;V.sheet='win';render();s+=document.querySelector('main').innerText}V.view='home';render();s+=document.querySelector('main').innerText;return s})()")
+    check('英語画面に全角記号がない', not any(ch in allt for ch in '？（）・、。'), [ch for ch in '？（）・、。' if ch in allt]); pg.close()
+    # 11. レイアウト: 全300問 × 状態3 × 言語2 × 文字2 を各画面サイズで
+    for (w, h) in [(320, 568), (360, 640), (375, 667), (390, 844), (430, 932)]:
+        pg = page(w, h); res = J(pg, SCAN); bad = [r for r in res if not r.startswith('minScale')]
+        check(f'レイアウト {w}x{h}', not bad, f'{len(bad)}件 ' + ' | '.join(bad[:6])); print('    ', ' '.join(r for r in res if r.startswith('minScale')))
+        for v in ['home', 'list', 'chap', 'cal', 'set']:
+            for lg in ['false', 'true']:
+              for L in ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'es', 'pt']:
+                o = J(pg, f"(()=>{{P.lang='{L}';P.large={lg};V.view='{v}';V.month=null;render();const m=document.querySelector('main');return m.scrollHeight>innerHeight+1||[...m.querySelectorAll('button,span,strong')].some(e=>{{const r=e.getBoundingClientRect();return r.right>innerWidth+0.5||r.bottom>innerHeight+0.5}})}})()")
+                if o: check(f'  {v} {L} {"大" if lg=="true" else "標準"} {w}x{h}', False)
+        pg.close()
+    b.close()
+print('\n結果:', '全部OK' if not fails else f'{len(fails)}件 失敗'); sys.exit(1 if fails else 0)

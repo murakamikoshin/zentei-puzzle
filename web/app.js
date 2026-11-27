@@ -1,0 +1,641 @@
+// ---- 画面と操作 ----
+const TXT = {
+  ja: {
+    doc: '1+1=4 前提パズル', title: '前提パズル', daily: '今日の1問', stages: 'ステージ', endless: 'エンドレス', list: 'ステージ一覧', cal: 'カレンダー', set: '設定', home: 'ホーム',
+    begin: 'はじめる', notyet: 'まだ解いていない', done: '解いた', streak: n => `連続 ${n}日`, best: n => `ベスト ${n}問`, lockE: '1章をクリアすると遊べる', lockD: 'ステージ3をクリアすると遊べる',
+    stage: n => `ステージ ${n}`, run: n => `エンドレス ${n}問目`, hint: 'ヒント',
+    askPick: 'ぜんぶの式が正しくなる前提は？', askCalc: 'この前提だと、答えは？', askFill: 'カードを入れて、ぜんぶの式を正しくしよう',
+    coach: { 1: '1+1=4 が正しくなる前提を作ろう。青と朱色のカードをタップ', 2: '使わないカードもある。1+3=4 はこわさないように', 3: '入れたカードは、タップすると戻せる', 121: '3つの足し算は、左から2つずつ。途中の答えにも前提を使う', 122: 'まず 1+2 を計算。その答えと 3 で、もう一度' },
+    l2r: '左から2つずつ計算する。途中の答えにも前提を使う', first: '両方当てはまるときは、上の前提を使う', rule: n => `前提${n}`, ruleOne: '前提', cond: 'どんなとき？', eff: 'どうなる？', decide: 'これで決定',
+    wrong: (e, v) => `この前提だと ${e} は ${v} になる`, whyNot: (e, c, v) => `${e} は「${c}」ではないので、ふつうに足して ${v}`, tooBig: e => `この前提だと ${e} は 999 より大きくなる`,
+    wrongCalc: 'ちがう。前提をもう一度読んでみよう', firstStep: (s, by) => `まず ${s}（${by}）。つづきは？`, plain: 'ふつうの足し算',
+    right: '正解', next: 'つぎへ', again: 'もう一度', over: 'おしまい', ran: n => `${n}問 連続で正解`, answerWas: '正解は', cont: '動画を見て続ける', contFree: '1回だけ続ける',
+    share: '結果をシェア', copied: 'コピーした', allDone: '全300ステージをクリア', try: n => `${n}回目で正解`,
+    noHint: 'ヒントがない', getHint: '動画を見てヒントを3個もらう', getHintFree: 'ヒントを3個もらう', close: 'とじる', ch: n => `${n}章`,
+    lang: '言語', size: '文字の大きさ', normal: '標準', large: '大きい', sound: '音', on: 'あり', off: 'なし', premium: '広告なし＋ヒント使い放題', buy: '購入する', restore: '購入を復元', bought: '購入済み',
+    repair: '動画を見て、きのうの連続記録を守る', repairFree: 'きのうの連続記録を守る',
+    shareText: (n, eq, sq, t, h, s) => `1+1=4 前提パズル #${n}\n${eq}\n${sq} ${t}回目で正解${h ? ' 💡' : ''}・🔥${s}日`,
+    week: ['日', '月', '火', '水', '木', '金', '土'], ok: '◯', ng: '✕', q: '？', dot: ' ・ ', paren: s => `（${s}）`, loc: 'ja-JP',
+  },
+  en: {
+    doc: '1+1=4: Make the Rule', title: 'Make the Rule', daily: "Today's puzzle", stages: 'Stages', endless: 'Endless', list: 'All stages', cal: 'Calendar', set: 'Settings', home: 'Home',
+    begin: 'Start', notyet: 'Not solved yet', done: 'Solved', streak: n => `${n}-day streak`, best: n => `Best: ${n}`, lockE: 'Finish Chapter 1 to unlock', lockD: 'Clear Stage 3 to unlock',
+    stage: n => `Stage ${n}`, run: n => `Endless #${n}`, hint: 'Hints',
+    askPick: 'Which rule makes every equation true?', askCalc: "Using this rule, what's the answer?", askFill: 'Place cards to make every equation true',
+    coach: { 1: 'Make a rule where 1+1=4 is true. Tap the blue card, then the orange one', 2: "You won't need every card. Don't break 1+3=4", 3: 'Tap a placed card to take it back', 121: 'With three numbers, go two at a time from the left. The rule also applies to the running answer', 122: 'Do 1+2 first. Then use that answer with 3' },
+    l2r: 'Go left to right, two numbers at a time. Rules also apply to the running answer', first: 'If both rules apply, use Rule 1', rule: n => `Rule ${n}`, ruleOne: 'Rule', cond: 'When?', eff: 'Then what?', decide: 'Check',
+    wrong: (e, v) => `With this rule, ${e} = ${v}`, whyNot: (e, c, v) => `${e} isn't "${c}", so it's regular addition: ${v}`, tooBig: e => `With this rule, ${e} goes over 999`,
+    wrongCalc: 'Not quite. Read the rule again', firstStep: (s, by) => `First, ${s} (${by}). What comes next?`, plain: 'regular addition',
+    right: 'Correct', next: 'Next', again: 'Play again', over: 'Game over', ran: n => `Streak: ${n}`, answerWas: 'The answer was', cont: 'Watch a video to continue', contFree: 'Continue once',
+    share: 'Share result', copied: 'Copied', allDone: 'All 300 stages cleared', try: n => n === 1 ? 'Solved first try' : `Solved in ${n} tries`,
+    noHint: 'No hints left', getHint: 'Watch a video for 3 hints', getHintFree: 'Get 3 hints', close: 'Close', ch: n => `Chapter ${n}`,
+    lang: 'Language', size: 'Text size', normal: 'Normal', large: 'Large', sound: 'Sound', on: 'On', off: 'Off', premium: 'No ads + unlimited hints', buy: 'Buy', restore: 'Restore purchase', bought: 'Purchased',
+    repair: "Watch a video to save yesterday's streak", repairFree: "Save yesterday's streak",
+    shareText: (n, eq, sq, t, h, s) => `1+1=4 #${n}\n${eq}\n${sq}${h ? ' 💡' : ''} · 🔥${s}`,
+    week: ['S', 'M', 'T', 'W', 'T', 'F', 'S'], ok: '✓', ng: '✗', q: '?', dot: ' · ', paren: s => ` (${s})`,
+  },
+};
+// 前提の文は「条件カード + は、 + 効果カード」。カードの文字は置く前も後も変わらない。「|」は改行してよい位置。
+const PH = {
+  ja: {
+    c: { '4': '4が入った|足し算', '0': '0が入った|足し算', same: '同じ数字|どうし', even: '偶数|どうし', odd: '奇数|どうし', big: '左のほうが|大きい足し算', dbl: '片方がもう片方の|2倍の足し算', near: '1ちがいの|数字どうし', sum10: '足して10になる|数字どうし', same3: '同じ数字が3つ|ならぶ足し算', any: 'すべての|足し算' },
+    e: { '4': '足すと|4になる', '0': '足すと|0になる', same: '足すと|左の数になる', even: '足して奇数なら|1ふやす', odd: '足して偶数なら|1ふやす', big: '足すと|大きい方になる', dbl: '足した答えを|2倍にする', mul: '足さずに|かける', x5: '足すと左の数の|5倍になる', plus1: '足した答えを|1ふやす', ten: '足すと|10になる', right: '足すと|右の数になる' },
+    sep: 'は、',
+  },
+  en: {
+    c: { '4': 'Either number is 4', '0': 'Either number is 0', same: 'Both numbers match', even: 'Both numbers are even', odd: 'Both numbers are odd', big: 'Left number is bigger', dbl: 'One is double the other', near: 'Numbers are 1 apart', sum10: 'Numbers add up to 10', same3: 'Three matching numbers in a row', any: 'Any two numbers' },
+    e: { '4': 'the answer is 4', '0': 'the answer is 0', same: 'the answer is the left number', even: 'add, then round up to even', odd: 'add, then round up to odd', big: 'the answer is the bigger number', dbl: 'add, then double', mul: 'multiply instead', x5: 'the answer is 5 × the left number', plus1: 'add, then add 1', ten: 'the answer is 10', right: 'the answer is the right number' },
+    sep: ' → ',
+  },
+};
+// ---- 追加の言語。足りない文言は英語にフォールバックする ----
+const L10N = {
+  'zh-Hans': {
+    t: {
+      doc: '1+1=4：规则你来定', title: '规则你来定', daily: '今日一题', stages: '关卡', endless: '无尽模式', list: '全部关卡', cal: '日历', set: '设置', home: '主页',
+      begin: '开始', notyet: '未解答', done: '已解答', streak: n => `连续${n}天`, best: n => `最高纪录 ${n}题`, lockE: '通关第1章后解锁', lockD: '通过第3关后解锁',
+      stage: n => `第${n}关`, run: n => `无尽 第${n}题`, hint: '提示',
+      askPick: '哪条规则能让所有算式都成立？', askCalc: '按照规则，答案是多少？', askFill: '放入卡片，让所有算式都成立',
+      coach: { 1: '定一条规则，让“1+1=4”成立。先点蓝色卡片，再点橙色卡片', 2: '有些卡片用不上。注意别让 1+3=4 不成立', 3: '点一下已放入的卡片就能拿回来', 121: '三个数相加时，从左边起每次算两个。中间的结果也要套用规则', 122: '先算 1+2，再用得到的结果和 3 计算' },
+      l2r: '从左到右，每次算两个数。中间的结果也要套用规则', first: '两条都符合时，用规则1', rule: n => `规则${n}`, ruleOne: '规则', cond: '什么时候？', eff: '会怎样？', decide: '确定',
+      wrong: (e, v) => `按这条规则，${e} = ${v}`, whyNot: (e, c, v) => `${e} 不符合“${c}”，所以照常相加得 ${v}`, tooBig: e => `按这条规则，${e} 会超过 999`,
+      wrongCalc: '不对哦，再读一遍规则吧', firstStep: (s, by) => `先算 ${s}（${by}）。接下来呢？`, plain: '普通加法',
+      right: '答对了！', next: '下一题', again: '再来一次', over: '游戏结束', ran: n => `连续答对${n}题`, answerWas: '正确答案是', cont: '看视频继续', contFree: '继续挑战（限1次）',
+      share: '分享结果', copied: '已复制', allDone: '300关全部通关', try: n => n === 1 ? '一次就答对' : `第${n}次答对`,
+      noHint: '提示用完了', getHint: '看视频获得3个提示', getHintFree: '获得3个提示', close: '关闭', ch: n => `第${n}章`,
+      lang: '语言', size: '文字大小', normal: '标准', large: '大', sound: '音效', on: '开', off: '关', premium: '去广告＋无限提示', buy: '购买', restore: '恢复购买', bought: '已购买',
+      repair: '看视频保住昨天的连续记录', repairFree: '保住昨天的连续记录',
+      shareText: (n, eq, sq, t, h, s) => `1+1=4：规则你来定 #${n}\n${eq}\n${sq} 第${t}次答对${h ? ' 💡' : ''} · 🔥${s}天`, week: ['日', '一', '二', '三', '四', '五', '六'], q: '？', paren: s => `（${s}）`, loc: 'zh-CN',
+    },
+    p: {
+      c: { '4': '其中一个数是4', '0': '其中一个数是0', same: '两个数相同', even: '两个数都是偶数', odd: '两个数都是奇数', big: '左边的数更大', dbl: '一个数是|另一个的2倍', near: '两个数相差1', sum10: '两个数相加得10', same3: '连续三个相同的数', any: '任意两个数' },
+      e: { '4': '答案是4', '0': '答案是0', same: '答案是左边的数', even: '相加得奇数，|就再加1', odd: '相加得偶数，|就再加1', big: '答案是较大的数', dbl: '相加后再乘以2', mul: '不相加，改为相乘', x5: '答案是|左边数的5倍', plus1: '相加后再加1', ten: '答案是10', right: '答案是右边的数' },
+      sep: ' → ',
+    },
+  },
+  'zh-Hant': {
+    t: {
+      doc: '1+1=4：規則你來定', title: '規則你來定', daily: '今日一題', stages: '關卡', endless: '無盡模式', list: '全部關卡', cal: '日曆', set: '設定', home: '首頁',
+      begin: '開始', notyet: '尚未解答', done: '已解答', streak: n => `連續${n}天`, best: n => `最高紀錄 ${n}題`, lockE: '通關第1章後解鎖', lockD: '通過第3關後解鎖',
+      stage: n => `第${n}關`, run: n => `無盡 第${n}題`, hint: '提示',
+      askPick: '哪條規則能讓所有算式都成立？', askCalc: '照規則來算，答案是多少？', askFill: '放入卡片，讓所有算式都成立',
+      coach: { 1: '訂一條規則，讓「1+1=4」成立。先點藍色卡片，再點橘色卡片', 2: '有些卡片用不到。注意別讓 1+3=4 不成立', 3: '點一下已放入的卡片就能拿回來', 121: '三個數相加時，從左邊起每次算兩個。中間的結果也要套用規則', 122: '先算 1+2，再用得到的結果和 3 計算' },
+      l2r: '從左到右，每次算兩個數。中間的結果也要套用規則', first: '兩條都符合時，用規則1', rule: n => `規則${n}`, ruleOne: '規則', cond: '什麼時候？', eff: '會怎樣？', decide: '確定',
+      wrong: (e, v) => `照這條規則，${e} = ${v}`, whyNot: (e, c, v) => `${e} 不符合「${c}」，所以照常相加得 ${v}`, tooBig: e => `照這條規則，${e} 會超過 999`,
+      wrongCalc: '不對喔，再讀一遍規則吧', firstStep: (s, by) => `先算 ${s}（${by}）。接下來呢？`, plain: '普通加法',
+      right: '答對了！', next: '下一題', again: '再玩一次', over: '遊戲結束', ran: n => `連續答對${n}題`, answerWas: '正確答案是', cont: '看影片繼續', contFree: '繼續挑戰（限1次）',
+      share: '分享結果', copied: '已複製', allDone: '300關全部通關', try: n => n === 1 ? '一次就答對' : `第${n}次答對`,
+      noHint: '提示用完了', getHint: '看影片獲得3個提示', getHintFree: '獲得3個提示', close: '關閉', ch: n => `第${n}章`,
+      lang: '語言', size: '文字大小', normal: '標準', large: '大', sound: '音效', on: '開', off: '關', premium: '移除廣告＋無限提示', buy: '購買', restore: '回復購買', bought: '已購買',
+      repair: '看影片保住昨天的連續紀錄', repairFree: '保住昨天的連續紀錄',
+      shareText: (n, eq, sq, t, h, s) => `1+1=4：規則你來定 #${n}\n${eq}\n${sq} 第${t}次答對${h ? ' 💡' : ''} · 🔥${s}天`, week: ['日', '一', '二', '三', '四', '五', '六'], q: '？', paren: s => `（${s}）`, loc: 'zh-TW',
+    },
+    p: {
+      c: { '4': '其中一個數是4', '0': '其中一個數是0', same: '兩個數相同', even: '兩個數都是偶數', odd: '兩個數都是奇數', big: '左邊的數較大', dbl: '一個數是|另一個的2倍', near: '兩個數相差1', sum10: '兩個數相加得10', same3: '連續三個相同的數', any: '任意兩個數' },
+      e: { '4': '答案是4', '0': '答案是0', same: '答案是左邊的數', even: '相加得奇數，|就再加1', odd: '相加得偶數，|就再加1', big: '答案是較大的數', dbl: '相加後再乘以2', mul: '不相加，改為相乘', x5: '答案是|左邊數的5倍', plus1: '相加後再加1', ten: '答案是10', right: '答案是右邊的數' },
+      sep: ' → ',
+    },
+  },
+  ko: {
+    t: {
+      doc: '1+1=4: 규칙을 만드는 퍼즐', title: '규칙을 만드는 퍼즐', daily: '오늘의 문제', stages: '스테이지', endless: '무한 모드', list: '전체 스테이지', cal: '달력', set: '설정', home: '홈',
+      begin: '시작하기', notyet: '아직 안 풀었어요', done: '풀었어요', streak: n => `${n}일 연속`, best: n => `최고 기록 ${n}문제`, lockE: '1장을 클리어하면 열려요', lockD: '스테이지 3을 클리어하면 열려요',
+      stage: n => `스테이지 ${n}`, run: n => `무한 모드 ${n}번 문제`, hint: '힌트',
+      askPick: '모든 식이 성립하는 규칙은?', askCalc: '이 규칙대로 하면 답은?', askFill: '카드를 넣어 모든 식이 성립하게 만드세요',
+      coach: { 1: '"1+1=4"가 성립하는 규칙을 만들어 보세요. 파란 카드와 주황 카드를 차례로 누르세요', 2: '안 쓰는 카드도 있어요. 1+3=4는 그대로 맞아야 해요', 3: '넣은 카드는 누르면 되돌릴 수 있어요', 121: '수가 세 개면 왼쪽부터 두 수씩 계산해요. 중간에 나온 답에도 규칙을 적용해요', 122: '먼저 1+2를 계산해요. 그 답과 3으로 한 번 더 계산해요' },
+      l2r: '왼쪽부터 두 수씩 계산해요. 중간에 나온 답에도 규칙을 적용해요', first: '두 규칙에 모두 해당하면 규칙 1을 적용해요', rule: n => `규칙 ${n}`, ruleOne: '규칙', cond: '어떤 경우에?', eff: '어떻게 될까요?', decide: '확인',
+      wrong: (e, v) => `이 규칙대로 하면 ${e} = ${v}`, whyNot: (e, c, v) => `${e}: "${c}"에 해당하지 않아서 그냥 더하면 ${v}`, tooBig: e => `이 규칙대로 하면 ${e}의 답이 999를 넘어요`,
+      wrongCalc: '틀렸어요. 규칙을 다시 읽어 보세요', firstStep: (s, by) => `먼저 ${s}(${by}). 다음은?`, plain: '그냥 덧셈',
+      right: '정답', next: '다음', again: '다시 하기', over: '게임 오버', ran: n => `${n}문제 연속 정답`, answerWas: '정답은', cont: '광고 보고 이어하기', contFree: '한 번만 이어하기',
+      share: '결과 공유', copied: '복사했어요', allDone: '스테이지 300개 모두 클리어!', try: n => n === 1 ? '한 번에 정답' : `${n}번 만에 정답`,
+      noHint: '힌트를 다 썼어요', getHint: '광고 보고 힌트 3개 받기', getHintFree: '힌트 3개 받기', close: '닫기', ch: n => `${n}장`,
+      lang: '언어', size: '글자 크기', normal: '보통', large: '크게', sound: '소리', on: '켬', off: '끔', premium: '광고 제거 + 힌트 무제한', buy: '구매하기', restore: '구매 복원', bought: '구매 완료',
+      repair: '광고 보고 어제 끊긴 연속 기록 되살리기', repairFree: '어제 끊긴 연속 기록 되살리기', paren: s => `(${s})`,
+      shareText: (n, eq, sq, t, h, s) => `1+1=4 규칙을 만드는 퍼즐 #${n}\n${eq}\n${sq} ${t}번 만에 정답${h ? ' 💡' : ''} · 🔥${s}일`, week: ['일', '월', '화', '수', '목', '금', '토'], loc: 'ko-KR',
+    },
+    p: {
+      c: { '4': '두 수 중에 4가 있음', '0': '두 수 중에 0이 있음', same: '두 수가 같음', even: '두 수가 모두 짝수', odd: '두 수가 모두 홀수', big: '왼쪽 수가 더 큼', dbl: '한쪽이 다른 쪽의 2배', near: '두 수의 차가 1', sum10: '두 수의 합이 10', same3: '같은 수가 3개 연속', any: '어떤 두 수든' },
+      e: { '4': '답은 4', '0': '답은 0', same: '답은 왼쪽 수', even: '합이 홀수면 1을 더함', odd: '합이 짝수면 1을 더함', big: '답은 둘 중 큰 수', dbl: '합의 2배', mul: '더하지 않고 곱함', x5: '답은 왼쪽 수의 5배', plus1: '합에 1을 더함', ten: '답은 10', right: '답은 오른쪽 수' },
+      sep: ' → ',
+    },
+  },
+  es: {
+    t: {
+      doc: '1+1=4: Tú pones las reglas', title: 'Tú pones las reglas', daily: 'Reto de hoy', stages: 'Niveles', endless: 'Sin fin', list: 'Capítulos', cal: 'Calendario', set: 'Configuración', home: 'Inicio',
+      begin: 'Empezar', notyet: 'Sin resolver', done: 'Resuelto', streak: n => `Racha de ${n} ${n === 1 ? 'día' : 'días'}`, best: n => `Récord: ${n}`, lockE: 'Termina el capítulo 1 para jugar', lockD: 'Pasa el nivel 3 para jugar',
+      stage: n => `Nivel ${n}`, run: n => `Sin fin #${n}`, hint: 'Pistas',
+      askPick: '¿Con qué regla se cumplen todas las sumas?', askCalc: 'Con esta regla, ¿cuál es el resultado?', askFill: 'Coloca cartas para que se cumplan todas las sumas',
+      coach: { 1: 'Crea una regla para que 1+1=4 sea verdad. Toca la carta azul y luego la naranja', 2: 'No se usan todas las cartas. 1+3=4 debe seguir siendo verdad', 3: 'Toca una carta ya colocada para quitarla', 121: 'Con tres números, ve de dos en dos desde la izquierda. La regla también se aplica al resultado parcial', 122: 'Primero haz 1+2. Luego usa ese resultado con 3' },
+      l2r: 'De izquierda a derecha, de dos en dos. Las reglas también se aplican al resultado parcial', first: 'Si se cumplen las dos, usa la regla 1', rule: n => `Regla ${n}`, ruleOne: 'Regla', cond: '¿Cuándo?', eff: '¿Qué pasa?', decide: 'Verificar',
+      wrong: (e, v) => `Con esta regla, ${e} = ${v}`, whyNot: (e, c, v) => `${e} no cumple "${c}": suma normal, ${v}`, tooBig: e => `Con esta regla, ${e} supera 999`,
+      wrongCalc: 'Incorrecto. Vuelve a leer la regla', firstStep: (s, by) => `Primero, ${s} (${by}). ¿Y después?`, plain: 'suma normal',
+      right: 'Correcto', next: 'Siguiente', again: 'Jugar otra vez', over: 'Fin', ran: n => `Aciertos seguidos: ${n}`, answerWas: 'La respuesta era', cont: 'Ver un video para continuar', contFree: 'Continuar una vez',
+      share: 'Compartir', copied: 'Copiado', allDone: '¡Completaste los 300 niveles!', try: n => n === 1 ? 'Resuelto a la primera' : `Resuelto en ${n} intentos`,
+      noHint: 'No quedan pistas', getHint: 'Ver un video y recibir 3 pistas', getHintFree: 'Obtener 3 pistas', close: 'Cerrar', ch: n => `Capítulo ${n}`,
+      lang: 'Idioma', size: 'Tamaño del texto', normal: 'Normal', large: 'Grande', sound: 'Sonido', on: 'Sí', off: 'No', premium: 'Sin anuncios + pistas sin fin', buy: 'Comprar', restore: 'Restaurar compra', bought: 'Comprado',
+      repair: 'Ver un video para salvar la racha de ayer', repairFree: 'Salvar la racha de ayer', week: ['D', 'L', 'M', 'M', 'J', 'V', 'S'], loc: 'es-419',
+    },
+    p: {
+      c: { '4': 'Uno de los dos es\u00a04', '0': 'Uno de los dos es\u00a00', same: 'Dos números iguales', even: 'Dos números pares', odd: 'Dos números impares', big: 'El de la izquierda es mayor', dbl: 'Uno es el doble del otro', near: 'La diferencia es\u00a01', sum10: 'Los dos suman\u00a010', same3: 'Tres iguales seguidos', any: 'Cualquier suma' },
+      e: { '4': 'el resultado es\u00a04', '0': 'el resultado es\u00a00', same: 'el resultado es el de la izquierda', even: 'suma; si sale impar, súmale\u00a01', odd: 'suma; si sale par, súmale\u00a01', big: 'el resultado es el mayor', dbl: 'suma y luego duplica', mul: 'multiplica en vez de sumar', x5: 'el resultado es el de la izquierda ×\u00a05', plus1: 'suma y luego súmale\u00a01', ten: 'el resultado es\u00a010', right: 'el resultado es el de la derecha' },
+      sep: ' → ',
+    },
+  },
+  pt: {
+    t: {
+      doc: '1+1=4: Você faz as regras', title: 'Você faz as regras', daily: 'Desafio do dia', stages: 'Fases', endless: 'Sem fim', list: 'Capítulos', cal: 'Calendário', set: 'Ajustes', home: 'Início',
+      begin: 'Começar', notyet: 'Ainda não resolvido', done: 'Resolvido', streak: n => `Sequência de ${n} ${n === 1 ? 'dia' : 'dias'}`, best: n => `Recorde: ${n}`, lockE: 'Conclua o capítulo 1 para liberar', lockD: 'Conclua a fase 3 para liberar',
+      stage: n => `Fase ${n}`, run: n => `Sem fim #${n}`, hint: 'Dicas',
+      askPick: 'Qual regra deixa todas as contas certas?', askCalc: 'Com esta regra, qual é o resultado?', askFill: 'Coloque cartas para deixar todas as contas certas',
+      coach: { 1: 'Crie uma regra que faça 1+1=4 ser verdade. Toque na carta azul e depois na laranja', 2: 'Você não vai usar todas as cartas. Não estrague 1+3=4', 3: 'Toque em uma carta colocada para retirá-la', 121: 'Com três números, vá de dois em dois a partir da esquerda. A regra também vale para o resultado parcial', 122: 'Primeiro faça 1+2. Depois use esse resultado com 3' },
+      l2r: 'Da esquerda para a direita, de dois em dois. As regras também valem para o resultado parcial', first: 'Se as duas valerem, use a regra 1', rule: n => `Regra ${n}`, ruleOne: 'Regra', cond: 'Quando?', eff: 'O que acontece?', decide: 'Conferir',
+      wrong: (e, v) => `Com esta regra, ${e} = ${v}`, whyNot: (e, c, v) => `${e} não se encaixa em "${c}": soma normal, ${v}`, tooBig: e => `Com esta regra, ${e} passa de 999`,
+      wrongCalc: 'Não é isso. Leia a regra de novo', firstStep: (s, by) => `Primeiro, ${s} (${by}). E depois?`, plain: 'soma normal',
+      right: 'Correto', next: 'Próxima', again: 'Jogar de novo', over: 'Fim', ran: n => `Acertos seguidos: ${n}`, answerWas: 'A resposta era', cont: 'Ver um vídeo para continuar', contFree: 'Continuar uma vez',
+      share: 'Compartilhar', copied: 'Copiado', allDone: 'Você concluiu as 300 fases!', try: n => n === 1 ? 'Resolvido de primeira' : `Resolvido em ${n} tentativas`,
+      noHint: 'Acabaram as dicas', getHint: 'Ver um vídeo e ganhar 3 dicas', getHintFree: 'Ganhar 3 dicas', close: 'Fechar', ch: n => `Capítulo ${n}`,
+      lang: 'Idioma', size: 'Tamanho do texto', normal: 'Normal', large: 'Grande', sound: 'Som', on: 'Sim', off: 'Não', premium: 'Sem anúncios + dicas sem fim', buy: 'Comprar', restore: 'Restaurar compra', bought: 'Comprado',
+      repair: 'Ver um vídeo para salvar a sequência de ontem', repairFree: 'Salvar a sequência de ontem', week: ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'], loc: 'pt-BR',
+    },
+    p: {
+      c: { '4': 'Um dos dois é\u00a04', '0': 'Um dos dois é\u00a00', same: 'Dois números iguais', even: 'Dois números pares', odd: 'Dois números ímpares', big: 'O da esquerda é maior', dbl: 'Um é o dobro do outro', near: 'A diferença é\u00a01', sum10: 'Os dois somam\u00a010', same3: 'Três iguais seguidos', any: 'Qualquer soma' },
+      e: { '4': 'o resultado é\u00a04', '0': 'o resultado é\u00a00', same: 'o resultado é o da esquerda', even: 'some; se der ímpar, adicione\u00a01', odd: 'some; se der par, adicione\u00a01', big: 'o resultado é o maior', dbl: 'some e depois dobre', mul: 'multiplique em vez de somar', x5: 'o resultado é o da esquerda ×\u00a05', plus1: 'some e depois adicione\u00a01', ten: 'o resultado é\u00a010', right: 'o resultado é o da direita' },
+      sep: ' → ',
+    },
+  },
+};
+TXT.en.loc = 'en-US';
+for (const k of Object.keys(L10N)) { TXT[k] = Object.assign({}, TXT.en, L10N[k].t); PH[k] = L10N[k].p; }
+Object.assign(TXT.ja, { bgm: 'BGM', sound: '効果音', zeroEven: '0 も偶数' }); Object.assign(TXT.en, { bgm: 'Music', sound: 'Sound effects', zeroEven: '0 counts as even' });
+Object.assign(TXT['zh-Hans'], { bgm: '音乐', zeroEven: '0 也是偶数' }); Object.assign(TXT['zh-Hant'], { bgm: '音樂', zeroEven: '0 也是偶數' }); Object.assign(TXT.ko, { bgm: '배경음악', sound: '효과음', zeroEven: '0도 짝수예요' });
+Object.assign(TXT.es, { bgm: 'Música', sound: 'Efectos', zeroEven: 'El 0 también es par' }); Object.assign(TXT.pt, { bgm: 'Música', sound: 'Efeitos', zeroEven: 'O 0 também é par' });
+Object.assign(TXT.ja, { rate: 'このアプリを評価する', loading: '読み込み中…', noAd: 'いまは動画を用意できない。少しあとで、もう一度ためしてね', restoreNone: '復元できる購入が見つからなかった',
+  premiumNote: '広告なし。ヒント・続行・記録の救済も動画なしで使える', privacy: 'プライバシーポリシー', contact: 'お問い合わせ', license: 'ライセンス', privOpt: 'プライバシーの設定',
+  webEnd: 'ここから先はアプリで', webEndNote: 'ブラウザ版はここまで。アプリ版(無料)なら300問すべて遊べる', webHint: 'ブラウザ版はヒントの補充がない。アプリ版(無料)なら動画を見て補充できる', getApp: 'アプリを入手(無料)' }); Object.assign(TXT.en, { rate: 'Rate this app', loading: 'Loading…', noAd: 'No video available right now. Please try again in a moment', restoreNone: 'No purchase to restore was found',
+  premiumNote: 'No ads. Hints, continues and streak saves without videos', privacy: 'Privacy policy', contact: 'Contact', license: 'Licenses', privOpt: 'Privacy settings',
+  webEnd: 'Continue in the app', webEndNote: 'The web version ends here. Play all 300 stages in the free app', webHint: "Hints can't be refilled on the web. In the free app, watch a video to refill", getApp: 'Get the app (free)' }); Object.assign(TXT['zh-Hans'], { rate: '给这个应用评分', loading: '加载中…', noAd: '暂时没有可播放的视频，请稍后再试', restoreNone: '没有找到可恢复的购买',
+  premiumNote: '去广告。提示、续关、保住记录都不用看视频', privacy: '隐私政策', contact: '联系我们', license: '许可信息', privOpt: '隐私设置',
+  webEnd: '后面请在应用中继续', webEndNote: '网页版到此为止。免费应用可以玩全部300关', webHint: '网页版不能补充提示。免费应用里看视频就能补充', getApp: '获取应用（免费）' }); Object.assign(TXT['zh-Hant'], { rate: '為這個 App 評分', loading: '載入中…', noAd: '目前沒有可播放的影片，請稍後再試', restoreNone: '找不到可回復的購買',
+  premiumNote: '移除廣告。提示、接關、保住紀錄都不用看影片', privacy: '隱私權政策', contact: '聯絡我們', license: '授權資訊', privOpt: '隱私權設定',
+  webEnd: '後面請在 App 中繼續', webEndNote: '網頁版到此為止。免費 App 可以玩全部300關', webHint: '網頁版不能補充提示。免費 App 裡看影片就能補充', getApp: '取得 App（免費）' });
+Object.assign(TXT.ko, { rate: '앱 평가하기', loading: '불러오는 중…', noAd: '지금은 광고를 불러올 수 없어요. 잠시 후 다시 시도해 주세요', restoreNone: '복원할 구매 내역이 없어요',
+  premiumNote: '광고 없음. 힌트·이어하기·기록 되살리기도 광고 없이', privacy: '개인정보 처리방침', contact: '문의하기', license: '라이선스', privOpt: '개인정보 설정',
+  webEnd: '이어서는 앱에서', webEndNote: '웹 버전은 여기까지예요. 무료 앱에서 300스테이지를 모두 즐길 수 있어요', webHint: '웹 버전에서는 힌트를 채울 수 없어요. 무료 앱에서는 광고를 보고 채울 수 있어요', getApp: '앱 받기(무료)' }); Object.assign(TXT.es, { rate: 'Calificar la app', loading: 'Cargando…', noAd: 'No hay videos disponibles ahora. Intenta de nuevo en un momento', restoreNone: 'No se encontró ninguna compra para restaurar',
+  premiumNote: 'Sin anuncios. Pistas, continuar y salvar racha sin videos', privacy: 'Privacidad', contact: 'Contacto', license: 'Licencias', privOpt: 'Opciones de privacidad',
+  webEnd: 'Sigue en la app', webEndNote: 'La versión web llega hasta aquí. En la app gratis juegas los 300 niveles', webHint: 'En la web no se recargan pistas. En la app gratis, mira un video para recargar', getApp: 'Obtener la app (gratis)' }); Object.assign(TXT.pt, { rate: 'Avaliar o app', loading: 'Carregando…', noAd: 'Nenhum vídeo disponível agora. Tente de novo daqui a pouco', restoreNone: 'Nenhuma compra para restaurar foi encontrada',
+  premiumNote: 'Sem anúncios. Dicas, continuar e salvar sequência sem vídeos', privacy: 'Privacidade', contact: 'Contato', license: 'Licenças', privOpt: 'Opções de privacidade',
+  webEnd: 'Continue no app', webEndNote: 'A versão web termina aqui. No app grátis você joga as 300 fases', webHint: 'Na web não dá para recarregar dicas. No app grátis, veja um vídeo para recarregar', getApp: 'Baixar o app (grátis)' });
+Object.assign(TXT['ja'], { hintCond: s => `ヒント: 条件は「${s}」`, hintEff: s => `ヒント: 効果は「${s}」`, hintDrop: 'ヒント: ちがうものを1つ消した', noMoreHint: 'これ以上のヒントはない', lockedByHint: 'ヒントで入れたカードは動かせない', tapBlue: '左の列の青いカードをタップ', tapOrange: '右の列の朱色のカードをタップ' });
+Object.assign(TXT['en'], { hintCond: s => `Hint: the condition is "${s}"`, hintEff: s => `Hint: the effect is "${s}"`, hintDrop: 'Hint: one wrong option removed', noMoreHint: 'No more hints for this one', lockedByHint: 'A card placed by a hint stays put', tapBlue: 'Tap a blue card in the left column', tapOrange: 'Tap an orange card in the right column' });
+Object.assign(TXT['zh-Hans'], { hintCond: s => `提示：条件是“${s}”`, hintEff: s => `提示：效果是“${s}”`, hintDrop: '提示：去掉了一个错误选项', noMoreHint: '这一题没有更多提示了', lockedByHint: '提示放入的卡片不能移动', tapBlue: '点左列的蓝色卡片', tapOrange: '点右列的橙色卡片' });
+Object.assign(TXT['zh-Hant'], { hintCond: s => `提示：條件是「${s}」`, hintEff: s => `提示：效果是「${s}」`, hintDrop: '提示：去掉了一個錯誤選項', noMoreHint: '這一題沒有更多提示了', lockedByHint: '提示放入的卡片不能移動', tapBlue: '點左列的藍色卡片', tapOrange: '點右列的橘色卡片' });
+Object.assign(TXT['ko'], { hintCond: s => `힌트: 조건은 "${s}"`, hintEff: s => `힌트: 효과는 "${s}"`, hintDrop: '힌트: 틀린 것을 하나 지웠어요', noMoreHint: '이 문제는 더 이상 힌트가 없어요', lockedByHint: '힌트로 넣은 카드는 옮길 수 없어요', tapBlue: '왼쪽 줄의 파란 카드를 누르세요', tapOrange: '오른쪽 줄의 주황 카드를 누르세요' });
+Object.assign(TXT['es'], { hintCond: s => `Pista: la condición es "${s}"`, hintEff: s => `Pista: el efecto es "${s}"`, hintDrop: 'Pista: se quitó una opción incorrecta', noMoreHint: 'No hay más pistas para este', lockedByHint: 'La carta puesta por una pista no se mueve', tapBlue: 'Toca una carta azul de la columna izquierda', tapOrange: 'Toca una carta naranja de la columna derecha' });
+Object.assign(TXT['pt'], { hintCond: s => `Dica: a condição é "${s}"`, hintEff: s => `Dica: o efeito é "${s}"`, hintDrop: 'Dica: uma opção errada foi removida', noMoreHint: 'Não há mais dicas para esta', lockedByHint: 'A carta colocada pela dica não sai', tapBlue: 'Toque numa carta azul da coluna esquerda', tapOrange: 'Toque numa carta laranja da coluna direita' });
+// ライセンス表記(全言語共通。英語のまま表示するのが通例)
+for (const k of Object.keys(TXT)) TXT[k].licenseText = 'Numerals: Yusei Magic — Copyright The Yusei Magic Project Authors. Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).';
+for (const [k, v] of Object.entries({"ja": "購入は承認待ち。承認されると自動で使えるようになる", "en": "Purchase is pending approval. It will unlock automatically", "zh-Hans": "购买正在等待批准，批准后会自动生效", "zh-Hant": "購買正在等待核准，核准後會自動生效", "ko": "구매 승인을 기다리는 중이에요. 승인되면 자동으로 적용돼요", "es": "La compra espera aprobación. Se activará sola", "pt": "A compra aguarda aprovação. Será ativada sozinha"})) TXT[k].pending = v;
+const LANGS = [['ja', '日本語'], ['en', 'English'], ['zh-Hans', '简体中文'], ['zh-Hant', '繁體中文'], ['ko', '한국어'], ['es', 'Español'], ['pt', 'Português']];
+function detectLang() {
+  const l = String(window.__appLang || navigator.language || 'en').toLowerCase();   // __appLang はiOSの外枠が入れる(アプリの言語)
+  if (l.startsWith('ja')) return 'ja';
+  if (l.startsWith('zh')) return l.includes('hans') ? 'zh-Hans' : /hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans';
+  if (l.startsWith('ko')) return 'ko'; if (l.startsWith('es')) return 'es'; if (l.startsWith('pt')) return 'pt';
+  return 'en';
+}
+const KEY = 'zentei-v2', EPOCH = new Date(2026, 10, 21);   // EPOCH: 今日の1問の通し番号 #1 の日。公開日に合わせて変えてよい(問題の中身は変わらない)
+// ---- 公開前に決めて入れる値(引き継ぎ書を参照) ----
+const CONFIG = {
+  shareUrl: '',          // シェア文の最後に付けるURL(ブラウザ版の今日の1問のページ)。空なら付けない
+  appStoreUrl: '',       // ブラウザ版から誘導するアプリのURL(https://apps.apple.com/app/idXXXX)。空ならリンクを出さない
+  privacyUrl: '',        // プライバシーポリシー。アプリ版では必須
+  contactUrl: '',        // 問い合わせ(不適切な広告の報告もここで受ける)
+  webStageLimit: 60,     // ブラウザ版で遊べるステージ数。アプリ版は300問すべて
+};
+const WEB = () => !Native.has() && location.hash !== '#all';                 // #all を付けると、ブラウザ版でも制限なしで確認できる
+const P = {};
+(function load() {
+  const obj = x => (x && typeof x === 'object' && !Array.isArray(x) ? x : {}), int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
+  const parse = s => { try { return obj(JSON.parse(s || 'null')); } catch (e) { return {}; } };
+  let ls = ''; try { ls = localStorage.getItem(KEY); } catch (e) {}
+  const a = parse(ls), b = parse(window.__savedState), ta = Number.isFinite(a.at) ? a.at : 0, tb = Number.isFinite(b.at) ? b.at : 0;
+  let d = !Object.keys(a).length ? b : !Object.keys(b).length ? a : tb > ta ? b : a;   // 控え(アプリ版)のほうが新しければ控えを使う
+  P.at = Number.isFinite(d.at) ? d.at : 0;
+  P.lang = Object.prototype.hasOwnProperty.call(TXT, d.lang) ? d.lang : detectLang();
+  P.large = d.large === true || (d.large === undefined && window.__largeText === true); P.sound = d.sound !== false; P.bgm = d.bgm !== false; P.premium = d.premium === true;
+  P.hints = int(d.hints, 0, 99999) ? d.hints : 5; P.best = int(d.best, 0, 99999) ? d.best : 0;
+  P.stars = {}; for (const [k, v] of Object.entries(obj(d.stars))) if (int(+k, 1, 300) && int(v, 1, 3)) P.stars[+k] = v;
+  P.tries = {}; for (const [k, v] of Object.entries(obj(d.tries))) if (int(+k, 1, 300) && int(v, 1, 99)) P.tries[+k] = v;
+  P.daily = {}; for (const [k, v] of Object.entries(obj(d.daily))) if (/^\d{4}-\d\d-\d\d$/.test(k) && int(v, 0, 199)) P.daily[k] = v;   // 値: 何回目で正解したか(ヒント使用は+100)。0は記録を守った日
+  P.ads = int(d.ads, 0, 9999) ? d.ads : 0;   // 見た全画面広告の数(買い切りの案内を出す回に使う)
+  P.asked = Array.isArray(d.asked) ? d.asked.filter(x => typeof x === 'string').slice(0, 50) : []; P.lastAsk = Number.isFinite(d.lastAsk) ? Math.min(d.lastAsk, Date.now()) : 0;   // 時計を進めたあと戻しても、依頼が止まりっぱなしにならない
+  P.hs = {}; for (const [k, v] of Object.entries(obj(d.hs))) if (/^(s\d{1,3}|d\d{4}-\d\d-\d\d)$/.test(k) && v && typeof v === 'object') P.hs[k] = { lock: v.lock === true, gone: Array.isArray(v.gone) ? v.gone.filter(x => typeof x === 'string').slice(0, 6) : [], out: Array.isArray(v.out) ? v.out.filter(Number.isInteger).slice(0, 4) : [], e: typeof v.e === 'string' && Object.prototype.hasOwnProperty.call(PH.ja.e, v.e) ? v.e : null };   // 使ったヒントの効果(入り直しても消えない)
+  const t = obj(d.dtry); P.dtry = /^\d{4}-\d\d-\d\d$/.test(t.d) && int(t.t, 0, 99) ? { d: t.d, t: t.t, h: t.h === true } : { d: '', t: 0, h: false };
+})();
+let saveTimer = null;
+const save = () => {
+  P.at = Date.now(); const s = JSON.stringify(P); try { localStorage.setItem(KEY, s); } catch (e) {}
+  clearTimeout(saveTimer); saveTimer = setTimeout(() => { saveTimer = null; Native.post('save', { data: s }); }, 300);   // 控え(アプリ版)。まとめて送る
+};
+const flushSave = () => { if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; Native.post('save', { data: JSON.stringify(P) }); } };
+window.addEventListener('pagehide', flushSave);
+const t = () => TXT[P.lang], ph = () => PH[P.lang];
+const br = s => s.replace(/\|/g, '<wbr>'), flat = s => s.replace(/\|/g, '');
+const sentence = r => br(ph().c[r[0]]) + ph().sep + '<wbr>' + br(ph().e[r[1]]);
+const cardText = h => br(ph()[h[0]][h.slice(2)]);
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => ymd(new Date());
+const shift = (s, n) => { const [y, m, d] = s.split('-').map(Number); return ymd(new Date(y, m - 1, d + n)); };
+const solved = d => P.daily[d] !== undefined;
+function streak() { let d = today(); if (!solved(d)) d = shift(d, -1); let n = 0; while (solved(d)) { n++; d = shift(d, -1); } return n; }
+const repairedStreak = () => { let d = shift(today(), -2), n = 0; while (solved(d)) { n++; d = shift(d, -1); } return n + 1 + (solved(today()) ? 1 : 0); };
+const canRepair = () => { const y = shift(today(), -1); return !solved(y) && solved(shift(y, -1)) && P.daily[shift(y, -1)] !== 0; };   // 救済した日の次の日は救済できない(解かずに伸ばし続けられない)
+const cleared = () => Object.keys(P.stars).length;
+const nextStage = () => { for (let n = 1; n <= 300; n++) if (!P.stars[n]) return n; return 300; };
+const dailyNo = d => { const [y, m, dd] = d.split('-').map(Number); return Math.max(1, Math.round((new Date(y, m - 1, dd) - EPOCH) / 864e5) + 1); };
+
+// ネイティブ(iOSの外枠)との橋渡し。ブラウザでは has() が false になり、広告なしでそのまま進む。
+const Native = {
+  has() { try { return !!window.webkit.messageHandlers.native; } catch (e) { return false; } },
+  post(type, data) { try { window.webkit.messageHandlers.native.postMessage(Object.assign({ type }, data || {})); return true; } catch (e) { return false; } },
+};
+let pendingReward = null, pendingAt = 0, waitTimer = null, adGuard = null, lastKind = null, lastKindAt = 0;
+function askReward(kind) {
+  if (V.adOn || (pendingReward && Date.now() - pendingAt < 20000)) return;
+  if (P.premium || !Native.has()) { if (WEB()) return; applyReward(kind); return; }      // ブラウザ版には動画の報酬はない
+  pendingReward = kind; pendingAt = Date.now(); lastKind = kind; lastKindAt = Date.now(); V.wait = kind; V.notice = '';
+  clearTimeout(waitTimer); waitTimer = setTimeout(() => { if (pendingReward === kind) { pendingReward = null; V.wait = null; V.notice = t().noAd; render(); } }, 20000);
+  Native.post('rewarded', { for: kind });
+}
+function applyReward(kind) {
+  lastKind = null; pendingReward = null; V.wait = null; clearTimeout(waitTimer); const c = V.cur;
+  if (kind === 'hint') { P.hints += 3; V.sheet = null; }
+  else if (kind === 'continue' && V.view === 'play' && c && c.mode === 'endless' && c.over && !c.contUsed) { const n = c.n; start('endless', n); V.cur.contUsed = true; }
+  else if (kind === 'streak' && canRepair()) P.daily[shift(today(), -1)] = 0;
+  save();
+}
+window.onNative = m => {
+  if (!m) return;
+  if (m.type === 'rewarded') {
+    if (m.ok && pendingReward) applyReward(pendingReward);
+    else if (m.ok && lastKind && Date.now() - lastKindAt < 180000) { const k = lastKind; lastKind = null; applyReward(k); }   // 待ちを打ち切ったあとに届いた返事
+    else { pendingReward = null; V.wait = null; clearTimeout(waitTimer); if (m.reason === 'noad') V.notice = t().noAd; }
+  }
+  else if (m.type === 'premium') { P.premium = m.on === true; V.buying = false; save(); }
+  else if (m.type === 'product') { V.price = typeof m.price === 'string' ? m.price.replace(/[<>&"'`]/g, '').slice(0, 20) : ''; }
+  else if (m.type === 'purchaseEnd') { V.buying = false; if (m.pending === true) V.notice = t().pending; }
+  else if (m.type === 'restoreNone') { V.buying = false; V.notice = t().restoreNone; }
+  else if (m.type === 'privacyOptions') V.privOpt = m.on === true;
+  else if (m.type === 'pause') { V.adOn = true; clearTimeout(waitTimer); clearTimeout(adGuard); adGuard = setTimeout(() => { V.adOn = false; if (pendingReward) { pendingReward = null; V.wait = null; V.notice = t().noAd; } render(); }, 60000); bgmStop(); try { if (AC) AC.suspend(); } catch (e) {} return; }      // 広告が画面をおおっている間
+  else if (m.type === 'resume') { V.adOn = false; if (m.interstitial === true) { P.ads = Math.min(9999, (P.ads | 0) + 1); if (P.ads === 3 || P.ads === 10) V.promo = true; save(); }
+    if (pendingReward) { clearTimeout(waitTimer); waitTimer = setTimeout(() => { if (pendingReward) { pendingReward = null; V.wait = null; V.notice = t().noAd; render(); } }, 5000); }   // 広告が閉じても返事が来なければ5秒で戻す
+    clearTimeout(adGuard); try { if (AC) AC.resume(); } catch (e) {} bgmStart(); }
+  render();
+};
+let AC = null;
+const audio = () => (AC = AC || new (window.AudioContext || window.webkitAudioContext)());
+// ---- BGM: index.html と同じ場所に bgm.mp3 を置くと、ループで流れる。無ければBGMなしで動く ----
+const BGM = { el: null, ok: false };
+try {
+  const el = new Audio(); el.loop = true; el.volume = 0.35; el.preload = 'auto';
+  el.addEventListener('canplaythrough', () => { if (!BGM.ok) { BGM.ok = true; bgmStart(); if (V.view === 'set') render(); } });
+  el.addEventListener('error', () => { BGM.ok = false; });
+  if (Native.has() || location.hash === '#all') { el.src = 'bgm.mp3'; BGM.el = el; }   // ブラウザ版はBGMなし(読みにも行かない)
+} catch (e) {}
+function bgmStart() { if (V.adOn || !P.bgm || !BGM.el || !BGM.ok || document.hidden) return; try { const p = BGM.el.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+function bgmStop() { try { if (BGM.el) BGM.el.pause(); } catch (e) {} }
+document.addEventListener('visibilitychange', () => {
+  try { if (document.hidden) { flushSave(); bgmStop(); if (AC) AC.suspend(); } else { if (AC && !V.adOn) AC.resume(); bgmStart(); } } catch (e) {}
+  if (!document.hidden) { try { endDrag(); } catch (e) {} if (V.view !== 'play') render(); }
+});
+let shownDay = null;
+setInterval(() => { const d = today(); if (shownDay && d !== shownDay && V.view !== 'play') render(); shownDay = d; }, 30000);
+// 音は「指を離した瞬間」か「クリック」でしか鳴らし始められない(iOSの決まり)。最初の操作で必ず始める。
+function unlockAudio() { try { if (P.sound || P.bgm) { const ctx = audio(); if (ctx.state === 'suspended') ctx.resume(); } } catch (e) {} bgmStart(); }
+for (const type of ['touchend', 'click']) window.addEventListener(type, unlockAudio, { passive: true, capture: true });
+function tone(freqs, dur) {
+  if (!P.sound) return;
+  try {
+    audio(); const t0 = AC.currentTime;
+    freqs.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), a = t0 + i * dur; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, a); g.gain.exponentialRampToValueAtTime(0.14, a + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, a + dur + 0.08); o.connect(g); g.connect(AC.destination); o.start(a); o.stop(a + dur + 0.1); });
+  } catch (e) {}
+}
+
+const recent = [];
+// エンドレスで出す章の上限: 自分が進んだ章まで。3つの足し算の導入(122問目)を越えるまでは4章まで
+const endlessCap = () => { const n = nextStage(); return n <= 122 ? Math.min(4, Math.ceil(n / 30)) : Math.ceil(n / 30); };
+const V = { view: 'home', cur: null, sheet: null, month: null, chap: 1, copied: false };
+function start(mode, n) {
+  const date = today(), p = mode === 'stage' ? stage(n) : mode === 'daily' ? daily(date) : endless(n, endlessCap(), recent.slice(-5));
+  if (mode === 'endless') { recent.push(answerKey(p)); if (recent.length > 20) recent.shift(); }
+  const c = V.cur = { mode, n, p, date, tries: 0, hinted: false, out: [], gone: [], msg: '', bad: null, sel: { c: null, e: null }, lock: false, won: false, over: false, contUsed: false };
+  V.view = 'play'; V.sheet = null; V.copied = false; V.readyAt = Date.now() + 500;   // 「つぎへ」の二度押しが新しい問題に当たらないように
+  if (mode === 'stage' && !P.stars[n]) c.tries = P.tries[n] || 0;
+  if (mode === 'daily') {
+    if (P.daily[date] > 0) { const v = P.daily[date]; c.tries = Math.max(0, v % 100 - 1); c.hinted = v >= 100; c.won = true; c.sel = { c: p.ans[0], e: p.ans[1] }; V.sheet = 'win'; }   // 解いた日は結果を見せる
+    else if (P.dtry.d === date) { c.tries = P.dtry.t; c.hinted = P.dtry.h; }
+  }
+  const hs = !c.won && P.hs[hsKey(c)];
+  if (hs) { c.lock = hs.lock; c.gone = hs.gone.filter(h => p.t !== 'fill' || (h !== 'c:' + p.ans[0] && h !== 'e:' + p.ans[1])); c.out = hs.out.filter(i => i !== p.ans).slice(0, Math.max(0, (p.choices || p.opts || []).length - 2)); c.hinted = true; if (p.t === 'fill' && hs.lock) c.sel.c = p.ans[0]; if (p.t === 'fill' && hs.e && p.hand.includes('e:' + hs.e)) c.sel.e = hs.e; if (p.t === 'fill') c.gone = c.gone.filter(h => p.hand.includes(h)); }
+}
+const hsKey = c => c.mode === 'stage' ? 's' + c.n : c.mode === 'daily' ? 'd' + c.date : null;
+function keepHint(c) { const k = hsKey(c); if (k) P.hs[k] = { lock: c.lock, gone: c.gone.slice(), out: c.out.slice(), e: c.lock && c.sel.e === c.p.ans[1] ? c.sel.e : null }; }
+const eqText = e => e.join(' + '), eqShort = e => e.join('+');
+function eqRows(eqs) {
+  const c = V.cur, size = Math.max(eqs.length, ...eqs.map(q => q[0].length));
+  return `<div class="eqs n${size}">` + eqs.map(([e, v], i) => {
+    const st = c.won ? 'ok' : c.bad && c.bad.i === i ? 'ng' : '';
+    const got = st === 'ng' ? `<small class="got">→${Number.isFinite(c.bad.v) ? c.bad.v : '999+'}</small>` : '';
+    return `<div class="eq ${st}"><span class="ex">${eqText(e)} = ${v}</span><span class="mk">${st === 'ok' ? t().ok : st === 'ng' ? t().ng + got : ''}</span></div>`;
+  }).join('') + `</div>`;
+}
+const byLabel = (p, by) => by < 0 ? t().plain : p.rules.length > 1 ? t().rule(by + 1) : t().ruleOne;
+function traceLines(p) {
+  const res = calc(p.eq, p.rules); let prev = p.eq;
+  return res.steps.map(s => { const head = prev.slice(0, prev.length - s.a.length + 1); const txt = `${eqShort(head)} → ${s.a[0]}${t().paren(byLabel(p, s.by))}`; prev = s.a; return txt; });
+}
+// なぜその式が成り立たないかを言葉にする
+function explain(e, rule) {
+  const res = calc(e, [rule]);
+  if (!Number.isFinite(res.v)) return t().tooBig(eqShort(e));
+  if (!res.fired.some(f => f >= 0)) { if (e.length === 2) return t().whyNot(eqShort(e), flat(ph().c[rule[0]]), res.v); let prev = e; const parts = [eqShort(e)]; for (const s of res.steps) { prev = s.a; parts.push(eqShort(s.a)); } return parts.join(' → ') + t().paren(t().plain); }
+  if (e.length === 2) return t().wrong(eqShort(e), res.v);
+  let prev = e; const parts = [eqShort(e)];
+  for (const s of res.steps) { prev = s.a; parts.push(eqShort(s.a)); }
+  return parts.join(' → ');
+}
+function failing(eqs, rule) { for (let i = 0; i < eqs.length; i++) { const v = calc(eqs[i][0], [rule]).v; if (v !== eqs[i][1]) return { i, v }; } return null; }
+// 次のヒントで何をするか。null = もう出せるヒントがない
+function nextHint(c) {
+  const p = c.p; if (c.won || c.over) return null;
+  const floor = c.mode === 'endless' ? 1 : 0;                                               // エンドレスは最後の2択までしか絞らない
+  if (p.t === 'fill') {
+    const conds = p.hand.filter(h => h[0] === 'c'), wrongE = p.hand.filter(h => h[0] === 'e' && h.slice(2) !== p.ans[1] && !c.gone.includes(h));
+    if (c.sel.c !== p.ans[0] && conds.length > 1) return 'cond';
+    if (c.sel.c !== p.ans[0]) return 'condFree';                                               // 条件カードが1枚だけなら、置くだけ(ヒントは減らない)
+    if (wrongE.length > 1) return 'dropE';
+    if (wrongE.length === 1 && floor === 0) return c.sel.e === p.ans[1] ? null : 'eff';
+    return null;
+  }
+  const n = (p.choices || p.opts).length; let left = 0; for (let i = 0; i < n; i++) if (i !== p.ans && !c.out.includes(i)) left++;
+  return left > floor ? 'drop' : null;
+}
+const hintOk = c => !!nextHint(c);
+function playView() {
+  const c = V.cur, p = c.p, T = t(), dead = c.won || c.over;
+  const where = c.mode === 'stage' ? T.stage(c.n) : c.mode === 'daily' ? T.daily : T.run(c.n + 1);
+  const long = p.eqs ? p.eqs.some(q => q[0].length > 2) : p.eq.length > 2;
+  let ask = p.t === 'pick' ? T.askPick : p.t === 'calc' ? T.askCalc : T.askFill;
+  if (c.mode === 'stage' && T.coach[c.n]) ask = T.coach[c.n];
+  let board, answer;
+  if (p.t === 'pick') {
+    board = eqRows(p.eqs);
+    answer = `<div class="choices">` + p.choices.map((r, i) => `<button class="choice${c.out.includes(i) ? ' out' : ''}${c.won && i === p.ans ? ' hit' : ''}" data-a="pick" data-v="${i}"${c.out.includes(i) || dead ? ' disabled' : ''}>${sentence(r)}</button>`).join('') + `</div>`;
+  } else if (p.t === 'calc') {
+    board = `<div class="rules">` + p.rules.map((r, i) => `<div class="rule"><small>${p.rules.length > 1 ? T.rule(i + 1) : T.ruleOne}</small>${sentence(r)}</div>`).join('') + `</div>` +
+      `<div class="eqs n${Math.max(2, p.eq.length)}"><div class="eq ${c.won ? 'ok' : ''}"><span class="ex">${eqText(p.eq)} = ${c.won ? p.opts[p.ans] : T.q}</span><span class="mk">${c.won ? T.ok : ''}</span></div></div>`;
+    answer = `<div class="opts">` + p.opts.map((o, i) => `<button class="opt${c.out.includes(i) ? ' out' : ''}" data-a="opt" data-v="${i}"${c.out.includes(i) || dead ? ' disabled' : ''}>${o}</button>`).join('') + `</div>`;
+  } else {
+    board = eqRows(p.eqs);
+    const slot = k => c.sel[k]
+      ? `<button class="slot full ${k}${c.lock && k === 'c' ? ' locked' : ''}" data-k="${k}" data-a="unslot" data-v="${k}"${dead ? ' disabled' : ''}>${br(ph()[k][c.sel[k]])}</button>`
+      : `<button class="slot ${k}" data-k="${k}" data-a="emptyslot" data-v="${k}"${dead ? ' disabled' : ''}>${k === 'c' ? T.cond : T.eff}</button>`;
+    answer = `<div class="fill"><div class="slots"><div class="frame">${slot('c')}<span class="sep">${ph().sep.trim()}</span></div><div class="frame">${slot('e')}<span class="sep"></span></div></div>` +
+      `<div class="hand">` + ['c', 'e'].map(k => `<div class="col">` + p.hand.filter(h => h[0] === k).map(h => { const used = c.sel[h[0]] === h.slice(2), gone = c.gone.includes(h); return `<button class="word ${h[0]}${gone ? ' out' : ''}" data-a="word" data-v="${h}"${used || gone || dead ? ' disabled' : ''}>${cardText(h)}</button>`; }).join('') + `</div>`).join('') + `</div>` +
+      `<button class="go" data-a="decide"${c.sel.c && c.sel.e && !dead ? '' : ' disabled'}>${T.decide}</button></div>`;
+  }
+  const coached = c.mode === 'stage' && !!T.coach[c.n];
+  const usesEven = (p.t === 'fill' ? p.hand.includes('c:even') : p.t === 'pick' ? p.choices.some(x => x[0] === 'even') : p.rules.some(x => x[0] === 'even'));
+  const ansRules = p.t === 'fill' ? [p.ans] : p.t === 'pick' ? [p.choices[p.ans]] : p.rules;
+  const hasZero = (p.eqs ? p.eqs.map(q => q[0]) : [p.eq]).some(e => e.includes(0) || calc(e, ansRules).steps.slice(0, -1).some(s => s.a[0] === 0));   // 途中の答えが0になる式も含める
+  const four = p.eqs ? p.eqs.some(q => q[0].length > 3) : p.eq.length > 3;
+  const learned = (c.mode === 'stage' ? c.n : nextStage()) > 180 && !four;                // 7章からは、計算のきまりの注記を出さない(もう覚えている)。4つ並ぶ式があるときは出す
+  const note = c.won ? '' : [long && !coached && !learned && !c.bad ? T.l2r : '', p.t === 'calc' && p.rules.length > 1 ? T.first : '', usesEven && hasZero ? T.zeroEven : ''].filter(Boolean).join('<br>');
+  return `<main class="play"><header><button class="back" data-a="home">‹ ${T.home}</button><div class="where">${where}</div><button class="hintb${hintOk(c) ? '' : ' spent'}" data-a="hint"${c.won || c.over ? ' disabled' : ''}>${T.hint} ${P.premium ? '∞' : P.hints}</button></header>` +
+    `<p class="ask">${ask}</p><section class="board"><div class="inner">${board}${note ? `<p class="note">${note}</p>` : ''}</div></section>` +
+    (V.sheet ? sheetView() : `<p class="msg${c.bad || c.err ? '' : ' info'}" role="status">${c.msg || '&nbsp;'}</p><section class="answer">${answer}</section>`) + `</main>`;
+}
+function answerHtml(p) { return p.t === 'calc' ? `<p class="made num">${eqText(p.eq)} = ${p.opts[p.ans]}</p>` : `<p class="made">${sentence(p.t === 'fill' ? p.ans : p.choices[p.ans])}</p>`; }
+function sheetView() { const h = sheetHtml(); return V.wait ? h.replace('<div class="sheet', '<div class="waiting sheet') : h; }
+function sheetHtml() {
+  const s = V.sheet, T = t(), c = V.cur; if (!s) return '';
+  const free = P.premium || !Native.has();
+  const waiting = V.wait ? ' disabled' : '', note = V.notice ? `<p class="notice">${V.notice}</p>` : '';
+  if (s === 'license') return `<div class="sheet"><strong class="plainh">${T.license}</strong><p class="small">${T.licenseText}</p><button class="ghost2" data-a="closesheet">${T.close}</button></div>`;
+  if (s === 'getapp') return `<div class="sheet"><strong class="plainh">${T.webEnd}</strong><p>${T.webEndNote}</p>` + (CONFIG.appStoreUrl ? `<button class="go" data-a="getapp">${T.getApp}</button>` : '') + `<button class="ghost2" data-a="home">${T.home}</button></div>`;
+  if (s === 'nohint') {
+    if (WEB()) return `<div class="sheet"><strong class="plainh">${T.noHint}</strong><p>${T.webHint}</p>` + (CONFIG.appStoreUrl ? `<button class="go" data-a="getapp">${T.getApp}</button>` : '') + `<button class="ghost2" data-a="closesheet">${T.close}</button></div>`;
+    return `<div class="sheet"><strong class="plainh">${T.noHint}</strong><button class="go" data-a="gethint"${waiting}>${V.wait ? T.loading : free ? T.getHintFree : T.getHint}</button>` +
+      (Native.has() && !P.premium ? `<button class="ghost2" data-a="buy"${V.buying ? ' disabled' : ''}>${T.premium}${V.price ? ' ' + V.price : ''}</button>` : '') + note + `<button class="ghost2" data-a="closesheet">${T.close}</button></div>`;
+  }
+  if (s === 'over') return `<div class="sheet"><strong class="plainh">${T.over}</strong><p>${c.n > 0 ? T.ran(c.n) + T.dot : ''}${T.best(P.best)}</p>${c.msg ? `<p class="small">${c.msg}</p>` : ''}<p class="small">${T.answerWas}</p>${answerHtml(c.p)}` +
+    (c.contUsed || WEB() ? '' : `<button class="go" data-a="continue"${waiting}>${V.wait ? T.loading : free ? T.contFree : T.cont}</button>`) + note + `<div class="row"><button class="${c.contUsed || WEB() ? 'go' : 'ghost2 wide'}" data-a="endless">${T.again}</button><button class="ghost2" data-a="home">${T.home}</button></div></div>`;
+  const stars = c.mode === 'stage' ? (P.stars[c.n] || 1) : 0;
+  let h = `<div class="sheet win"><strong>${T.right}</strong>`;
+  h += c.p.t === 'calc' ? `<p class="trace">${traceLines(c.p).join('<br>')}</p>` : answerHtml(c.p);
+  if (c.mode === 'stage') h += `<span class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3 - stars)}</i></span>`;
+  if (c.mode === 'daily') h += `<p>${T.try(c.tries + 1)}${T.dot}${T.streak(streak())}</p><div class="row"><button class="go" data-a="share">${V.copied ? T.copied : T.share}</button><button class="ghost2" data-a="home">${T.home}</button></div>`;
+  else if (c.mode === 'stage' && c.n >= 300) h += `<p>${T.allDone}</p><button class="go" data-a="home">${T.home}</button>`;
+  else {
+    if (V.promo && Native.has() && !P.premium) h += `<button class="promo" data-a="buy"${V.buying ? ' disabled' : ''}>${T.premium}${V.price ? ' ' + V.price : ''}</button>`;   // 全画面広告の3回目・10回目のあとだけ。「つぎへ」の位置は動かさない(上に小さく)
+    h += (V.notice ? `<p class="notice">${V.notice}</p>` : '') + `<button class="go" data-a="next">${T.next}</button>`;
+  }
+  return h + `</div>`;
+}
+function homeView() {
+  const T = t(), d = solved(today()), st = streak(), n = cleared(), openD = n >= 3, openE = n >= 30, free = P.premium || !Native.has();
+  const stageBtn = `<button class="big${openD && !d ? '' : ' primary'}" data-a="stages"><span>${n ? T.stages : T.begin}</span><small>${n >= 300 ? '300 / 300' : T.stage(nextStage())}</small></button>`;
+  const dailyBtn = `<button class="big${openD && !d ? ' primary' : ''}" data-a="daily"${openD ? '' : ' disabled'}><span>${T.daily}</span><small>${!openD ? T.lockD : (d ? T.done + ' ' + T.ok : T.notyet) + (st ? T.dot + T.streak(st) : '')}</small></button>`;
+  return `<main class="home"><div class="brand"><div class="logo">1+1=4</div><div class="sub">${T.title}</div></div><div class="menu">` +
+    (openD && !d ? dailyBtn + stageBtn : stageBtn + dailyBtn) +
+    `<button class="big" data-a="endless"${openE ? '' : ' disabled'}><span>${T.endless}</span><small>${openE ? T.best(P.best) : T.lockE}</small></button>` +
+    (canRepair() && !WEB() ? `<button class="repair" data-a="repair"${V.wait ? ' disabled' : ''}>${V.wait ? T.loading : (free ? T.repairFree : T.repair) + T.dot + T.streak(repairedStreak())}</button>` : '') + `</div>` +
+    `<nav class="foot"><button data-a="list">${T.list}</button><button data-a="cal">${T.cal}</button><button data-a="set">${T.set}</button></nav></main>`;
+}
+const topBar = title => `<header><button class="back" data-a="${V.view === 'chap' ? 'list' : 'home'}">‹ ${V.view === 'chap' ? t().list : t().home}</button><div class="where">${title}</div><span class="hintb ghostsp"></span></header>`;
+function listView() {
+  const nx = nextStage();
+  return `<main class="sub-view">${topBar(t().list)}<div class="chaps">` + Array.from({ length: 10 }, (_, i) => {
+    const ch = i + 1, from = i * 30 + 1; let n = 0, st = 0; for (let k = from; k < from + 30; k++) if (P.stars[k]) { n++; st += P.stars[k]; }
+    return `<button class="chrow" data-a="chap" data-v="${ch}"${from <= nx ? '' : ' disabled'}><span>${t().ch(ch)}</span><span class="bar"><i style="width:${n / 30 * 100}%"></i></span><small class="st">★${st}</small><small>${n}/30</small></button>`;
+  }).join('') + `</div></main>`;
+}
+function chapView() {
+  const from = (V.chap - 1) * 30 + 1, nx = nextStage();
+  return `<main class="sub-view">${topBar(t().ch(V.chap))}<div class="grid">` + Array.from({ length: 30 }, (_, i) => {
+    const n = from + i, s = P.stars[n] || 0;
+    return `<button class="cell${s ? ' done' : ''}${n === nx && !s ? ' next' : ''}" data-a="stage" data-v="${n}"${n <= nx ? '' : ' disabled'}><b>${n}</b><small>${'★'.repeat(s)}</small></button>`;
+  }).join('') + `</div></main>`;
+}
+function calView() {
+  const m = V.month || (V.month = new Date(new Date().getFullYear(), new Date().getMonth(), 1));
+  const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), pad = m.getDay(), td = today();
+  let cells = t().week.map(w => `<span class="wk">${w}</span>`).join('') + '<span></span>'.repeat(pad);
+  for (let d = 1; d <= days; d++) { const k = ymd(new Date(m.getFullYear(), m.getMonth(), d)); cells += `<span class="day${solved(k) ? ' done' : ''}${k === td ? ' today' : ''}">${d}</span>`; }
+  const head = P.lang === 'ja' ? `${m.getFullYear()}年${m.getMonth() + 1}月` : m.toLocaleDateString(t().loc, { year: 'numeric', month: 'long' });
+  return `<main class="sub-view">${topBar(t().cal)}<div class="calhead"><button class="icon" data-a="month" data-v="-1" aria-label="‹">‹</button><strong>${head}</strong><button class="icon" data-a="month" data-v="1" aria-label="›">›</button></div><div class="cal">${cells}</div><p class="streak">${t().streak(streak())}</p></main>`;
+}
+function setView() {
+  const T = t(), seg = (a, opts, cur) => `<div class="seg">` + opts.map(([v, l]) => `<button data-a="${a}" data-v="${v}" class="${String(cur) === v ? 'on' : ''}">${l}</button>`).join('') + `</div>`;
+  const rate = '';
+  const shop = Native.has() ? `<label>${T.premium}</label>` + (P.premium ? `<div class="row"><span class="ghost2 wide center">${T.bought}</span></div>` : `<p class="small">${T.premiumNote}</p><div class="row"><button class="go" data-a="buy"${V.buying ? ' disabled' : ''}>${T.buy}${V.price ? ' ' + V.price : ''}</button><button class="ghost2" data-a="restore"${V.buying ? ' disabled' : ''}>${T.restore}</button></div>`) : '';
+  const links = [Native.has() ? `<button data-a="rate">${T.rate}</button>` : '', Native.has() && V.privOpt ? `<button data-a="privopts">${T.privOpt}</button>` : '', Native.has() || CONFIG.privacyUrl ? `<a href="${CONFIG.privacyUrl || '#'}" data-a="open" data-v="privacy" target="_blank" rel="noopener">${T.privacy}</a>` : '', Native.has() || CONFIG.contactUrl ? `<a href="${CONFIG.contactUrl || '#'}" data-a="open" data-v="contact" target="_blank" rel="noopener">${T.contact}</a>` : '', `<button data-a="license">${T.license}</button>`].filter(Boolean).join('');
+  return `<main class="sub-view">${topBar(T.set)}<div class="settings"><label>${T.size}</label>${seg('size', [['false', T.normal], ['true', T.large]], P.large)}` + (BGM.ok ? `<div class="pair"><div><label>${T.bgm}</label>${seg('bgm', [['true', T.on], ['false', T.off]], P.bgm)}</div><div><label>${T.sound}</label>${seg('sound', [['true', T.on], ['false', T.off]], P.sound)}</div></div>` : `<label>${T.sound}</label>${seg('sound', [['true', T.on], ['false', T.off]], P.sound)}`) + `<label>${T.lang}</label><div class="langs">` + LANGS.map(([v, l]) => `<button data-a="lang" data-v="${v}" class="${P.lang === v ? 'on' : ''}">${l}</button>`).join('') + `</div>${shop}${rate}${V.notice ? `<p class="notice">${V.notice}</p>` : ''}<div class="links">${links}</div></div>${V.sheet === 'license' ? sheetView() : ''}</main>`;
+}
+// 式が入りきらないときは、入るまで式を小さくする
+function fit() {
+  const b = document.querySelector('.board'); if (!b) return; const inner = b.firstElementChild; let s = 1.5;
+  b.style.setProperty('--s', s);
+  while (s > 0.45 && (inner.offsetHeight > b.clientHeight + 0.5 || inner.scrollWidth > b.clientWidth + 0.5)) { s -= 0.05; b.style.setProperty('--s', s); }
+}
+function render() {
+  document.documentElement.lang = P.lang; document.documentElement.classList.toggle('large', !!P.large); document.title = t().doc;
+  const v = { home: homeView, play: playView, list: listView, chap: chapView, cal: calView, set: setView }[V.view];
+  if ((V.view === 'play' ? V.sheet : null) !== lastSheet) { lastSheet = V.view === 'play' ? V.sheet : null; sheetAt = Date.now(); }   // シートが出た時刻
+  document.getElementById('app').innerHTML = v(); fit();
+}
+let lastSheet = null, sheetAt = 0;
+// レビュー依頼: 気分がいい瞬間にだけ出す。間違えた直後・広告の直後・最初の20問のうちは出さない。
+// 実際に出すかはiOSが決める(1年に3回まで)。こちらでも同じ節目では1回しか頼まない。
+function maybeAskReview(c) {
+  const done = cleared(), at = [];
+  if (c.mode === 'stage' && c.tries === 0 && c.n % 30 === 0) at.push('chapter' + c.n / 30);   // 章の最後を一発で解いた
+  if (c.mode === 'daily' && c.tries === 0 && [3, 7, 30].includes(streak())) at.push('streak' + streak());
+  if (c.mode === 'endless' && c.n >= 15 && c.n === P.best) at.push('endless' + Math.floor(c.n / 15));
+  const key = at.find(k => !P.asked.includes(k));
+  if (!key || done < 20 || Date.now() - P.lastAsk < 30 * 864e5) return false;
+  P.asked.push(key); P.lastAsk = Date.now(); save();
+  setTimeout(() => Native.post('review'), 900);                                            // 正解の表示を見てから
+  return true;
+}
+function win() {
+  const c = V.cur; c.won = true; c.msg = ''; c.bad = null; V.sheet = 'win'; V.copied = false;
+  if (c.p.t === 'fill') c.sel = { c: c.p.ans[0], e: c.p.ans[1] };
+  if (hsKey(c)) delete P.hs[hsKey(c)];
+  if (c.mode === 'stage') { if (!P.stars[c.n]) P.stars[c.n] = c.tries === 0 ? 3 : c.tries === 1 ? 2 : 1; delete P.tries[c.n]; }   // 星は最初にクリアしたときの成績
+  if (c.mode === 'daily' && !solved(c.date)) { P.daily[c.date] = Math.min(99, c.tries + 1) + (c.hinted ? 100 : 0); P.dtry = { d: '', t: 0, h: false }; }
+  if (c.mode === 'endless') { c.n++; if (c.n > P.best) P.best = c.n; }
+  save(); tone([660, 880, 1320], 0.09); Native.post('haptic', { kind: 'success' }); const asked = Native.has() ? maybeAskReview(c) : false; Native.post('cleared', { mode: c.mode, review: asked });   // 評価を頼んだクリアでは全画面広告を出さない
+}
+function miss(msg, bad) {
+  const c = V.cur; c.tries++; c.msg = msg; c.bad = bad || null; c.err = true;
+  if (c.mode === 'stage' && !P.stars[c.n]) P.tries[c.n] = Math.min(99, c.tries);
+  if (c.mode === 'daily') P.dtry = { d: c.date, t: Math.min(99, c.tries), h: c.hinted };
+  if (c.mode === 'endless') { c.over = true; V.sheet = 'over'; Native.post('over', { n: c.n }); }
+  save(); tone([196], 0.16); Native.post('haptic', { kind: 'error' });
+}
+let swallow = false;
+const a0 = el => el.dataset.a;
+document.getElementById('app').addEventListener('click', ev => {
+  const el = ev.target.closest('[data-a]'); if (!el || el.disabled || V.adOn) return;
+  if (el.closest('.sheet') && Date.now() - sheetAt < 600) return;                           // シートが出た直後の二度押しで読まずに進まない
+  if (V.wait && (el.closest('.sheet') || a0(el) === 'home')) return;                        // 動画を待っている間はシートのボタンもホームも押せない(報酬が消えないように)
+  const a = el.dataset.a, v = el.dataset.v, c = V.cur, playing = c && !c.won && !c.over;
+  if ((a === 'word' || a === 'unslot') && swallow) return;                                   // ドラッグを離した瞬間のクリックだけ無視する
+  if (['word', 'unslot', 'emptyslot', 'decide', 'pick', 'opt', 'hint'].includes(a) && Date.now() < (V.readyAt || 0)) return;   // 問題の始めの0.5秒は効かない(「つぎへ」の二度押し対策)
+  V.notice = '';
+  if (a === 'home') { V.view = 'home'; V.sheet = null; V.promo = false; }
+  else if (a === 'daily') start('daily', 0);
+  else if (a === 'stages') { if (cleared() >= 300) { V.view = 'list'; render(); return; } const n = nextStage(); if (WEB() && n > CONFIG.webStageLimit) { start('stage', CONFIG.webStageLimit); V.sheet = 'getapp'; } else start('stage', n); }
+  else if (a === 'continue') { if (V.view === 'play' && c && c.mode === 'endless' && c.over && !c.contUsed) askReward('continue'); }
+  else if (a === 'stage') { const n = Number(v); if (WEB() && n > CONFIG.webStageLimit) { start('stage', CONFIG.webStageLimit); V.sheet = 'getapp'; } else start('stage', n); }
+  else if (a === 'endless') start('endless', 0);
+  else if (a === 'list') V.view = 'list';
+  else if (a === 'chap') { V.chap = Number(v); V.view = 'chap'; }
+  else if (a === 'cal') { V.month = null; V.view = 'cal'; }
+  else if (a === 'month') V.month = new Date(V.month.getFullYear(), V.month.getMonth() + Number(v), 1);
+  else if (a === 'set') V.view = 'set';
+  else if (a === 'lang') { P.lang = v; save(); }
+  else if (a === 'size') { P.large = v === 'true'; save(); }
+  else if (a === 'sound') { P.sound = v === 'true'; save(); }
+  else if (a === 'bgm') { P.bgm = v === 'true'; save(); if (P.bgm) bgmStart(); else bgmStop(); }
+  else if (a === 'buy') { if (!V.buying) { V.buying = true; Native.post('purchase'); } }
+  else if (a === 'restore') { if (!V.buying) { V.buying = true; Native.post('restore'); } }
+  else if (a === 'rate') Native.post('writeReview');
+  else if (a === 'privopts') Native.post('privacyOptions');
+  else if (a === 'open') { if (Native.post('open', { what: v })) ev.preventDefault(); return; }
+  else if (a === 'license') V.sheet = 'license';
+  else if (a === 'getapp') { if (CONFIG.appStoreUrl) location.href = CONFIG.appStoreUrl; return; }
+  else if (a === 'repair') askReward('streak');
+  else if (a === 'closesheet') V.sheet = null;
+  else if (a === 'gethint') askReward('hint');
+  else if (a === 'next') { V.promo = false; Native.post('breakpoint'); if (c.mode === 'stage') { const n = Math.min(300, c.n + 1); if (WEB() && n > CONFIG.webStageLimit) V.sheet = 'getapp'; else start('stage', n); } else { const n = c.n, used = c.contUsed; start('endless', n); V.cur.contUsed = used; } }
+  else if (a === 'share') {
+    const p = c.p, eq = p.eqs[0], n = c.tries + 1, sq = '🟥'.repeat(Math.min(4, n - 1)) + '🟩';
+    const text = t().shareText(dailyNo(c.date), `${eqText(eq[0])} = ${eq[1]}`, sq, n, c.hinted, streak());
+    const full = CONFIG.shareUrl ? text + '\n' + CONFIG.shareUrl : text;
+    if (!Native.post('share', { text: full })) {
+      if (navigator.share) navigator.share({ text: full }).catch(() => {});
+      else { try { navigator.clipboard.writeText(full).then(() => { V.copied = true; render(); }, () => {}); } catch (e) {} }
+    }
+  }
+  else if (!playing) return;
+  else if (a === 'pick') { const i = Number(v), p = c.p; if (i === p.ans) win(); else { c.out.push(i); const f = failing(p.eqs, p.choices[i]); miss(explain(p.eqs[f.i][0], p.choices[i]), f); } }
+  else if (a === 'opt') {
+    const i = Number(v), p = c.p;
+    if (i === p.ans) win();
+    else { c.out.push(i); const s0 = calc(p.eq, p.rules).steps[0], n0 = p.eq.length - s0.a.length + 1; miss(p.eq.length > 2 ? t().firstStep(`${eqShort(p.eq.slice(0, n0))} → ${s0.a[0]}`, byLabel(p, s0.by)) : t().wrongCalc); }
+  }
+  else if (a === 'word') { const k = v[0]; if (!(c.lock && k === 'c')) { c.sel[k] = v.slice(2); c.msg = ''; c.bad = null; } }
+  else if (a === 'unslot') { if (c.lock && v === 'c') c.err = false, c.msg = t().lockedByHint; else { c.sel[v] = null; c.msg = ''; c.bad = null; } }
+  else if (a === 'emptyslot') c.err = false, c.msg = v === 'c' ? t().tapBlue : t().tapOrange;
+  else if (a === 'decide') {
+    const r = [c.sel.c, c.sel.e]; if (!r[0] || !r[1]) return; const f = failing(c.p.eqs, r);
+    if (!f) win(); else if (c.lastWrong === r.join('>')) { c.msg = explain(c.p.eqs[f.i][0], r); c.bad = f; } else { c.lastWrong = r.join('>'); miss(explain(c.p.eqs[f.i][0], r), f); }
+  }
+  else if (a === 'hint') {
+    if (Date.now() - (V.hintAt || 0) < 500) return; V.hintAt = Date.now();               // 二度押しで2個減らない
+    const kind = nextHint(c), T = t(), p = c.p;
+    if (!kind) { c.err = false; c.msg = T.noMoreHint; render(); return; }
+    if (kind === 'condFree') { c.sel.c = p.ans[0]; c.lock = true; c.err = false, c.msg = T.hintCond(flat(ph().c[p.ans[0]])); c.bad = null; render(); return; }
+    if (!P.premium && P.hints <= 0) V.sheet = 'nohint';
+    else {
+      if (kind === 'cond') { c.sel.c = p.ans[0]; c.lock = true; c.err = false, c.msg = T.hintCond(flat(ph().c[p.ans[0]])); }                 // 正しい条件カードを入れる
+      else if (kind === 'dropE') { c.sel.c = p.ans[0]; c.lock = true; const h = p.hand.find(x => x[0] === 'e' && x.slice(2) !== p.ans[1] && !c.gone.includes(x)); c.gone.push(h); if (c.sel.e === h.slice(2)) c.sel.e = null; c.err = false, c.msg = T.hintDrop; }   // ちがう効果カードを1枚消す
+      else if (kind === 'eff') { c.sel.c = p.ans[0]; c.sel.e = p.ans[1]; c.lock = true; c.err = false, c.msg = T.hintEff(flat(ph().e[p.ans[1]])); }   // 最後のヒント: 正しい効果カードも入れる
+      else { const n = (p.choices || p.opts).length; for (let i = 0; i < n; i++) if (i !== p.ans && !c.out.includes(i)) { c.out.push(i); break; } c.err = false, c.msg = T.hintDrop; }
+      c.hinted = true; c.bad = null; if (!P.premium) P.hints--; keepHint(c);
+      if (c.mode === 'daily') P.dtry = { d: c.date, t: c.tries, h: true };
+      save();
+    }
+  }
+  render();
+});
+// カードのドラッグ（タップでも置ける）
+let drag = null;
+function endDrag() { if (!drag) return; if (drag.g) drag.g.remove(); drag.el.classList.remove('lifting'); document.querySelectorAll('.over').forEach(e => e.classList.remove('over')); drag = null; }
+const slotAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('.slot'); };
+document.getElementById('app').addEventListener('pointerdown', ev => {
+  if (drag) return;                                                                          // 2本目の指は無視する
+  const el = ev.target.closest('.word, .slot.full'); if (!el || el.disabled || ev.button > 0 || !V.cur || V.cur.won || V.cur.over) return;
+  const from = el.classList.contains('slot') ? el.dataset.k : null;
+  if (from === 'c' && V.cur.lock) return;
+  drag = { k: from || el.dataset.v[0], w: from ? V.cur.sel[from] : el.dataset.v.slice(2), from, el, x: ev.clientX, y: ev.clientY, on: false, pid: ev.pointerId };
+});
+window.addEventListener('pointermove', ev => {
+  if (!drag || ev.pointerId !== drag.pid) return;
+  if (!drag.on) {
+    if (Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 12) return;
+    const r = drag.el.getBoundingClientRect(); drag.on = true; drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
+    drag.g = drag.el.cloneNode(true); drag.g.classList.add('ghost-card'); drag.g.style.width = r.width + 'px'; drag.g.style.height = r.height + 'px';
+    document.body.appendChild(drag.g); drag.el.classList.add('lifting');
+  }
+  drag.g.style.transform = `translate(${ev.clientX - drag.dx}px,${ev.clientY - drag.dy}px)`;
+  const s = slotAt(ev.clientX, ev.clientY);
+  document.querySelectorAll('.over').forEach(e => { if (e !== s) e.classList.remove('over'); });
+  if (s && s.dataset.k === drag.k && !drag.from) s.classList.add('over');
+});
+window.addEventListener('pointerup', ev => {
+  if (!drag || ev.pointerId !== drag.pid) return;
+  if (!drag.on) { drag = null; return; }
+  const s = slotAt(ev.clientX, ev.clientY), d = drag, c = V.cur; endDrag(); swallow = true; setTimeout(() => { swallow = false; }, 0);
+  if (c && !c.won && !c.over) {
+    const k = s ? s.dataset.k : null;
+    if (!d.from && k === d.k && !(c.lock && k === 'c')) { c.sel[k] = d.w; c.msg = ''; c.bad = null; }      // 手札から自分の枠へ
+    else if (d.from && k !== d.from && !(c.lock && d.from === 'c')) { c.sel[d.from] = null; c.msg = ''; c.bad = null; }                   // 枠の外へ出したら手札に戻る
+  }
+  render();
+});
+window.addEventListener('pointercancel', ev => { if (drag && ev.pointerId === drag.pid) { endDrag(); render(); } });
+window.addEventListener('resize', fit);
+render();

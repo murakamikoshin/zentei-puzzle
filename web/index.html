@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>1+1=4 前提パズル</title>
+<style>
+@font-face{font-family:"Yusei Digits";src:url(data:font/woff;base64,d09GRgABAAAAAA9EAA8AAAAAFVwAAQABAAAAAAAAAAAAAAAAAAAAAAAAAABHUE9TAAANGAAAANUAAAG+q6S4wkdTVUIAAA3wAAAAlgAAANwfbCo3T1MvMgAAAdAAAABRAAAAYIFhiqhjbWFwAAACuAAAAFMAAABqAb0CZmdhc3AAAA0QAAAACAAAAAgAAAALZ2x5ZgAAA3AAAAizAAAMhCXcIo9oZWFkAAABWAAAADYAAAA2Jf6uTmhoZWEAAAGQAAAAIAAAACQIcwMRaG10eAAAAiQAAACUAAAAvIioEKhsb2NhAAADDAAAAGIAAABiWbZWiG1heHAAAAGwAAAAHQAAACAAOgDnbmFtZQAADCQAAADYAAABzigaPrFwb3N0AAAM/AAAABMAAAAg/58AMnZoZWEAAA6IAAAAIgAAACQH1RIWdm10eAAADqwAAACXAAAAvJYYHiQAAQAAAAEzMy0/3ltfDzz1AAsD6AAAAADb0B3tAAAAAOcmGVQAHP+jA80DVAAAAAYAAgAAAAAAAHicY2BkYGDp+PeAgYH5BYMMgxTzWQZGBlSgBwBzsQSMeJxjYGRgYDBg8GFgZpjJwMwA4iEAMwMjABnhASIAAAB4nGNgYb7COIGBlYGBqYspgoGBwRtCM8YxGDEaMTAwMbAxwAEzAxIoScwrZXBgUGC4zlzwv4OBgaWDUYGBgYERJMf4j+kHAwODAgMzABkkDAsAAAB4nE2MIQoCURRFz3svmuzjH1GDZYpgm2ARq5g0aTIIjmAQQYMbcAfuQHdiMbqEh9kFyJcvGA6HC4drTk8nBDlTaotMCzKd09acpo4otE+uM4J2COZU5uwT6z9HVslbmVLKnSA3gjzoWo2FOVdzLuYMzDnF7ttmDDXQ0Drj9LczZyPv2MlBjmAOcf8w58lLlh9voS68eJxjYGBgYmBgYGZgYBBhYGZgBNMsDGEMDAwCDAJgcQUGbQZ9BksGWwZ7huv//0NFdBkM4CIcINH/F/+////ofwjYDAYGHgYEUGNQYFACAORlEhkAAAAAAAArAFUAigDuARwBZQG0AeICNwJ9AooClwKkArECvgLLAtgC5QLyAv8DKQNvA74ECAQ8BEsEWgRqBIcEpATBBNsFKwVLBVgFZQVyBYsFmAWYBZgFvAXwBhsGKAY1BkIAAHicdVZrbBTXFT733t2ZfXl2ZmdmH971eGfGnjGsY5ud2Rk/dtcvbAw22LxUXkHQYMLblDTghEcDJGwpEvRH1VQKtD/6SJWkaRVALSqkjaIqlapKbUSVqsqPpKpaNRINiuQmQsJb3dmFGKOuZubO3nPPPed+3zlnDmBQqv/FNsEQhkYAlI/LEqNrRsF2EhojS/G4lXecgm0YyD35QuXs6QsXL4yuNwdazXKr2kPw21ffu337N796p/iTl3e9smnT9/c+eWE1AIIiAJIJQAqgVWJ0uqPA6JppGkbBdl0nkYjHZSRLXJGTfH6G5Bqi/nUhaUUDr3GSxKE5jMJEDAciL4skiGINdM8MAPYRAjpAa16WdFUr2G4ZU+d0jWGpFTdm5eP0CAyLbqrq/PcykZ3fnmzqSrvDPpwtazjyWf/egbFz24uKEgtH9rz3U9cYajv9vKYht/tJ17ny9j7PUnUORwmCcQDXcCwrn6AwUEOmYXYtMwqGLdsFu2C7dsEp2K5jlclCNwy3jOuOsPE6ogqO8WXFF3mmbGeWFxsZRH9s0ipnw01d6WWjLMqWeQGxQ4dG+/cO5Ivdzsln93/zTUFQT/VP9pYaMRIxxpgQgjFGCNGbx1zLoGUMmtNTaoxfub/obnOndiSTG4d37f4qIIoUHsRfgEJZ0HWtUFA1V6Tgs8QSbMvKy4JFodTRx2pZnf9nC7PFny1q/g3X1LLar9JL3aJjp5n4iHb/Ls6q6v2PFIVilK3OYUQIWBQjj1MKUw2nGg7UlJXIJ1TPAus4D7jRNcPIx4RYJNgQ1iebe1acbhprDwaSuAGpZSGAQFXvhaJNDRNHBoa/vjI7PtYc4KLBEMNKwldW3BAE0oSeyqKQotzDuHdmTf9T3WEJMDxRncNLCIEl4HhRV4vjGhOJuCyxLKPpmmFSnjhc98cv1ZmlPuMlffvHXjqfKe0a61vTk/an8oQhYQFHXbOpvVn0a+PmyO7u+RcvWn3p9oy5OfWX5dPudy/t/MX5ybaxrhArMmEUCg8uz2880CPGi/vJvzdN2Gs7evOAoLn6GSbER7OslTFNwxV1Mc7orGYSw7HcGkws+hrTXNSYb33IIYEvq4ingxRA4woSmglDNHx5/m+8iLJoDS+iSCPjAyCgVOdwHyGQgRz0AKAvYS7Yjus9HSuvYFliyKNZTR4enk6j1/rXjc6umjo5tn7QHR08tHzZ5uVtg9cL5ZZuJW2pWUcujbcNtJhDbRPodNO+Ut/WfMeG3uEZRdnTZ21y9OK46WxHS1Z3L53oyo0Yrcvb7+9bOZxb1dE51TVcAqDV5h4OEQJJ6HiAg7uQJ1ZiJbZV8vxzXcct2NQ/yhd6jWkuaUzOXHp4tm1kc35yxvEjNP9Kd5e8rD1Ck6lUkHO6nPJg+gf/0glr+6rc4DPjPuJnwjumnS0Fn5/4mAgzuq2ld6xahUOoSJ4n66ACCGbJYYDfwgAAVKswi7eSWWJDBfBiCTpAjpMNUAGySHIQ7STPeRLfYzqd5DBZDRXwP6YzQ46TKagA85hkBTlOhqEC7CLJPnSQnCBroQKBx3QK5Lh3nuAiyRG0uy4JLZTQOo0m4SM8B2kAMR+XhXqt9jCnsVMmruO8mUg3RK0QHwwsJQjzkuALJPFcrHH+akaIy5c4QSABH2MuWxqMhQCBgsbRz/AdWhlEL+g4wlr1DwtHPLLdss8zwch1g7bj3G0e6tFVd2goc6Mx1Zhq6Bld0cMllagyMtKtqekneuMNOh/PbcN3wpnOFtNpa2lL8+GQSKmPcFHR7GzOdpqtSrY7lZYS5aEUeL4Mo4v4LvR653ukIBdsx/OqXrOMB1OO86VrtcD8e+eaTikWE55eu22znJH1gGoU9NFBNhwIlXpFw8xlM3qqMaBP4LvRrnxTe1xqN0s9Tke2OWVE4py+rF0WgoFIRG3OqIqUbeKS8hJdBgRtyEVv4S+8nK0BpGsyLZZ1Cur2H3jKYVmKW1a+QCfojCxZ6JIQYyQrqOq8xEozLYo/4I83qk3ET3ixPcDxbXwsiD7lYjE5OJaN8S1NXFTkSqM9oWxWaAwuyXdEZCH4Pq8o/PtBitgOKOPX8Qf024E8qyzHskydJbfMuo6DNw8Ggj7cNji5YXLAxGw6MBoMEGSUJtZNlE0cNPEH0UDITwrrnz64e72FQxk5HGJwfu30vum1Fg5laUy+DgFyHs+BAakpABPi6MP5W8CAPEOll6v3yA9q0iKAAfI0AAtJdGf+3WoVBqr3yB/xXTAhBaeBaidxev5dYCChUe0Xqv8iB/Hv4FVIwSzJPoz3VyFeLaDvPPxfARlmCVqYKdU/k4P4dl3TXqBJV4YXaCarfejsI5o/JHtIV00Tf7pAk67cuEAzAbNkzYIcHAGAP8ARiAK4D4mtAT4icUO0HxripCk6dtAHraNN1XkM+B6Y4AKItdWuUwsThmG9q96IuA8CWnyY3DUjV0SuxEnIf+zMgdlUsSAnCYpxpaiESNLOtabz+b6BH3kNmvdAb0UlKfrG5YPTub6OVKjbiopStKPYLgl5e/XKb9z/mK6L1/xDMFX9HL1DEAgALq3ytJZ4jYcsSezvQ4rTiNDndMBixhf0xwnjwzcevHkV+MfwCclBBbKLatlRdJgcIeuhAuoiyQz6OXmOZKEC2qIqN4AIuoZGoAFAtB1LreWaqhkDEoe6qM/zf+IkpNO3BlGoVtFxdBPdIl1QAWPxXrADXcc2rZj1noretmUVvH5KpjdtqJbyZf6YLB/jy/xRWT76rCzfknn5qixflXnZ2+cIuoY5mmdiPpFwKSe0R6EQ6bRT9jpJ2lhR9KxzQnDLlqBgC/4zZ/2CLQS3bvX+nT3jFzAXOXEiEgkwV68zgUjk1Cn6fv0qE4gAhgH4D7qGfgkNXo1/5PTy/8fiEVyuhKPRcCjKXaiP1Sr8Ff0av+Hhs3QRC5+gm/icJ8k9KkG70U3c6UnaF0r+B0kaTAUAeJyNz71Kw2AYhuErtiou4uTg9A0iOthUB4d2EmehiAi61RLb+NOUNBk8rR6FR+DxiB9Bq1hweOEe3ucPm+60JO0tLGg4sWvR8Jptbw239Lw33HaQ7DS8bi85a3jDfjJwoTDzqpQbm6gEp7rxgmsTmeBWbS6TCy4NjeVGgoFS4VFmFJXnapWJQmkuOIyOlZm5nlQalZ8ftXsdI4UXqcrQVO1J7kFhqpIupX5nHq3ociUzVns2VDrRiQu6+l/e/T/9jn8pVy39+XUjiwvz2DUs5f0j4wOwnUfreJxjYGYAg/9zGIwYsAAAKoMB0QAAAQAB//8ACnicdY/BbcMwDEUfZcVWlADdoIjvOXSEHIqecuwKvbRADx2qG2QDbeANvIEmYEBGdlCgESGRn/z8pBAg88wReX07v5OIAKpYRb4+fr5JFvmNBBJCIsiLMeUkJ/bsQT8X+xu7Wm1+0qqz1hVXnd3PrVYXbntn51SeFnSr6HRX0aKTFi0tP+mvIR4eZ1+sC9yXO3/VtLltgvEdFedftFrnTWndx3b470/FVQwHAkIGDoxkAjvEzSoDHR2BSKRjw4YtPT2ZgYFIInluy45MJjEy0l8B6M+VWAAAAHicLc1JakJBAIThr9uniNHnEN0YJ5wNZsBlliJZucwFguABRLy+8ho3VfBTg4CaiR/h8Hv8U5XB/S4iiOfL/0l+u1x3uolIGkQV+5QOqoKtmJYKnntTMlXWT14SZAZPVnSjLG0V3ehbz4u6hlxTS1vHq66hkbGZuYWVjQ+fvtJDUEPfIH1ONSwttayttb3b6jwAug4M4wAAeJxjYBRgYPzyj4fxC/MLBpn/X5jPMjAwMDIgAz0ArCMG/wAAeJw1jT0KAkEUg/NerrHuitrJNoLdFjZiK3ZWgrU/U4mwjWBtaSGIF/AE3sJj5ABTi4yMhED4AgmFEYUdhUBhS2FP4Zhz8uaffYHSLmi8h8JrFL5C3yt0fYbax6h8idIHKCm0FM4UTnnrlln7Y1c8+cCdb0wo/1A4pF+LmFpExyLmlA8tpp7BIgNlDWVryl6JJ30Bvaw0vQA=) format("woff");font-display:block}
+:root{
+  /* 方眼ノートと赤ペン採点。1画面完結・スクロールなし。色は紙・インク・赤ペン・青(条件)・朱(効果)だけ。通信なしで動く */
+  --paper:#f7f8f3; --grid:#d5e3ea; --grid2:#b9cfdb; --ink:#1f2d3a; --soft:#56646f; --card:#ffffff; --line:#7d8f99; --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .25  0 0 0 0 .3  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); --shade:rgba(60,80,90,.10); --lift:0 1px 0 rgba(31,45,58,.10),0 3px 8px rgba(31,45,58,.08);
+  --red:#c62d22; --green:#1d7a4f; --blue:#2458a6; --vermil:#a8440f; --blue-bg:#e6eefb; --vermil-bg:#fcebdd;
+  --num:"Yusei Digits","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --body:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#1d3229; --grid:#264337; --grid2:#30523f; --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); --shade:rgba(0,0,0,.28); --lift:0 1px 0 rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.22); --ink:#f0efe6; --soft:#a9b9ae; --card:#27443a; --line:#7a9a8a;
+    --red:#ff8a7a; --green:#8fdcb2; --blue:#9cc4ff; --vermil:#ffb07c; --blue-bg:#27425f; --vermil-bg:#553a28; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#1d3229; --grid:#264337; --grid2:#30523f; --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); --shade:rgba(0,0,0,.28); --lift:0 1px 0 rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.22); --ink:#f0efe6; --soft:#a9b9ae; --card:#27443a; --line:#7a9a8a;
+  --red:#ff8a7a; --green:#8fdcb2; --blue:#9cc4ff; --vermil:#ffb07c; --blue-bg:#27425f; --vermil-bg:#553a28; color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+html{font-size:17px;-webkit-text-size-adjust:100%} html.large{font-size:20px}
+body{background-color:var(--paper);background-image:var(--grain),radial-gradient(ellipse at 50% 38%,transparent 55%,var(--shade) 130%),linear-gradient(var(--grid2) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid2) 1.5px,transparent 1.5px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:220px 220px,100% 100%,120px 120px,120px 120px,24px 24px,24px 24px;background-position:0 0,0 0,-1px -1px,-1px -1px,-1px -1px,-1px -1px;color:var(--ink);font-family:var(--body);font-weight:600;line-height:1.4;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#app{height:100%;max-width:480px;margin:0 auto}
+main{height:100%;display:flex;flex-direction:column;position:relative;padding:calc(6px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));gap:6px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;flex:none}
+.back{height:44px;border:none;background:none;font-size:.9rem;font-weight:700;color:var(--soft);padding:0 8px 0 0;min-width:60px;text-align:left;white-space:nowrap;flex:none}
+.icon{width:48px;height:48px;border:none;background:none;font-size:1.9rem;line-height:1;color:var(--soft)}
+.where{font-weight:700;font-size:1rem;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hintb{min-width:84px;height:44px;border:1.5px solid var(--line);border-radius:20px;background:var(--card);font-size:.85rem;font-weight:700;padding:0 10px;white-space:nowrap}
+.hintb:disabled,.hintb.spent{opacity:.45} .ghostsp{visibility:hidden;min-width:0;width:48px;padding:0;border:0}
+.ask{margin:0;text-align:center;color:var(--ink);font-size:1rem;text-wrap:balance;flex:none}
+.board{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;--s:1}
+.inner{display:flex;flex-direction:column;gap:calc(8px * var(--s));max-width:100%}
+.eqs{display:grid;justify-content:center;gap:calc(4px * var(--s))}
+.eq{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-family:var(--num);font-size:calc(38px * var(--s));line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n3 .eq{font-size:calc(34px * var(--s))} .n4 .eq{font-size:calc(29px * var(--s))}   /* 式は「文字の大きさ」で変えない(大きくするとカードに場所を取られて式が縮むため)。もとから十分大きい */
+.mk{min-width:1.6em;color:var(--red);text-align:left;font-family:var(--body);font-size:.75em;display:flex;align-items:baseline;gap:.15em}
+.mk .got{font-family:var(--num);font-size:.8em;opacity:.9}
+html:not([lang=ja]) .eq.ok .mk,html:not([lang=ja]) .sheet.win strong{color:var(--green)}
+html:not([lang=ja]) body{font-family:system-ui,-apple-system,"PingFang SC","PingFang TC","Apple SD Gothic Neo","Noto Sans CJK SC","Noto Sans KR",sans-serif}
+html[lang=ko] .choice,html[lang=ko] .rule,html[lang=ko] .word,html[lang=ko] .slot,html[lang=ko] .made,html[lang=ko] .ask,html[lang=ko] .msg,html[lang=ko] .note,html[lang=ko] .sheet p,html[lang=ko] .big small{word-break:keep-all}
+html[lang^=zh] .choice,html[lang^=zh] .rule,html[lang^=zh] .word,html[lang^=zh] .slot,html[lang^=zh] .made{word-break:keep-all;overflow-wrap:anywhere}
+html[lang=zh-Hant] body{font-family:system-ui,-apple-system,"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+.note{margin:0;text-align:center;font-size:max(14px,.85rem);color:var(--soft);font-weight:500;text-wrap:balance}
+.msg{margin:0;min-height:1.4em;text-align:center;font-size:.9rem;font-weight:700;color:var(--red);text-wrap:balance;flex:none}
+.answer{display:flex;flex-direction:column;flex:none}
+html[lang=ja] .choice,html[lang=ja] .rule,html[lang=ja] .word,html[lang=ja] .slot,html[lang=ja] .made,html[lang=ja] .ask,html[lang=ja] .note,html[lang=ja] .msg{word-break:keep-all;overflow-wrap:anywhere}
+.msg.info{color:var(--ink);font-weight:600}
+.settings>*{flex-shrink:0}
+.sheet.waiting button:not([disabled]){opacity:.45;pointer-events:none}
+.promo{border:none;background:none;color:var(--soft);font-size:.8rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:36px;padding:0 4px;align-self:center}
+.choices{display:flex;flex-direction:column;gap:6px}
+.choice{text-wrap:balance;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--lift);padding:6px 12px;font-size:.98rem;font-weight:700;text-align:center;line-height:1.25}
+.choice.out,.opt.out,.word.out{opacity:.3;text-decoration:line-through}
+.choice.hit{border-color:var(--red);color:var(--red)}
+.rules{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.rule{border:1.5px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--lift);padding:5px 12px;font-weight:700;font-size:max(13px,calc(.98rem * min(var(--s), 1)));text-align:center;text-wrap:balance;line-height:1.25}
+.rule small{display:block;font-size:.8rem;color:var(--soft);font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{min-height:60px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--lift);font-family:var(--num);font-size:1.8rem}
+.fill{display:flex;flex-direction:column;gap:6px}
+.slots{display:flex;flex-direction:column;gap:5px}
+.frame{display:flex;align-items:center;gap:8px}
+.sep{font-weight:700;font-size:1rem;min-width:2.2em;flex:none}
+.slot{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:12px;background:transparent;font-size:.85rem;color:var(--soft);font-weight:700;padding:2px 8px;text-align:center;line-height:1.2}
+.slot.c{border-color:var(--blue);color:var(--blue)} .slot.e{border-color:var(--vermil);color:var(--vermil)}
+.slot{font-family:inherit} .slot.full{border-style:solid;font-size:.95rem}
+.slot.full.c{background:var(--blue-bg)} .slot.full.e{background:var(--vermil-bg)}
+.slot.locked{border-width:3px}
+.slot.over{border-style:solid;border-width:3px}
+.hand{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hand .col{display:flex;flex-direction:column;gap:6px}
+.word{min-height:46px;border-radius:12px;border:1.5px solid;box-shadow:var(--lift);font-weight:700;font-size:.9rem;padding:2px 6px;line-height:1.2}
+.word.c{border-color:var(--blue);background:var(--blue-bg);color:var(--blue)}
+.word.e{border-color:var(--vermil);background:var(--vermil-bg);color:var(--vermil)}
+.word:disabled{opacity:.25;box-shadow:none}
+.word:active:not(:disabled),.choice:active:not(:disabled),.opt:active:not(:disabled),.big:active:not(:disabled){transform:translateY(1px);box-shadow:none}
+.word,.slot.full{touch-action:none}
+.word.lifting,.slot.lifting{opacity:.3}
+.ghost-card{position:fixed;left:0;top:0;z-index:10;pointer-events:none;flex:none;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.go{min-height:54px;border:none;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;font-size:1.05rem;padding:0 20px;flex:1}
+.go:disabled{opacity:.3}
+.ghost2{min-height:54px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-weight:700;padding:0 18px}
+.ghost2.wide{flex:1} .center{display:flex;align-items:center;justify-content:center}
+.sheet{position:relative;flex:none;margin:0 calc(-16px - env(safe-area-inset-right)) calc(-12px - env(safe-area-inset-bottom)) calc(-16px - env(safe-area-inset-left));background:var(--card);border-top:2px solid var(--ink);border-radius:20px 20px 0 0;padding:14px 20px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:stretch;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.12);z-index:5}
+.sheet strong{font-weight:800;font-size:1.7rem;color:var(--red);line-height:1.1}
+.sheet strong.plainh{color:var(--ink);font-size:1.3rem}
+.sheet p{margin:0;font-size:.92rem}
+.sheet .made{font-size:1.1rem;font-weight:800;text-wrap:balance}
+.sheet .made.num{font-family:var(--num);font-size:1.6rem;font-weight:400}
+.sheet .trace{font-size:.86rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.sheet .small{font-size:.8rem;color:var(--soft)}
+.stars{font-size:1.5rem;color:var(--red);letter-spacing:6px} .stars i{font-style:normal;color:var(--soft);opacity:.45}
+.row{display:flex;gap:8px}
+.home{justify-content:space-between;padding-top:calc(40px + env(safe-area-inset-top))}
+.brand{text-align:center;position:relative}
+.logo{font-family:var(--num);font-size:4rem;line-height:1.1}
+.sub{color:var(--soft);font-weight:700;letter-spacing:.2em}
+html:not([lang=ja]) .sub{letter-spacing:.04em}
+.big{padding:4px 10px;text-align:center} .big small{text-wrap:balance}
+.menu{display:flex;flex-direction:column;gap:10px}
+.big{min-height:80px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--lift);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.big span{font-size:1.3rem;font-weight:800} .big small{font-size:.85rem;color:var(--soft)}
+.big.primary{border:2.5px solid var(--red)} .big.primary span{color:var(--red)}
+.big:disabled{background:transparent;box-shadow:none;border-style:dashed} .big:disabled span{color:var(--soft)}
+.repair{min-height:48px;border:1.5px solid var(--red);border-radius:14px;background:none;color:var(--red);font-weight:700;font-size:.88rem}
+.foot{display:flex;justify-content:space-between;gap:8px}
+.foot button{flex:1;min-width:0;padding:0;min-height:48px;border:none;background:none;color:var(--soft);font-weight:700;font-size:.9rem}
+html[lang=es] .foot button,html[lang=pt] .foot button{font-size:.78rem}
+.chaps{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.chrow{flex:0 1 52px;min-height:36px;display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-weight:700}
+.chrow:disabled{opacity:.4}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--grid);overflow:hidden} .bar i{display:block;height:100%;background:var(--red)}
+.chrow small{color:var(--soft);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:8px;max-height:560px;margin:auto 0}
+.cell{border:1.5px solid var(--line);border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;min-height:0}
+.cell b{font-family:var(--num);font-weight:400;font-size:1.15rem} .cell small{font-size:.75rem;color:var(--red);height:1em;line-height:1}
+.cell.done{border-color:var(--red)} .cell.next{border:2.5px solid var(--ink)} .cell:disabled{opacity:.35}
+.calhead{display:flex;align-items:center;justify-content:space-between}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.wk{font-size:.78rem;color:var(--soft)}
+.day{aspect-ratio:1;max-height:48px;justify-self:center;width:100%;max-width:48px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-variant-numeric:tabular-nums;border:2px solid transparent}
+.day.done{border-color:var(--red);color:var(--red);font-weight:800}
+.day.today{background:var(--card);box-shadow:0 0 0 1.5px var(--line)}
+.streak{text-align:center;font-weight:800;font-size:1.2rem;margin:12px 0 0}
+.settings{display:flex;flex-direction:column;gap:0;margin-top:2px;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+.settings label{display:block;font-size:.85rem;color:var(--soft);font-weight:700;margin:7px 0 5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rate{margin-top:14px;width:100%}
+.settings .small{font-size:.8rem;color:var(--soft);margin:0 0 6px;font-weight:600}
+.notice{margin:8px 0 0;font-size:.85rem;color:var(--ink);text-align:center;font-weight:700}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;margin-top:4px}
+.links a,.links button{display:inline-flex;align-items:center;border:none;background:none;padding:6px 2px;min-height:44px;color:var(--soft);font-size:.78rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.chrow .st{color:var(--red);min-width:36px}
+.pair .seg button{min-width:0;padding:0 2px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.seg button{flex:1;min-height:46px;border:none;background:none;font-weight:700}
+.seg button.on{background:var(--ink);color:var(--paper)}
+html[lang=es] .word,html[lang=pt] .word,html[lang=es] .slot.full,html[lang=pt] .slot.full{font-size:.82rem}
+html[lang=es] .choice,html[lang=pt] .choice,html[lang=es] .rule,html[lang=pt] .rule{font-size:max(13px,calc(.9rem * var(--s,1)))}
+html[lang=es] .choice,html[lang=pt] .choice{font-size:.9rem}
+.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.langs button{min-height:44px;padding:0 2px;font-size:.8rem;white-space:nowrap;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:700}
+.langs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media (max-height:640px){main{gap:4px}.choice{min-height:46px;padding:4px 10px}.word,.slot{min-height:42px}.go,.ghost2{min-height:48px}.opt{min-height:52px}.big{min-height:64px}.logo{font-size:3.2rem}.home{padding-top:calc(20px + env(safe-area-inset-top))}.hand,.fill,.choices{gap:5px}}
+@media (max-height:640px){html.large{font-size:18.5px}}
+@media (max-height:600px){html{font-size:15.5px}html.large{font-size:17px}.word,.slot{min-height:40px}.settings label{margin:5px 0 4px}.choice{min-height:40px}header{min-height:42px}.go,.ghost2{min-height:44px}}
+@media (orientation:landscape) and (max-height:500px){html,html.large{font-size:13px}.choice,.word,.slot{min-height:34px}.go,.ghost2{min-height:38px}.opt{min-height:40px}header{min-height:36px}.big{min-height:46px}.logo{font-size:2rem}.home{padding-top:8px}}
+@media (prefers-reduced-motion:no-preference){.eq.ok .mk{animation:pop .3s ease-out both}.eq.ok:nth-child(2) .mk{animation-delay:.08s}.eq.ok:nth-child(3) .mk{animation-delay:.16s}.eq.ok:nth-child(4) .mk{animation-delay:.24s}.sheet{animation:up .22s ease-out}
+.sheet.win{animation:up .22s ease-out .45s both}@keyframes pop{from{transform:scale(2.2);opacity:0}to{transform:scale(1);opacity:1}}@keyframes up{from{transform:translateY(30%)}to{transform:none}}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// 自動生成(tools/freeze.js)。手で編集しない
+const STAGE_DATA = [{"t":"fill","eqs":[[[1,1],4],[[2,2],4]],"hand":["c:same","e:4"],"ans":["same","4"]},{"t":"fill","eqs":[[[2,2],8],[[1,3],4]],"hand":["c:any","c:same","e:dbl"],"ans":["same","dbl"]},{"t":"fill","eqs":[[[3,3],9],[[4,4],16]],"hand":["e:mul","c:same","e:dbl"],"ans":["same","mul"]},{"t":"fill","eqs":[[[3,6],10],[[3,9],13]],"hand":["e:dbl","e:plus1","c:any"],"ans":["any","plus1"]},{"t":"fill","eqs":[[[6,6],24],[[8,4],24]],"hand":["e:4","e:dbl","c:even"],"ans":["even","dbl"]},{"t":"fill","eqs":[[[1,5],4],[[6,4],4]],"hand":["e:same","e:4","c:even","c:any"],"ans":["any","4"]},{"t":"fill","eqs":[[[1,9],1],[[1,1],1]],"hand":["e:0","c:same","c:odd","e:same"],"ans":["odd","same"]},{"t":"fill","eqs":[[[4,8],13],[[6,2],9]],"hand":["e:dbl","c:even","e:plus1"],"ans":["even","plus1"]},{"t":"fill","eqs":[[[3,3],7],[[5,3],9]],"hand":["c:odd","e:same","e:plus1"],"ans":["odd","plus1"]},{"t":"fill","eqs":[[[5,6],12],[[6,9],16]],"hand":["e:0","c:any","e:plus1"],"ans":["any","plus1"]},{"t":"fill","eqs":[[[4,7],4],[[4,2],4]],"hand":["e:4","c:any","e:plus1"],"ans":["any","4"]},{"t":"fill","eqs":[[[4,6],20],[[3,2],10]],"hand":["e:dbl","c:even","e:same","c:any"],"ans":["any","dbl"]},{"t":"fill","eqs":[[[5,1],4],[[7,1],4]],"hand":["e:4","e:plus1","c:odd"],"ans":["odd","4"]},{"t":"fill","eqs":[[[6,2],4],[[4,4],4]],"hand":["e:4","c:even","e:dbl","c:same"],"ans":["even","4"]},{"t":"fill","eqs":[[[2,6],2],[[2,2],2]],"hand":["c:even","e:0","c:same","e:same"],"ans":["even","same"]},{"t":"fill","eqs":[[[3,3],3],[[8,8],8]],"hand":["e:same","c:same","e:0","c:odd"],"ans":["same","same"]},{"t":"fill","eqs":[[[7,3],11],[[5,5],11]],"hand":["c:same","e:plus1","c:odd","e:dbl"],"ans":["odd","plus1"]},{"t":"fill","eqs":[[[7,7],28],[[6,6],24]],"hand":["e:dbl","c:odd","c:same","e:same"],"ans":["same","dbl"]},{"t":"fill","eqs":[[[1,5],1],[[1,1],1]],"hand":["c:odd","c:same","e:same","e:4"],"ans":["odd","same"]},{"t":"fill","eqs":[[[1,3],1],[[7,2],7]],"hand":["e:same","e:dbl","c:odd","c:any"],"ans":["any","same"]},{"t":"fill","eqs":[[[4,4],4],[[8,6],8]],"hand":["c:same","e:dbl","e:same","c:even"],"ans":["even","same"]},{"t":"fill","eqs":[[[8,8],17],[[8,4],13]],"hand":["e:4","c:same","e:plus1","c:even"],"ans":["even","plus1"]},{"t":"fill","eqs":[[[3,3],12],[[7,3],20]],"hand":["c:odd","e:dbl","e:plus1","c:same"],"ans":["odd","dbl"]},{"t":"fill","eqs":[[[9,9],19],[[6,6],13]],"hand":["c:odd","e:same","c:same","e:plus1"],"ans":["same","plus1"]},{"t":"fill","eqs":[[[2,8],2],[[1,6],1]],"hand":["e:0","c:even","e:same","c:any"],"ans":["any","same"]},{"t":"fill","eqs":[[[8,2],20],[[2,2],8]],"hand":["e:dbl","e:same","c:even","c:same"],"ans":["even","dbl"]},{"t":"fill","eqs":[[[6,8],28],[[9,3],24]],"hand":["e:dbl","e:same","c:even","c:any"],"ans":["any","dbl"]},{"t":"fill","eqs":[[[7,7],28],[[9,5],28]],"hand":["e:dbl","c:odd","c:same","e:4"],"ans":["odd","dbl"]},{"t":"fill","eqs":[[[3,3],4],[[4,4],4]],"hand":["e:4","c:same","c:odd","e:plus1"],"ans":["same","4"]},{"t":"fill","eqs":[[[8,8],4],[[2,4],4]],"hand":["c:even","e:4","e:0","c:same"],"ans":["even","4"]},{"t":"fill","eqs":[[[1,4],1],[[5,4],5],[[8,7],15]],"hand":["c:big","c:4","e:same","e:big"],"ans":["4","same"]},{"t":"fill","eqs":[[[8,6],48],[[7,9],16],[[8,2],16]],"hand":["c:odd","e:mul","e:big","c:even"],"ans":["even","mul"]},{"t":"fill","eqs":[[[9,1],4],[[6,8],14],[[9,9],4]],"hand":["e:same","c:odd","e:4","c:any"],"ans":["odd","4"]},{"t":"fill","eqs":[[[5,5],5],[[7,3],7],[[3,8],11]],"hand":["e:4","c:odd","c:same","e:same"],"ans":["odd","same"]},{"t":"fill","eqs":[[[9,7],32],[[2,2],4],[[9,5],28]],"hand":["c:big","e:4","e:dbl","c:any"],"ans":["big","dbl"]},{"t":"fill","eqs":[[[5,1],7],[[7,7],15],[[6,6],12]],"hand":["c:any","e:0","c:odd","e:plus1"],"ans":["odd","plus1"]},{"t":"fill","eqs":[[[2,4],12],[[7,1],8],[[4,8],24]],"hand":["c:even","e:0","c:any","e:dbl"],"ans":["even","dbl"]},{"t":"fill","eqs":[[[3,3],7],[[6,3],9],[[8,8],17]],"hand":["e:mul","e:plus1","c:odd","c:same"],"ans":["same","plus1"]},{"t":"fill","eqs":[[[5,3],15],[[9,3],27],[[2,6],8]],"hand":["e:mul","e:4","c:big","c:any"],"ans":["big","mul"]},{"t":"fill","eqs":[[[6,4],6],[[9,4],9],[[5,2],7]],"hand":["c:4","c:any","e:mul","e:big"],"ans":["4","big"]},{"t":"fill","eqs":[[[8,6],4],[[4,6],4],[[1,8],9]],"hand":["e:mul","e:4","c:any","c:even"],"ans":["even","4"]},{"t":"fill","eqs":[[[4,4],9],[[1,5],6],[[7,4],12]],"hand":["e:4","c:any","c:4","e:plus1"],"ans":["4","plus1"]},{"t":"fill","eqs":[[[8,2],20],[[6,9],15],[[6,8],28]],"hand":["c:even","e:dbl","c:any","e:big"],"ans":["even","dbl"]},{"t":"fill","eqs":[[[1,3],8],[[2,5],7],[[3,9],24]],"hand":["c:odd","e:dbl","e:0","c:any"],"ans":["odd","dbl"]},{"t":"fill","eqs":[[[3,5],5],[[8,5],13],[[9,7],9]],"hand":["e:big","c:odd","c:any","e:0"],"ans":["odd","big"]},{"t":"fill","eqs":[[[7,3],21],[[1,1],2],[[7,5],35]],"hand":["c:big","e:big","e:mul","c:odd"],"ans":["big","mul"]},{"t":"fill","eqs":[[[4,2],8],[[8,8],64],[[8,7],15]],"hand":["e:big","e:mul","c:even","c:any"],"ans":["even","mul"]},{"t":"fill","eqs":[[[4,7],4],[[9,4],9],[[8,6],14]],"hand":["e:0","c:4","e:same","c:any"],"ans":["4","same"]},{"t":"fill","eqs":[[[3,3],9],[[7,2],9],[[5,5],25]],"hand":["e:mul","e:dbl","c:any","c:same"],"ans":["same","mul"]},{"t":"fill","eqs":[[[4,4],4],[[3,6],9],[[6,2],6]],"hand":["e:0","e:big","c:even","c:big"],"ans":["even","big"]},{"t":"fill","eqs":[[[4,8],24],[[5,8],13],[[1,4],10]],"hand":["e:dbl","c:any","e:big","c:4"],"ans":["4","dbl"]},{"t":"fill","eqs":[[[4,9],14],[[1,6],7],[[6,4],11]],"hand":["e:plus1","c:any","c:4","e:big"],"ans":["4","plus1"]},{"t":"fill","eqs":[[[9,8],18],[[1,9],10],[[8,7],16]],"hand":["e:mul","e:plus1","c:any","c:big"],"ans":["big","plus1"]},{"t":"fill","eqs":[[[4,6],11],[[8,1],9],[[4,2],7]],"hand":["e:plus1","c:even","c:any","e:same"],"ans":["even","plus1"]},{"t":"fill","eqs":[[[9,6],4],[[5,2],4],[[3,7],10]],"hand":["c:big","e:same","c:any","e:4"],"ans":["big","4"]},{"t":"fill","eqs":[[[5,5],5],[[1,1],1],[[7,6],13]],"hand":["c:same","c:any","e:same","e:plus1"],"ans":["same","same"]},{"t":"fill","eqs":[[[1,5],4],[[8,9],17],[[9,9],4]],"hand":["e:4","c:any","c:odd","e:big"],"ans":["odd","4"]},{"t":"fill","eqs":[[[3,1],3],[[9,5],9],[[6,8],14]],"hand":["c:any","c:odd","e:mul","e:big"],"ans":["odd","big"]},{"t":"fill","eqs":[[[4,1],4],[[8,4],8],[[1,6],7]],"hand":["e:4","c:any","c:big","e:same"],"ans":["big","same"]},{"t":"fill","eqs":[[[7,5],7],[[3,8],11],[[3,5],3]],"hand":["c:odd","e:big","e:same","c:any"],"ans":["odd","same"]},{"t":"fill","eqs":[[[4,8],13],[[4,4],9],[[5,1],6]],"hand":["c:4","e:odd","e:0","c:any","c:odd"],"ans":["4","odd"]},{"t":"fill","eqs":[[[4,6],20],[[5,4],25],[[8,2],10]],"hand":["c:4","c:any","e:odd","e:x5","c:big"],"ans":["4","x5"]},{"t":"fill","eqs":[[[3,6],18],[[4,2],12],[[8,8],16]],"hand":["c:big","e:dbl","e:odd","e:mul","c:dbl"],"ans":["dbl","dbl"]},{"t":"fill","eqs":[[[5,5],20],[[9,4],13],[[7,7],28]],"hand":["c:any","e:mul","c:same","e:dbl","e:plus1"],"ans":["same","dbl"]},{"t":"fill","eqs":[[[4,3],4],[[9,8],17],[[8,4],8]],"hand":["c:4","e:same","c:dbl","e:plus1","e:4"],"ans":["4","same"]},{"t":"fill","eqs":[[[9,9],19],[[6,6],13],[[5,9],14]],"hand":["c:any","e:dbl","c:same","e:same","e:odd"],"ans":["same","odd"]},{"t":"fill","eqs":[[[6,4],30],[[7,3],10],[[2,6],10]],"hand":["c:even","e:x5","c:odd","e:plus1","c:any"],"ans":["even","x5"]},{"t":"fill","eqs":[[[9,3],24],[[1,4],5],[[1,9],20]],"hand":["e:dbl","e:4","e:even","c:odd","c:any"],"ans":["odd","dbl"]},{"t":"fill","eqs":[[[9,6],16],[[5,6],11],[[7,1],9]],"hand":["c:odd","e:plus1","c:big","e:even","e:mul"],"ans":["big","plus1"]},{"t":"fill","eqs":[[[9,4],14],[[6,3],9],[[7,4],12]],"hand":["c:4","e:same","e:even","e:odd","c:any"],"ans":["4","even"]},{"t":"fill","eqs":[[[7,7],4],[[8,8],4],[[3,6],9]],"hand":["e:4","c:any","e:dbl","e:x5","c:same"],"ans":["same","4"]},{"t":"fill","eqs":[[[5,5],5],[[3,3],3],[[4,4],8]],"hand":["e:mul","e:big","c:odd","c:any","c:same"],"ans":["odd","big"]},{"t":"fill","eqs":[[[2,1],2],[[4,3],7],[[4,8],32]],"hand":["e:plus1","e:same","c:dbl","e:mul","c:even"],"ans":["dbl","mul"]},{"t":"fill","eqs":[[[7,5],24],[[3,7],10],[[7,2],18]],"hand":["c:big","e:even","e:dbl","e:0","c:any"],"ans":["big","dbl"]},{"t":"fill","eqs":[[[6,6],30],[[8,4],40],[[9,6],45]],"hand":["c:big","c:any","e:x5","c:same","e:4"],"ans":["any","x5"]},{"t":"fill","eqs":[[[4,5],20],[[9,4],45],[[5,8],13]],"hand":["c:big","e:even","e:mul","c:4","e:x5"],"ans":["4","x5"]},{"t":"fill","eqs":[[[7,7],49],[[4,1],5],[[8,8],64]],"hand":["e:same","e:mul","c:same","c:any","c:big"],"ans":["same","mul"]},{"t":"fill","eqs":[[[7,4],12],[[2,9],11],[[4,2],7]],"hand":["e:plus1","c:even","c:any","e:0","c:4"],"ans":["4","plus1"]},{"t":"fill","eqs":[[[6,1],8],[[5,3],9],[[3,9],12]],"hand":["c:any","e:plus1","c:big","e:x5","e:4"],"ans":["big","plus1"]},{"t":"fill","eqs":[[[2,4],8],[[8,3],11],[[8,6],48]],"hand":["c:any","e:odd","c:even","e:mul","c:4"],"ans":["even","mul"]},{"t":"fill","eqs":[[[6,3],6],[[1,2],1],[[7,5],12]],"hand":["e:same","e:plus1","e:mul","c:any","c:dbl"],"ans":["dbl","same"]},{"t":"fill","eqs":[[[4,4],9],[[3,3],7],[[8,9],17]],"hand":["c:even","c:any","c:same","e:plus1","e:big"],"ans":["same","plus1"]},{"t":"fill","eqs":[[[4,1],4],[[4,6],4],[[1,1],2]],"hand":["e:4","c:any","c:4","e:dbl","c:big"],"ans":["4","4"]},{"t":"fill","eqs":[[[2,2],2],[[2,9],11],[[2,8],8]],"hand":["c:even","c:any","c:same","e:big","e:x5"],"ans":["even","big"]},{"t":"fill","eqs":[[[4,2],7],[[5,3],8],[[8,4],13]],"hand":["e:odd","c:dbl","c:big","e:mul","e:big"],"ans":["dbl","odd"]},{"t":"fill","eqs":[[[5,1],7],[[9,5],15],[[5,4],9]],"hand":["c:big","e:dbl","c:odd","c:any","e:plus1"],"ans":["odd","plus1"]},{"t":"fill","eqs":[[[2,1],6],[[4,8],24],[[9,8],17]],"hand":["c:any","c:dbl","c:big","e:big","e:dbl"],"ans":["dbl","dbl"]},{"t":"fill","eqs":[[[7,3],4],[[1,9],4],[[4,3],7]],"hand":["c:big","e:mul","c:any","e:4","c:odd"],"ans":["odd","4"]},{"t":"fill","eqs":[[[4,5],4],[[3,4],3],[[6,8],14]],"hand":["e:same","c:even","c:4","e:4","c:any"],"ans":["4","same"]},{"t":"fill","eqs":[[[4,1],4],[[4,7],4],[[9,7],16]],"hand":["e:4","e:mul","c:4","e:even","c:any"],"ans":["4","4"]},{"t":"calc","rules":[["dbl","0"]],"eq":[8,4],"opts":[1,0,4,12],"ans":1},{"t":"fill","eqs":[[[9,5],9],[[3,1],3],[[6,5],11]],"hand":["e:4","e:x5","e:same","c:odd","c:any"],"ans":["odd","same"]},{"t":"fill","eqs":[[[6,1],30],[[4,0],20],[[7,7],14]],"hand":["e:same","e:x5","e:even","c:any","c:big"],"ans":["big","x5"]},{"t":"calc","rules":[["any","plus1"]],"eq":[5,0],"opts":[10,5,7,6],"ans":3},{"t":"fill","eqs":[[[4,8],13],[[4,2],7],[[7,1],8]],"hand":["c:dbl","e:same","e:odd","e:x5","c:any"],"ans":["dbl","odd"]},{"t":"fill","eqs":[[[1,1],3],[[3,5],8],[[2,2],5]],"hand":["c:any","e:mul","e:odd","c:same","e:x5"],"ans":["same","odd"]},{"t":"calc","rules":[["same","0"]],"eq":[6,6],"opts":[0,4,12,1],"ans":0},{"t":"fill","eqs":[[[5,7],24],[[7,6],26],[[6,2],16]],"hand":["e:even","c:odd","c:big","c:any","e:dbl"],"ans":["any","dbl"]},{"t":"fill","eqs":[[[1,9],11],[[0,4],5],[[5,5],11]],"hand":["c:any","c:odd","c:0","e:4","e:odd"],"ans":["any","odd"]},{"t":"calc","rules":[["4","dbl"]],"eq":[4,7],"opts":[28,22,12,11],"ans":1},{"t":"fill","eqs":[[[9,3],13],[[3,3],6],[[8,0],9]],"hand":["c:odd","c:even","e:odd","e:x5","c:big"],"ans":["big","odd"]},{"t":"fill","eqs":[[[7,3],20],[[0,8],8],[[7,1],16]],"hand":["c:any","e:4","e:dbl","c:odd","e:even"],"ans":["odd","dbl"]},{"t":"calc","rules":[["4","x5"]],"eq":[6,4],"opts":[30,24,20,10],"ans":0},{"t":"fill","eqs":[[[3,4],3],[[4,1],4],[[9,5],14]],"hand":["c:4","e:same","e:mul","c:any","e:plus1"],"ans":["4","same"]},{"t":"fill","eqs":[[[7,7],15],[[5,2],8],[[9,8],18]],"hand":["c:same","e:big","e:even","c:any","e:plus1"],"ans":["any","plus1"]},{"t":"calc","rules":[["any","odd"]],"eq":[4,8],"opts":[15,13,14,12],"ans":1},{"t":"fill","eqs":[[[1,7],4],[[9,1],4],[[4,7],11]],"hand":["e:4","e:x5","c:odd","e:odd","c:any"],"ans":["odd","4"]},{"t":"fill","eqs":[[[0,2],4],[[1,0],4],[[9,9],18]],"hand":["e:0","e:4","c:0","e:dbl","c:big"],"ans":["0","4"]},{"t":"calc","rules":[["big","0"]],"eq":[5,0],"opts":[4,5,1,0],"ans":3},{"t":"fill","eqs":[[[1,2],4],[[7,2],9],[[4,2],4]],"hand":["c:any","c:dbl","e:4","e:0","e:same"],"ans":["dbl","4"]},{"t":"fill","eqs":[[[2,1],4],[[7,6],13],[[3,6],10]],"hand":["e:mul","e:even","c:any","e:big","c:dbl"],"ans":["dbl","even"]},{"t":"calc","rules":[["any","x5"]],"eq":[0,8],"opts":[1,16,0,8],"ans":2},{"t":"fill","eqs":[[[6,4],20],[[7,4],22],[[9,1],10]],"hand":["e:4","c:4","e:same","c:any","e:dbl"],"ans":["4","dbl"]},{"t":"fill","eqs":[[[5,5],4],[[9,5],14],[[6,6],4]],"hand":["c:same","c:any","c:big","e:same","e:4"],"ans":["same","4"]},{"t":"calc","rules":[["even","mul"]],"eq":[4,0],"opts":[4,8,0,20],"ans":2},{"t":"fill","eqs":[[[3,3],12],[[2,2],8],[[4,5],9]],"hand":["c:same","c:any","c:even","e:even","e:dbl"],"ans":["same","dbl"]},{"t":"fill","eqs":[[[5,1],12],[[5,3],16],[[2,8],10]],"hand":["e:dbl","e:even","e:0","c:any","c:big"],"ans":["big","dbl"]},{"t":"calc","rules":[["big","0"]],"eq":[7,5],"opts":[4,0,12,1],"ans":1},{"t":"fill","eqs":[[[5,4],4],[[9,0],4],[[0,1],1]],"hand":["c:any","e:mul","c:big","e:dbl","e:4"],"ans":["big","4"]},{"t":"fill","eqs":[[[2,4],12],[[1,2],6],[[6,2],8]],"hand":["e:0","c:dbl","c:even","c:any","e:dbl"],"ans":["dbl","dbl"]},{"t":"calc","rules":[["same","4"]],"eq":[1,1,4],"opts":[6,4,8,5],"ans":1},{"t":"calc","rules":[["any","plus1"]],"eq":[1,2,3],"opts":[7,6,8,9],"ans":2},{"t":"calc","rules":[["odd","plus1"]],"eq":[7,9,7],"opts":[24,39,25,23],"ans":2},{"t":"fill","eqs":[[[6,3],4],[[4,2],4],[[0,3],3]],"hand":["c:any","c:dbl","e:plus1","c:0","e:4"],"ans":["dbl","4"]},{"t":"calc","rules":[["big","dbl"]],"eq":[2,3,4],"opts":[9,18,20,10],"ans":1},{"t":"fill","eqs":[[[1,4],4],[[3,9],12],[[5,4],20]],"hand":["c:4","e:plus1","e:even","e:mul","c:any"],"ans":["4","mul"]},{"t":"calc","rules":[["dbl","same"]],"eq":[4,8,9],"opts":[14,17,13,21],"ans":2},{"t":"fill","eqs":[[[6,6],4],[[9,9],4],[[6,4],10]],"hand":["c:same","e:mul","c:4","e:4","c:any"],"ans":["same","4"]},{"t":"calc","rules":[["odd","big"]],"eq":[7,5,6],"opts":[18,11,14,13],"ans":3},{"t":"fill","eqs":[[[0,3],6],[[8,9],17],[[8,0],16]],"hand":["e:dbl","c:0","e:even","e:big","c:any"],"ans":["0","dbl"]},{"t":"calc","rules":[["even","same"]],"eq":[4,2,1],"opts":[5,6,3,7],"ans":0},{"t":"fill","eqs":[[[6,3],30],[[7,3,8],18],[[4,8],20]],"hand":["e:0","c:any","c:dbl","e:x5","e:big"],"ans":["dbl","x5"]},{"t":"calc","rules":[["big","mul"]],"eq":[5,8,6],"opts":[38,19,78,65],"ans":2},{"t":"fill","eqs":[[[9,4],26],[[7,7],14],[[8,7],30]],"hand":["e:dbl","c:any","e:0","c:big","e:mul"],"ans":["big","dbl"]},{"t":"calc","rules":[["even","plus1"]],"eq":[4,8,4],"opts":[17,18,56,16],"ans":0},{"t":"fill","eqs":[[[0,3],4],[[1,2],3],[[0,9],10]],"hand":["c:any","c:0","e:plus1","e:0","e:dbl"],"ans":["0","plus1"]},{"t":"calc","rules":[["even","same"]],"eq":[0,8,1],"opts":[9,1,0,2],"ans":1},{"t":"fill","eqs":[[[9,1],11],[[5,7],12],[[4,0],5]],"hand":["e:odd","e:0","c:4","c:odd","c:big"],"ans":["big","odd"]},{"t":"calc","rules":[["big","plus1"]],"eq":[8,9,4],"opts":[23,21,22,42],"ans":2},{"t":"fill","eqs":[[[0,1],2],[[6,5],11],[[0,7],8]],"hand":["c:any","c:0","e:even","e:4","c:big"],"ans":["0","even"]},{"t":"calc","rules":[["same","x5"]],"eq":[6,6,2],"opts":[38,14,32,26],"ans":2},{"t":"fill","eqs":[[[9,7],45],[[5,9],25],[[5,4],25]],"hand":["e:x5","c:big","e:mul","c:odd","c:any"],"ans":["any","x5"]},{"t":"calc","rules":[["odd","big"]],"eq":[6,9,5],"opts":[15,20,16,5],"ans":0},{"t":"fill","eqs":[[[1,3,8],13],[[8,4,4],17],[[4,3,1],8]],"hand":["c:any","e:mul","c:dbl","e:odd","e:same"],"ans":["dbl","odd"]},{"t":"calc","rules":[["big","same"]],"eq":[0,7,5],"opts":[7,8,12,5],"ans":0},{"t":"fill","eqs":[[[6,2,4],13],[[4,8],13],[[3,1,0],4]],"hand":["e:mul","c:even","c:dbl","e:plus1","e:big"],"ans":["dbl","plus1"]},{"t":"calc","rules":[["any","even"]],"eq":[8,6,5],"opts":[22,20,21,19],"ans":1},{"t":"fill","eqs":[[[5,5,3],15],[[5,1,4],11],[[2,4,1],7]],"hand":["e:x5","c:any","c:odd","e:same","e:odd"],"ans":["odd","odd"]},{"t":"calc","rules":[["any","mul"]],"eq":[1,8,0],"opts":[25,9,8,0],"ans":3},{"t":"fill","eqs":[[[8,0],9],[[9,9,6],25],[[2,4],6]],"hand":["c:big","e:0","e:odd","c:even","e:dbl"],"ans":["big","odd"]},{"t":"fill","eqs":[[[2,2,2],8],[[5,0,0],5],[[1,1,1],1]],"hand":["c:near","e:dbl","e:same","e:mul","c:dbl","c:same3"],"ans":["same3","mul"]},{"t":"calc","rules":[["odd","0"],["even","plus1"]],"eq":[0,6,5],"opts":[11,12,0,17],"ans":2},{"t":"fill","eqs":[[[0,1],4],[[2,0],4],[[3,1],4]],"hand":["e:dbl","c:near","e:4","c:even","c:0","e:same"],"ans":["0","4"]},{"t":"calc","rules":[["near","x5"],["even","4"]],"eq":[8,9,8],"opts":[48,0,25,4],"ans":3},{"t":"fill","eqs":[[[7,4],12],[[9,9],18],[[0,4],5]],"hand":["c:same","e:even","e:x5","c:4","e:plus1","c:0"],"ans":["4","plus1"]},{"t":"calc","rules":[["dbl","mul"],["any","same"]],"eq":[4,7,2],"opts":[13,6,4,8],"ans":3},{"t":"fill","eqs":[[[1,1,1],4],[[2,2,2],7],[[4,6,4],14]],"hand":["c:even","e:mul","c:same3","c:near","e:plus1","e:big"],"ans":["same3","plus1"]},{"t":"calc","rules":[["big","same"],["any","plus1"]],"eq":[6,3,6],"opts":[12,17,13,15],"ans":2},{"t":"fill","eqs":[[[2,8],8],[[4,7],11],[[8,8],8]],"hand":["c:4","e:big","c:any","c:even","e:dbl","e:4"],"ans":["even","big"]},{"t":"calc","rules":[["even","dbl"],["near","plus1"]],"eq":[2,3,4],"opts":[24,10,20,9],"ans":2},{"t":"fill","eqs":[[[1,9],5],[[7,4],11],[[1,5],5]],"hand":["c:4","e:plus1","c:any","c:odd","e:odd","e:x5"],"ans":["odd","x5"]},{"t":"calc","rules":[["even","same"],["near","plus1"]],"eq":[8,7,4],"opts":[19,30,16,20],"ans":2},{"t":"fill","eqs":[[[8,4],8],[[4,4],4],[[2,9],11]],"hand":["c:big","c:any","e:x5","e:same","c:4","e:plus1"],"ans":["4","same"]},{"t":"calc","rules":[["even","same"],["any","even"]],"eq":[2,2,3],"opts":[5,7,8,6],"ans":3},{"t":"fill","eqs":[[[6,0],7],[[4,8,7],20],[[2,9,3],14]],"hand":["e:plus1","e:mul","c:any","e:same","c:big","c:even"],"ans":["even","plus1"]},{"t":"calc","rules":[["even","4"],["any","plus1"]],"eq":[0,6,9],"opts":[13,17,14,15],"ans":2},{"t":"fill","eqs":[[[5,9,0],4],[[7,8,1],16],[[4,8],4]],"hand":["e:odd","e:even","c:dbl","e:4","c:big","c:even"],"ans":["even","4"]},{"t":"calc","rules":[["even","same"],["big","dbl"]],"eq":[6,8,3],"opts":[34,17,18,9],"ans":2},{"t":"fill","eqs":[[[2,4,2],2],[[0,2,9],9],[[5,8,7],20]],"hand":["e:odd","c:any","c:even","e:0","e:same","c:big"],"ans":["even","same"]},{"t":"calc","rules":[["near","x5"],["any","4"]],"eq":[4,5,7],"opts":[4,27,16,10],"ans":0},{"t":"fill","eqs":[[[2,1],4],[[1,6],7],[[5,5,5],16]],"hand":["c:near","c:same3","c:dbl","e:even","e:big","e:mul"],"ans":["dbl","even"]},{"t":"calc","rules":[["odd","plus1"],["any","odd"]],"eq":[8,4,9],"opts":[44,22,23,21],"ans":2},{"t":"fill","eqs":[[[3,2],3],[[9,2,3],9],[[3,6],9]],"hand":["e:even","e:same","c:big","e:0","c:any","c:dbl"],"ans":["big","same"]},{"t":"calc","rules":[["big","0"],["any","odd"]],"eq":[1,4,4],"opts":[0,4,9,1],"ans":0},{"t":"fill","eqs":[[[4,3,7],11],[[2,1,0],2],[[3,6,3],12]],"hand":["c:big","e:4","e:mul","c:any","c:near","e:big"],"ans":["near","big"]},{"t":"calc","rules":[["big","odd"],["any","4"]],"eq":[2,7,3],"opts":[13,12,7,4],"ans":2},{"t":"fill","eqs":[[[2,0],4],[[3,7],10],[[0,6,3],4]],"hand":["c:even","c:any","e:4","e:even","c:big","e:odd"],"ans":["big","4"]},{"t":"calc","rules":[["same","odd"],["any","0"]],"eq":[8,3,0],"opts":[1,4,0,11],"ans":0},{"t":"fill","eqs":[[[2,4,6],36],[[4,4,4],40],[[0,9,6],15]],"hand":["e:odd","c:same","e:0","c:even","e:dbl","c:any"],"ans":["even","dbl"]},{"t":"calc","rules":[["odd","mul"],["any","odd"]],"eq":[1,7,6],"opts":[14,11,15,13],"ans":3},{"t":"fill","eqs":[[[8,8],10],[[9,9],18],[[8,4,6],10]],"hand":["e:ten","e:same","c:odd","c:any","c:even","e:0"],"ans":["even","ten"]},{"t":"fill","eqs":[[[3,4],4],[[3,0],3],[[8,4],4]],"hand":["e:4","e:ten","c:4","c:big","e:mul","c:any"],"ans":["4","4"]},{"t":"calc","rules":[["dbl","big"],["any","4"]],"eq":[6,5,2],"opts":[4,13,10,6],"ans":0},{"t":"fill","eqs":[[[6,5],12],[[4,0],5],[[3,7],10]],"hand":["c:any","e:ten","e:dbl","e:plus1","c:0","c:big"],"ans":["big","plus1"]},{"t":"fill","eqs":[[[0,4],5],[[9,3],12],[[6,4],11]],"hand":["c:any","c:4","e:odd","c:odd","e:0","e:4"],"ans":["4","odd"]},{"t":"calc","rules":[["near","mul"],["any","same"]],"eq":[1,0,6],"opts":[6,1,0,7],"ans":2},{"t":"fill","eqs":[[[1,2],10],[[3,6,7],17],[[0,2,0],2]],"hand":["c:near","c:odd","e:odd","e:same","e:ten","c:dbl"],"ans":["dbl","ten"]},{"t":"fill","eqs":[[[4,5],18],[[3,2],10],[[5,0],5]],"hand":["e:ten","c:4","c:near","e:dbl","c:0","e:odd"],"ans":["near","dbl"]},{"t":"calc","rules":[["dbl","dbl"],["big","x5"]],"eq":[2,0,5],"opts":[50,30,7,15],"ans":1},{"t":"fill","eqs":[[[5,5,5],30],[[9,1,8],18],[[9,9,9],54]],"hand":["c:big","e:dbl","c:odd","c:same3","e:ten","e:same"],"ans":["same3","dbl"]},{"t":"fill","eqs":[[[4,2],7],[[6,4],11],[[7,9,9],25]],"hand":["c:even","c:big","c:odd","e:big","e:plus1","e:4"],"ans":["even","plus1"]},{"t":"calc","rules":[["odd","ten"],["near","big"]],"eq":[9,3,9],"opts":[10,19,13,21],"ans":0},{"t":"fill","eqs":[[[5,4],5],[[7,4],7],[[9,3],12]],"hand":["c:any","e:same","c:4","e:even","c:odd","e:odd"],"ans":["4","same"]},{"t":"fill","eqs":[[[6,5],12],[[2,8],10],[[0,1],2]],"hand":["c:any","e:plus1","e:ten","c:0","c:near","e:mul"],"ans":["near","plus1"]},{"t":"calc","rules":[["odd","4"],["any","x5"]],"eq":[3,1,9],"opts":[13,20,50,75],"ans":1},{"t":"fill","eqs":[[[6,6,6],10],[[0,6,9],15],[[3,3,3],10]],"hand":["c:even","c:same3","e:ten","e:odd","e:even","c:any"],"ans":["same3","ten"]},{"t":"fill","eqs":[[[0,6],7],[[4,8],13],[[9,6],15]],"hand":["e:mul","e:0","c:0","e:plus1","c:even","c:any"],"ans":["even","plus1"]},{"t":"calc","rules":[["odd","0"],["even","odd"]],"eq":[2,8,7],"opts":[0,18,17,4],"ans":0},{"t":"fill","eqs":[[[2,4],8],[[1,2],2],[[4,7],11]],"hand":["c:4","e:0","e:mul","c:any","c:dbl","e:big"],"ans":["dbl","mul"]},{"t":"fill","eqs":[[[8,2],40],[[1,0,2],25],[[3,3],6]],"hand":["c:big","e:big","c:any","c:odd","e:mul","e:x5"],"ans":["big","x5"]},{"t":"calc","rules":[["big","dbl"],["any","x5"]],"eq":[7,9,4],"opts":[39,20,78,40],"ans":2},{"t":"fill","eqs":[[[6,0],30],[[4,2],20],[[9,9],45]],"hand":["e:plus1","e:ten","c:big","e:x5","c:odd","c:any"],"ans":["any","x5"]},{"t":"fill","eqs":[[[9,9,0],10],[[8,3,0],11],[[0,4],10]],"hand":["e:ten","e:mul","e:4","c:any","c:even","c:big"],"ans":["even","ten"]},{"t":"calc","rules":[["near","mul"],["big","x5"]],"eq":[4,3,8],"opts":[20,96,60,15],"ans":2},{"t":"fill","eqs":[[[4,6,4],10],[[0,9,3],10],[[2,3,7],12]],"hand":["c:big","e:ten","c:odd","e:x5","c:any","e:plus1"],"ans":["big","ten"]},{"t":"fill","eqs":[[[1,1,2],10],[[3,4,7],14],[[9,9,8],90]],"hand":["c:same","e:x5","e:big","e:ten","c:big","c:even"],"ans":["even","x5"]},{"t":"calc","rules":[["near","ten"],["any","x5"]],"eq":[1,0,1],"opts":[2,50,25,11],"ans":1},{"t":"fill","eqs":[[[3,8,1],11],[[2,2],4],[[6,4,5],6]],"hand":["e:4","c:big","c:odd","e:same","e:even","c:any"],"ans":["big","same"]},{"t":"fill","eqs":[[[6,4,2],6],[[3,4],7],[[4,6],4]],"hand":["c:even","e:big","e:same","c:big","e:ten","c:any"],"ans":["even","same"]},{"t":"calc","rules":[["big","dbl"],["any","plus1"]],"eq":[2,9,4],"opts":[15,30,32,17],"ans":2},{"t":"pick","eqs":[[[1,7],4],[[7,3,4],8],[[9,8],17]],"choices":[["sum10","4"],["any","4"],["odd","4"],["sum10","x5"]],"ans":2},{"t":"fill","eqs":[[[8,4],4],[[5,7],12],[[1,2],4]],"hand":["c:4","e:big","e:4","c:near","c:dbl","e:0"],"ans":["dbl","4"]},{"t":"calc","rules":[["sum10","big"],["odd","mul"]],"eq":[1,3,7],"opts":[21,11,7,10],"ans":2},{"t":"pick","eqs":[[[5,2],4],[[8,8,5],4],[[1,2,9],12]],"choices":[["any","4"],["big","4"],["big","even"],["big","ten"]],"ans":1},{"t":"fill","eqs":[[[7,6],4],[[9,7],16],[[3,4],4]],"hand":["e:big","c:big","c:odd","c:near","e:same","e:4"],"ans":["near","4"]},{"t":"calc","rules":[["dbl","x5"],["big","dbl"]],"eq":[4,2,7],"opts":[38,27,13,54],"ans":3},{"t":"pick","eqs":[[[6,1,5],4],[[5,9,5],9],[[0,4,8],12]],"choices":[["odd","4"],["odd","big"],["any","4"],["big","x5"]],"ans":0},{"t":"fill","eqs":[[[2,3],6],[[5,4],10],[[9,4],13]],"hand":["c:4","c:any","c:near","e:plus1","e:big","e:4"],"ans":["near","plus1"]},{"t":"calc","rules":[["even","x5"],["odd","0"]],"eq":[7,5,4],"opts":[4,16,0,60],"ans":2},{"t":"pick","eqs":[[[4,2],10],[[6,3,6],16],[[8,0,7],15]],"choices":[["even","ten"],["any","ten"],["dbl","ten"],["big","ten"]],"ans":2},{"t":"fill","eqs":[[[4,3],8],[[6,0],6],[[4,9],14]],"hand":["c:any","c:0","e:plus1","c:4","e:mul","e:x5"],"ans":["4","plus1"]},{"t":"calc","rules":[["near","4"],["any","mul"]],"eq":[2,2,5],"opts":[26,9,20,4],"ans":3},{"t":"pick","eqs":[[[5,5],5],[[2,5,8],15],[[2,8],2]],"choices":[["sum10","big"],["sum10","same"],["same","same"],["odd","big"]],"ans":1},{"t":"fill","eqs":[[[7,6],26],[[8,4],12],[[1,0],2]],"hand":["e:dbl","e:x5","e:even","c:0","c:near","c:any"],"ans":["near","dbl"]},{"t":"calc","rules":[["even","plus1"],["any","dbl"]],"eq":[9,7,4],"opts":[20,37,21,72],"ans":1},{"t":"pick","eqs":[[[4,6],11],[[2,2],4],[[4,0],5]],"choices":[["sum10","odd"],["even","plus1"],["4","odd"],["any","odd"]],"ans":2},{"t":"fill","eqs":[[[5,7,4],12],[[4,4],4],[[5,4],9]],"hand":["c:big","e:ten","c:same","e:big","e:mul","c:even"],"ans":["even","big"]},{"t":"calc","rules":[["even","x5"],["any","ten"]],"eq":[6,2,9],"opts":[17,39,4,10],"ans":3},{"t":"pick","eqs":[[[7,6,3],10],[[0,3,5],8],[[7,8],8]],"choices":[["near","same"],["near","big"],["any","ten"],["big","ten"]],"ans":1},{"t":"fill","eqs":[[[9,9],0],[[6,5],11],[[3,3,9],9]],"hand":["c:same","c:near","e:x5","c:any","e:big","e:0"],"ans":["same","0"]},{"t":"calc","rules":[["even","mul"],["big","same"]],"eq":[4,8,7],"opts":[12,39,32,19],"ans":2},{"t":"pick","eqs":[[[8,4],40],[[7,0],7],[[6,3,4],34]],"choices":[["even","x5"],["any","x5"],["big","x5"],["dbl","x5"]],"ans":3},{"t":"fill","eqs":[[[8,8],10],[[7,7,8],18],[[6,0],6]],"hand":["c:any","c:odd","e:ten","c:same","e:mul","e:plus1"],"ans":["same","ten"]},{"t":"calc","rules":[["even","big"],["any","0"]],"eq":[2,2,5],"opts":[9,4,0,7],"ans":2},{"t":"pick","eqs":[[[4,4],4],[[6,8,4],8],[[1,6],7]],"choices":[["even","big"],["even","same"],["any","big"],["same","same"]],"ans":0},{"t":"fill","eqs":[[[4,8,8],21],[[2,0,1],5],[[0,4,6],10]],"hand":["e:x5","c:even","e:4","c:big","e:plus1","c:sum10"],"ans":["big","plus1"]},{"t":"calc","rules":[["big","mul"],["any","dbl"]],"eq":[2,8,0],"opts":[0,40,20,10],"ans":0},{"t":"pick","eqs":[[[4,6,8],4],[[0,2,8],0],[[9,4],13]],"choices":[["big","4"],["any","same"],["even","same"],["even","4"]],"ans":2},{"t":"fill","eqs":[[[5,5,9],10],[[0,0,1],10],[[9,3,8],20]],"hand":["c:near","c:any","e:ten","e:0","c:sum10","e:odd"],"ans":["near","ten"]},{"t":"calc","rules":[["even","odd"],["near","0"]],"eq":[2,0,2],"opts":[5,0,4,1],"ans":1},{"t":"fill","eqs":[[[2,0,9],9],[[3,1,6],0],[[5,4,5],14],[[1,4,0],5]],"hand":["c:any","e:mul","e:even","e:0","c:even","c:sum10"],"ans":["even","0"]},{"t":"pick","eqs":[[[4,1],6],[[1,2],3],[[3,4],8],[[9,9],18]],"choices":[["big","even"],["big","plus1"],["any","even"],["4","even"]],"ans":3},{"t":"calc","rules":[["odd","0"],["big","plus1"]],"eq":[4,0,7],"opts":[11,0,12,4],"ans":1},{"t":"fill","eqs":[[[6,4,9],13],[[2,2,3],5],[[4,7,7],18],[[0,6,6],6]],"hand":["e:even","e:odd","e:right","c:same","c:even","c:sum10"],"ans":["even","right"]},{"t":"pick","eqs":[[[6,6,5],9],[[2,6,8],4],[[7,7,7],11],[[4,5,4],13]],"choices":[["dbl","x5"],["same","4"],["odd","4"],["even","4"]],"ans":1},{"t":"calc","rules":[["big","4"],["even","odd"]],"eq":[9,1,8],"opts":[12,19,13,18],"ans":2},{"t":"fill","eqs":[[[6,4,5],10],[[2,4,5],9],[[2,5,9],16],[[8,2,8],18]],"hand":["c:sum10","e:big","e:4","e:ten","c:dbl","c:odd"],"ans":["dbl","big"]},{"t":"pick","eqs":[[[1,1,6],7],[[8,8,4],68],[[4,7,8],19],[[3,3,7],16]],"choices":[["odd","big"],["odd","mul"],["same","mul"],["same","same"]],"ans":2},{"t":"calc","rules":[["same","dbl"],["big","4"]],"eq":[3,3,5],"opts":[11,17,10,4],"ans":3},{"t":"fill","eqs":[[[7,3,8],43],[[1,6,3],35],[[5,4,0],9],[[2,1,9],12]],"hand":["e:mul","c:dbl","c:sum10","e:odd","e:x5","c:odd"],"ans":["sum10","x5"]},{"t":"pick","eqs":[[[0,8],4],[[9,0],4],[[9,1],10],[[6,7],13]],"choices":[["even","4"],["0","4"],["even","ten"],["any","4"]],"ans":1},{"t":"calc","rules":[["big","0"],["near","even"]],"eq":[7,8,6],"opts":[4,0,21,22],"ans":1},{"t":"fill","eqs":[[[7,5,0],10],[[9,8,0],17],[[1,8,5],10],[[0,4,5],9]],"hand":["c:any","e:ten","e:0","c:odd","e:4","c:even"],"ans":["odd","ten"]},{"t":"pick","eqs":[[[2,4],4],[[8,9],17],[[5,8],13],[[4,1],4]],"choices":[["4","big"],["dbl","right"],["dbl","4"],["dbl","big"]],"ans":0},{"t":"calc","rules":[["even","right"],["any","plus1"]],"eq":[6,1,8],"opts":[15,8,17,16],"ans":1},{"t":"fill","eqs":[[[2,8,8],50],[[3,4,7],14],[[0,7,5],12],[[5,7,2],60]],"hand":["e:x5","c:odd","c:even","e:0","e:even","c:big"],"ans":["even","x5"]},{"t":"pick","eqs":[[[7,9,4],4],[[2,2,8],12],[[4,2,8],12],[[3,0,5],9]],"choices":[["big","4"],["big","right"],["odd","0"],["even","4"]],"ans":0},{"t":"calc","rules":[["big","4"],["any","ten"]],"eq":[4,5,4],"opts":[14,4,13,10],"ans":1},{"t":"fill","eqs":[[[5,5,5],17],[[5,9,4],19],[[2,1,1],5],[[4,0,2],7]],"hand":["c:any","c:dbl","c:big","e:plus1","e:odd","e:right"],"ans":["any","odd"]},{"t":"pick","eqs":[[[6,9,7],23],[[0,3,6],9],[[9,8,1],19],[[2,2,7],11]],"choices":[["big","plus1"],["any","odd"],["big","odd"],["near","even"]],"ans":2},{"t":"calc","rules":[["big","plus1"],["dbl","even"]],"eq":[3,6,6],"opts":[32,17,16,15],"ans":1},{"t":"fill","eqs":[[[1,4,5],25],[[9,5,6],20],[[0,5,4],9],[[0,9,1],9]],"hand":["e:dbl","c:even","c:sum10","c:odd","e:0","e:mul"],"ans":["sum10","mul"]},{"t":"pick","eqs":[[[2,5,1],1],[[0,1,0],1],[[1,2,8],11],[[2,9,7],7]],"choices":[["odd","dbl"],["any","right"],["odd","right"],["big","right"]],"ans":2},{"t":"calc","rules":[["big","same"],["any","plus1"]],"eq":[6,9,8],"opts":[23,15,16,25],"ans":2},{"t":"fill","eqs":[[[8,8,5],13],[[4,5,2],11],[[6,6,0],0],[[8,6,2],2]],"hand":["e:right","c:same","c:even","c:any","e:plus1","e:4"],"ans":["even","right"]},{"t":"pick","eqs":[[[4,6,5],50],[[7,9,8],80],[[6,4,2],12],[[3,6,1],16]],"choices":[["big","x5"],["dbl","x5"],["any","dbl"],["dbl","mul"]],"ans":1},{"t":"calc","rules":[["big","right"],["any","even"]],"eq":[9,0,4],"opts":[13,5,4,14],"ans":2},{"t":"fill","eqs":[[[2,2,2],2],[[5,0,1],6],[[1,1,4],4],[[6,2,8],16]],"hand":["e:right","e:odd","e:plus1","c:big","c:any","c:dbl"],"ans":["dbl","right"]},{"t":"pick","eqs":[[[9,1,7],19],[[9,0,5],15],[[9,6,5],21],[[2,4,6],12]],"choices":[["big","plus1"],["any","odd"],["big","odd"],["any","plus1"]],"ans":2},{"t":"calc","rules":[["odd","same"],["big","ten"]],"eq":[9,1,2],"opts":[12,4,10,11],"ans":2},{"t":"fill","eqs":[[[1,1,8],11],[[2,1,1],4],[[5,5,8],19],[[4,1,7],12]],"hand":["e:big","e:0","c:dbl","c:even","e:odd","c:odd"],"ans":["even","odd"]},{"t":"pick","eqs":[[[4,5],10],[[1,7],8],[[4,3],10],[[3,1],4]],"choices":[["4","even"],["4","plus1"],["4","ten"],["near","even"]],"ans":2},{"t":"fill","eqs":[[[0,4,8],13],[[0,6,5],11],[[0,3,4],7],[[2,4,0],7]],"hand":["e:odd","c:big","c:any","e:4","e:mul","c:dbl"],"ans":["dbl","odd"]},{"t":"calc","rules":[["big","same"],["near","x5"]],"eq":[3,1,5,9],"opts":[17,18,40,29],"ans":2},{"t":"fill","eqs":[[[9,0,6],6],[[0,9,5],45],[[0,6,6],12],[[0,4,6],10]],"hand":["e:4","e:mul","c:any","e:0","c:big","c:odd"],"ans":["big","mul"]},{"t":"pick","eqs":[[[1,1,9],13],[[9,9,9],45],[[6,0,3],9],[[4,4,3],19]],"choices":[["odd","odd"],["same","dbl"],["odd","4"],["odd","dbl"]],"ans":1},{"t":"fill","eqs":[[[8,2,5],10],[[3,6,3],13],[[6,8,1],15],[[7,0,8],15]],"hand":["c:dbl","e:dbl","c:even","e:ten","c:any","e:even"],"ans":["dbl","ten"]},{"t":"calc","rules":[["odd","same"],["big","odd"]],"eq":[7,0,1,7],"opts":[7,17,15,18],"ans":0},{"t":"fill","eqs":[[[7,1,6],10],[[2,7,1],10],[[8,2,6],10],[[4,5,3],12]],"hand":["c:any","e:0","c:even","c:sum10","e:plus1","e:ten"],"ans":["even","ten"]},{"t":"pick","eqs":[[[6,6,6],19],[[2,2,2],7],[[6,9,7],22],[[4,4,4],13]],"choices":[["same3","odd"],["any","odd"],["big","plus1"],["big","odd"]],"ans":0},{"t":"fill","eqs":[[[9,9,2],21],[[8,4,7],20],[[7,9,2],19],[[3,4,7],14]],"hand":["e:plus1","c:dbl","e:4","c:even","e:0","c:odd"],"ans":["even","plus1"]},{"t":"calc","rules":[["near","4"],["any","mul"]],"eq":[8,7,4,0],"opts":[19,32,8,0],"ans":3},{"t":"fill","eqs":[[[4,5,6],6],[[6,9,2],17],[[3,1,5],5],[[2,9,1],12]],"hand":["c:odd","c:any","e:right","e:mul","c:near","e:x5"],"ans":["near","right"]},{"t":"pick","eqs":[[[4,4,6],22],[[0,7,2],9],[[6,0,6],24],[[0,5,3],8]],"choices":[["same","dbl"],["same","x5"],["even","same"],["same","mul"]],"ans":0},{"t":"fill","eqs":[[[1,2,7],15],[[5,4,9],45],[[8,6,9],23],[[1,0,0],1]],"hand":["e:0","e:x5","c:sum10","c:odd","e:4","c:same"],"ans":["odd","x5"]},{"t":"calc","rules":[["odd","ten"],["any","same"]],"eq":[7,8,5,8],"opts":[18,10,7,28],"ans":1},{"t":"fill","eqs":[[[5,5,3],8],[[0,6,2],8],[[0,8,2],8],[[0,1,9],1]],"hand":["e:big","c:big","c:sum10","e:same","e:dbl","c:odd"],"ans":["sum10","same"]},{"t":"pick","eqs":[[[7,7,6],84],[[6,2,1],12],[[1,1,6],8],[[1,3,5],9]],"choices":[["big","4"],["big","0"],["even","mul"],["big","mul"]],"ans":3},{"t":"fill","eqs":[[[3,9,7],20],[[4,1,1],8],[[2,7,9],18],[[6,1,0],8]],"hand":["e:odd","c:big","c:any","e:even","c:odd","e:same"],"ans":["big","even"]},{"t":"calc","rules":[["odd","ten"],["big","odd"]],"eq":[4,3,1,1],"opts":[11,9,5,12],"ans":0},{"t":"fill","eqs":[[[6,3,8],18],[[3,6,5],10],[[9,3,2],14],[[8,8,8],10]],"hand":["c:dbl","e:ten","c:odd","e:even","e:mul","c:big"],"ans":["dbl","ten"]},{"t":"pick","eqs":[[[1,2,8],14],[[6,4,0],10],[[6,6,6],36],[[8,2,5],30]],"choices":[["near","dbl"],["same","x5"],["dbl","dbl"],["same3","dbl"]],"ans":2},{"t":"fill","eqs":[[[7,1,1],7],[[4,7,0],11],[[8,4,1],13],[[2,9,1],11]],"hand":["e:mul","e:4","c:odd","e:even","c:any","c:big"],"ans":["odd","mul"]},{"t":"calc","rules":[["near","4"],["any","same"]],"eq":[5,7,6,6],"opts":[4,17,5,24],"ans":0},{"t":"fill","eqs":[[[3,9,6],6],[[1,7,9],17],[[0,8,2],2],[[7,3,2],2]],"hand":["c:dbl","c:even","c:any","e:same","e:mul","e:right"],"ans":["even","right"]},{"t":"pick","eqs":[[[1,1,3],7],[[4,2,3],11],[[5,0,1],7],[[9,1,6],17]],"choices":[["odd","plus1"],["any","odd"],["odd","odd"],["any","plus1"]],"ans":1},{"t":"fill","eqs":[[[8,6,4],4],[[1,5,6],12],[[3,5,4],4],[[5,5,2],2]],"hand":["e:right","c:same","c:big","e:0","e:same","c:any"],"ans":["big","right"]},{"t":"calc","rules":[["even","dbl"],["any","big"]],"eq":[6,2,1,8],"opts":[17,48,25,8],"ans":1},{"t":"fill","eqs":[[[5,6,3],3],[[6,3,3],3],[[5,1,3],3],[[2,7,2],11]],"hand":["c:odd","e:right","e:mul","c:any","e:same","c:big"],"ans":["odd","right"]},{"t":"fill","eqs":[[[5,3,4],13],[[8,8,8],25],[[5,9,7],22],[[8,2,5],16]],"hand":["c:even","e:odd","c:dbl","e:plus1","c:sum10","e:even"],"ans":["dbl","plus1"]}];
+// ---- 前提パズル コア: 計算エンジンと問題生成 (ブラウザ / Node 共通) ----
+const sum = w => w.reduce((a, b) => a + b, 0);
+const WORDS = {
+  '4': { c: w => w[0] === 4 || w[1] === 4, e: () => 4 },
+  '0': { c: w => w[0] === 0 || w[1] === 0, e: () => 0 },
+  same: { c: w => w[0] === w[1], e: w => w[0] },
+  even: { c: w => w[0] % 2 === 0 && w[1] % 2 === 0, e: w => { const s = sum(w); return s % 2 ? s + 1 : s; } },
+  odd: { c: w => w[0] % 2 === 1 && w[1] % 2 === 1, e: w => { const s = sum(w); return s % 2 ? s : s + 1; } },
+  big: { c: w => w[0] > w[1], e: w => Math.max(...w) },
+  dbl: { c: w => w[0] !== w[1] && (w[0] === 2 * w[1] || w[1] === 2 * w[0]), e: w => sum(w) * 2 },
+  near: { c: w => Math.abs(w[0] - w[1]) === 1 },
+  sum10: { c: w => w[0] + w[1] === 10 },
+  same3: { n: 3, c: w => w[0] === w[1] && w[1] === w[2] },
+  any: { c: () => true },
+  mul: { e: w => w.reduce((a, b) => a * b, 1) },
+  x5: { e: w => w[0] * 5 },
+  plus1: { e: w => sum(w) + 1 },
+  ten: { e: () => 10 },
+  right: { e: w => w[w.length - 1] },
+};
+
+// 左から2つずつ計算する。先頭の2つ(「同じ数字3つ」は3つ)が条件に当てはまれば効果、なければ普通に足す。
+// 途中の答えにも前提をもう一度当てはめる。前提が2個あるときは上が優先。
+function calc(nums, rules) {
+  let a = nums.slice(); const fired = [], steps = [];
+  while (a.length > 1) {
+    let done = false;
+    for (let i = 0; i < rules.length && !done; i++) {
+      const c = WORDS[rules[i][0]], n = c.n || 2;
+      if (a.length >= n && c.c(a.slice(0, n))) {
+        a = [WORDS[rules[i][1]].e(a.slice(0, n))].concat(a.slice(n)); fired.push(i); steps.push({ a: a.slice(), by: i }); done = true;
+      }
+    }
+    if (!done) { a = [a[0] + a[1]].concat(a.slice(2)); fired.push(-1); steps.push({ a: a.slice(), by: -1 }); }
+    if (a[0] > 999) return { v: Infinity, fired, steps };
+  }
+  return { v: a[0], fired, steps };
+}
+
+function rngFrom(str) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  let s = h >>> 0;
+  return () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const ri = (r, n) => Math.floor(r() * n);
+const pick = (r, a) => a[ri(r, a.length)];
+const shuffle = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(r, i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// 使ってはいけない組: 何も変えない前提、意味が同じになる前提
+const NOOP = {};
+function badRule(c, e) {
+  const k = c + '>' + e; if (k in NOOP) return NOOP[k];
+  let bad = ((c === 'same' || c === 'same3' || c === 'big') && e === 'big') || (c === 'same3' && (e === 'right' || e === 'same')) || (c === 'same' && e === 'right');
+  if (!bad) {
+    const n = WORDS[c].n || 2; let changes = false;
+    const rec = w => { if (changes) return; if (w.length === n) { if (WORDS[c].c(w) && WORDS[e].e(w) !== sum(w)) changes = true; return; } for (let d = 0; d < 10; d++) rec(w.concat([d])); };
+    rec([]); bad = !changes;
+  }
+  return (NOOP[k] = bad);
+}
+// 条件ごとの、式の長さの上限。「4/0が入った」は2つの足し算だけ(途中の答えの 14 や 10 で読み方が割れるため)。
+const lenCap = conds => conds.some(c => c === '4' || c === '0') ? 2 : 3;
+
+const C1 = ['same', 'any', 'even', 'odd'], E1 = ['4', '0', 'dbl', 'same', 'plus1'];
+const C2 = C1.concat(['big', '4']), E2 = E1.concat(['mul', 'big']);
+const C3 = C2.concat(['dbl']), E3 = E2.concat(['x5', 'even', 'odd']);
+const C4 = C3.concat(['0']), C5 = C4.concat(['same3']), C6 = C5.concat(['near']), C8 = C6.concat(['sum10']);
+const E7 = E3.concat(['ten']), E9 = E7.concat(['right']);
+// types: 章の中での型の並び。hand: 手札の枚数。tricky: 式1本では決まらない問題だけにする。nozero: 0を出さない。
+const CH = [null,
+  { types: ['fill'], len: [2, 2], eqs: 2, hand: 4, conds: C1, effs: E1, nozero: true },
+  { types: ['fill'], len: [2, 2], eqs: 3, hand: 4, conds: C2, effs: E2, nozero: true, tricky: true },
+  { types: ['fill'], len: [2, 2], eqs: 3, hand: 5, conds: C3, effs: E3, nozero: true, tricky: true },
+  { types: ['calc', 'fill', 'fill'], len: [2, 2], eqs: 3, hand: 5, nch: 4, conds: C4, effs: E3, tricky: true, nrules: 1, clen: 2 },
+  { types: ['calc', 'fill'], len: [2, 3], eqs: 3, hand: 5, nch: 4, conds: C5, effs: E3, tricky: true, nrules: 1, clen: 3 },
+  { types: ['fill', 'calc'], len: [2, 3], eqs: 3, hand: 6, nch: 4, conds: C6, effs: E3, tricky: true, nrules: 2, clen: 3 },
+  { types: ['fill', 'fill', 'calc'], len: [2, 3], eqs: 3, hand: 6, nch: 4, conds: C6, effs: E7, tricky: true, nrules: 2, clen: 3 },
+  { types: ['pick', 'fill', 'calc'], len: [2, 3], eqs: 3, hand: 6, nch: 4, conds: C8, effs: E7, tricky: true, nrules: 2, clen: 3 },
+  { types: ['fill', 'pick', 'calc'], len: [3, 3], eqs: 4, inter: true, hand: 6, nch: 4, conds: C8, effs: E9, tricky: true, nrules: 2, clen: 3 },
+  { types: ['fill', 'pick', 'fill', 'calc'], len: [3, 3], eqs: 4, inter: true, hand: 6, nch: 4, conds: C8, effs: E9, tricky: true, nrules: 2, clen: 4 },
+];
+const DAILY = { types: ['fill'], len: [2, 2], eqs: 3, hand: 5, conds: C3.concat(['near']), effs: E7, nozero: true, tricky: true };
+
+// 正解の前提 R が効く式(aff)と、効かない式(pla)を集める
+function makeEqs(r, R, cfg, k, cap) {
+  const n = WORDS[R[0]].n || 2, aff = [], pla = [], seen = new Set();
+  const lo = Math.min(cfg.len[0], cap), hi = Math.min(cfg.len[1], cap), d0 = cfg.nozero ? 1 : 0;
+  const np = R[0] === 'any' ? 0 : k >= 4 ? 1 + ri(r, 2) : k >= 3 ? 1 : 0, na = k - np;
+  for (let t = 0; t < 1500 && (aff.length < na + 2 || pla.length < np + 1); t++) {
+    let len = lo + ri(r, hi - lo + 1); if (len < n) len = n;
+    const e = Array.from({ length: len }, () => d0 + ri(r, 10 - d0));
+    const key = len === 2 ? e.slice().sort().join('+') : e.join('+');
+    if (seen.has(key) || sum(e) === 0) continue;
+    const res = calc(e, [R]); if (!(res.v <= 99)) continue;
+    const hit = res.fired.some(f => f >= 0);
+    if (hit && res.v !== sum(e)) { if (aff.length < na + 2) { aff.push([e, res.v]); seen.add(key); } }
+    else if (!hit && pla.length < np + 1) { pla.push([e, res.v]); seen.add(key); }
+  }
+  if (aff.length < na || pla.length < np) return null;
+  const eqs = aff.slice(0, na).concat(pla.slice(0, np));
+  if (eqs.filter(q => q[1] === 0).length > 1) return null;                  // 答えが0の式ばかりにしない
+  return [eqs[0]].concat(shuffle(r, eqs.slice(1)));
+}
+// 先頭の組だけに前提を使い、あとは普通に足すと合わない式 = 途中の答えを読まないと解けない式
+const interEq = (e, v, R) => { if (e.length < 3) return false; const w = WORDS[R[0]], n0 = w.n || 2, a = e.slice(0, n0); return (w.c(a) ? WORDS[R[1]].e(a) : sum(a)) + sum(e.slice(n0)) !== v; };
+const passes = (eqs, rules) => eqs.every(([e, v]) => calc(e, rules).v === v);
+const passCount = (eqs, rules) => eqs.filter(([e, v]) => calc(e, rules).v === v).length;
+const firesOn = (c, eqs) => eqs.some(([e]) => calc(e, [[c, 'ten']]).fired.some(f => f >= 0));
+const placements = hand => { const out = []; for (const c of hand) for (const e of hand) if (c[0] === 'c' && e[0] === 'e') out.push([c.slice(2), e.slice(2)]); return out; };
+
+// カードを入れる型。手札は 'c:same'(条件) / 'e:4'(効果)。
+function genFill(r, cfg) {
+  for (let t = 0; t < 4000; t++) {
+    const R = [pick(r, cfg.conds), pick(r, cfg.effs)]; if (badRule(R[0], R[1])) continue;
+    const nc = Math.min(3, Math.max(1, cfg.hand === 3 ? 1 + ri(r, 2) : Math.ceil(cfg.hand / 2) - (cfg.hand % 2 ? ri(r, 2) : 0))), ne = cfg.hand - nc;
+    const cs = [R[0]].concat(shuffle(r, cfg.conds.filter(c => c !== R[0])).slice(0, nc - 1));
+    const es = [R[1]].concat(shuffle(r, cfg.effs.filter(e => e !== R[1])).slice(0, ne - 1));
+    if (cs.length < nc || es.length < ne) continue;
+    if (cs.includes('same3') && lenCap(cs) === 2) continue;
+    if (lenCap(cs) < cfg.len[0]) continue;
+    const eqs = makeEqs(r, R, cfg, cfg.eqs, lenCap(cs)); if (!eqs) continue;
+    const maxLen = Math.max(...eqs.map(q => q[0].length));
+    if (cs.some(c => (WORDS[c].n || 2) > maxLen || !firesOn(c, eqs))) continue;
+    if (cfg.inter && t < 3000 && !eqs.some(([e, v]) => interEq(e, v, R))) continue;
+    if (cfg.varied && new Set(eqs.filter(([e]) => calc(e, [R]).fired.some(f => f >= 0)).map(q => q[1])).size < 2) continue;   // 効く式の答えが全部同じ数だと簡単すぎる             // 一度も当てはまらない条件カードは出さない
+    const pl = []; for (const c of cs) for (const e of es) pl.push([c, e]);
+    if (pl.filter(p => passes(eqs, [p])).length !== 1) continue;
+    if (cfg.tricky) {
+      const per = eqs.map(q => pl.filter(p => passes([q], [p])).length);
+      if (per[0] < 2) continue;                                                              // 1本目の式だけでは決まらない
+      if (t < 2500 && per.some(x => x < 2)) continue;                                        // どの式も1本だけでは決まらない
+    }
+    return { t: 'fill', eqs, hand: shuffle(r, cs.map(c => 'c:' + c).concat(es.map(e => 'e:' + e))), ans: R };
+  }
+  return null;
+}
+// 完成した前提から選ぶ型
+function genPick(r, cfg) {
+  for (let t = 0; t < 1500; t++) {
+    const R = [pick(r, cfg.conds), pick(r, cfg.effs)]; if (badRule(R[0], R[1])) continue;
+    const cap = R[0] === 'same3' ? 3 : lenCap([R[0]]), eqs = makeEqs(r, R, cfg, cfg.eqs, cap); if (!eqs) continue;
+    const maxLen = Math.max(...eqs.map(q => q[0].length));
+    const ds = [];
+    for (const c of cfg.conds) for (const e of cfg.effs) {
+      if ((c === R[0] && e === R[1]) || badRule(c, e) || (WORDS[c].n || 2) > maxLen) continue;
+      if (maxLen > 2 && (c === '4' || c === '0')) continue;
+      if (!firesOn(c, eqs)) continue;
+      const pc = passCount(eqs, [[c, e]]); if (pc === eqs.length) continue;
+      const first = calc(eqs[0][0], [[c, e]]).v === eqs[0][1] ? 3 : 0;
+      ds.push({ rule: [c, e], score: pc * 2 + first + r() });
+    }
+    if (ds.length < cfg.nch - 1) continue;
+    ds.sort((a, b) => b.score - a.score);
+    if (ds[0].score < 3) continue;
+    const choices = shuffle(r, [R].concat(ds.slice(0, cfg.nch - 1).map(d => d.rule)));
+    return { t: 'pick', eqs, choices, ans: choices.indexOf(R) };
+  }
+  return null;
+}
+// 前提が与えられて、答えを選ぶ型
+function genCalc(r, cfg) {
+  const len = cfg.clen || 2;
+  const conds = cfg.conds.filter(c => (len === 2 || (c !== '4' && c !== '0')) && (c !== 'same3' || len === 3));
+  for (let t = 0; t < 4000; t++) {
+    const rules = [[pick(r, conds), pick(r, cfg.effs)]];
+    if (cfg.nrules === 2 && len > 2) { rules.push([pick(r, conds), pick(r, cfg.effs)]); if (rules[1][0] === rules[0][0] || rules[1][1] === rules[0][1] || rules[0][0] === 'any') continue; }
+    if (rules.some(x => badRule(x[0], x[1]))) continue;
+    if (rules[0][0] === 'any' && ['4', '0', 'ten', 'same', 'right', 'big'].includes(rules[0][1])) continue;
+    const e = Array.from({ length: len }, () => ri(r, 10)), res = calc(e, rules);
+    if (!(res.v <= 99) || res.v === sum(e)) continue;
+    if (new Set(res.fired.filter(f => f >= 0)).size < rules.length) continue;               // 前提は全部どこかで使われる
+    const alt = rules.flatMap((x, i) => (CONFUSE[x[1]] || []).filter(y => !badRule(x[0], y)).map(y => calc(e, rules.map((z, j) => j === i ? [z[0], y] : z)).v));
+    const cand = [sum(e), calc(e, [rules[0]]).v, rules[1] ? calc(e, [rules[1]]).v : NaN, calc(e.slice(0, 2), rules).v + sum(e.slice(2))].concat(shuffle(r, alt), [res.v + 1, res.v - 1, res.v + 2, sum(e) + 1, res.v + 10]);
+    const opts = [res.v];
+    for (const c of cand) if (c >= 0 && c <= 99 && !opts.includes(c) && opts.length < 4) opts.push(c);
+    if (opts.length < 4) continue;
+    const o = shuffle(r, opts);
+    return { t: 'calc', rules, eq: e, opts: o, ans: o.indexOf(res.v) };
+  }
+  return null;
+}
+
+// まちがえやすい効果どうし(計算型の誤答に使う)
+const CONFUSE = { dbl: ['mul', 'plus1'], mul: ['dbl', 'x5'], plus1: ['even', 'odd', 'dbl'], even: ['odd', 'plus1'], odd: ['even', 'plus1'], same: ['right', 'big'], right: ['same', 'big'], big: ['same', 'right'], x5: ['mul', 'dbl'], '4': ['ten', '0'], '0': ['4'], ten: ['4'] };
+const GEN = { pick: genPick, calc: genCalc, fill: genFill };
+const genOne = (r, cfg, type) => GEN[type](r, cfg) || genFill(r, Object.assign({}, cfg, { tricky: false })) || genFill(r, CH[2]);
+function hardness(p) {
+  if (p.t === 'calc') { const res = calc(p.eq, p.rules); return res.fired.filter(f => f >= 0).length * 2 + p.rules.length * 3 + p.eq.length; }
+  const rules = p.t === 'fill' ? placements(p.hand) : p.choices, R = p.t === 'fill' ? p.ans : p.choices[p.ans];
+  return rules.filter(x => passes([p.eqs[0]], [x])).length * 2 + p.eqs.filter(([e, v]) => interEq(e, v, R)).length * 3 + rules.length * 0.3;
+}
+// 前提の「意味」: 0〜12の2数(と同じ数3つ)に使ったときの結果の並び。言い方が違っても結果が同じなら同じ前提
+const semRules = p => p.t === 'pick' ? [p.choices[p.ans]] : p.t === 'fill' ? [p.ans] : p.rules;
+const semKey = p => { const R = semRules(p), out = []; for (let a = 0; a <= 12; a++) { for (let b = 0; b <= 12; b++) out.push(calc([a, b], R).v); out.push(calc([a, a, a], R).v); } return out.join(','); };
+const eqKey = p => (p.eqs ? p.eqs.map(q => q[0].join('+')) : [p.eq.join('+')]).join('|');
+const eqOverlap = (a, b) => { const A = eqKey(a).split('|'); return eqKey(b).split('|').some(x => A.includes(x)); };
+const answerKey = p => p.t === 'pick' ? p.choices[p.ans].join('>') : p.t === 'fill' ? p.ans.join('>') : p.rules.map(x => x.join('>')).join('|');
+
+// 固定の導入問題
+const FIXED = {
+  1: { t: 'fill', eqs: [[[1, 1], 4], [[2, 2], 4]], hand: ['c:same', 'e:4'], ans: ['same', '4'] },
+  2: { t: 'fill', eqs: [[[2, 2], 8], [[1, 3], 4]], hand: ['c:any', 'c:same', 'e:dbl'], ans: ['same', 'dbl'] },
+  3: { t: 'fill', eqs: [[[3, 3], 9], [[4, 4], 16]], hand: ['e:mul', 'c:same', 'e:dbl'], ans: ['same', 'mul'] },
+  121: { t: 'calc', rules: [['same', '4']], eq: [1, 1, 4], opts: [6, 4, 8, 5], ans: 1 },
+  122: { t: 'calc', rules: [['any', 'plus1']], eq: [1, 2, 3], opts: [7, 6, 8, 9], ans: 2 },
+  // 最終問題: 4本とも「片方が2倍」は途中の答えの中にしか出てこない(5+3+4 → 8+4 → 13)
+  300: { t: 'fill', eqs: [[[5, 3, 4], 13], [[8, 8, 8], 25], [[5, 9, 7], 22], [[8, 2, 5], 16]], hand: ['c:even', 'e:odd', 'c:dbl', 'e:plus1', 'c:sum10', 'e:even'], ans: ['dbl', 'plus1'] },
+};
+const chapterCache = {};
+function chapter(ch) {
+  if (chapterCache[ch]) return chapterCache[ch];
+  const base = CH[ch], r = rngFrom('chapter-v2-' + ch), out = [], prevTail = ch > 1 ? Array.from({ length: 5 }, (_, k) => { const n = (ch - 1) * 30 - 4 + k; return FIXED[n] || chapter(ch - 1)[(n - 1) % 30]; }) : [];
+  for (let i = 0; i < 30; i++) {
+    const cfg = ch === 1 && i < 10 ? Object.assign({}, base, { hand: 3 }) : ch === 2 && i < 8 ? Object.assign({}, base, { tricky: false }) : base;   // 2章の前半は1章からの橋渡し
+    const type = cfg.types[i % cfg.types.length];
+    let p = null;
+    for (let t = 0; t < 40; t++) {
+      p = genOne(r, cfg, type); const k = answerKey(p);
+      const s = semKey(p);
+      if (prevTail.concat(out).slice(-4).some(q => answerKey(q) === k || semKey(q) === s)) continue;
+      if (out.filter(q => semKey(q) === s).length >= 2) continue;                              // 意味が同じ前提も同じ答えとして数える
+      if (out.slice(-5).some(q => eqOverlap(q, p))) continue;                                  // 同じ式が近くに出ない
+      break;
+    }
+    out.push(p);
+  }
+  // 型の並びはそのまま、同じ型の中でやさしい順に並べ替える(章の後ろほど難しく。固定の導入問題の位置は動かさない)
+  const base0 = (ch - 1) * 30, fixedAt = i => !!FIXED[base0 + i + 1];
+  const res = out.slice();
+  for (const type of new Set(out.map(p => p.t))) {
+    const idx = []; for (let i = 0; i < 30; i++) if (out[i].t === type && !fixedAt(i)) idx.push(i);
+    const sorted = idx.map(i => out[i]).map((p, k) => [hardness(p), k, p]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]);
+    idx.forEach((i, k) => { res[i] = sorted[k]; });
+  }
+  // 並べ替えで近くに同じ式・同じ意味の答えが来たら、同じ型の後ろの問題と入れ替える(固定の導入問題も比べる相手に入れる)
+  const real = i => (fixedAt(i) ? FIXED[base0 + i + 1] : res[i]);
+  const prev = prevTail.slice();
+  const realAll = (i, p) => Array.from({ length: 30 }, (_, k) => (k === i ? p : real(k)));
+  // 近く(5問以内の同じ式・4問以内の同じ意味)と、章の中で同じ意味が3回以上(固定の導入問題も数える)をぶつかりとする
+  const clash = (i, p) => {
+    const all = realAll(i, p), seq = prev.concat(all), at = prev.length + i, s = semKey(p);
+    for (let k = Math.max(0, at - 5); k < Math.min(seq.length, at + 6); k++) if (k !== at && Math.abs(k - at) <= 5 && eqOverlap(seq[k], p)) return true;
+    for (let k = Math.max(0, at - 4); k < Math.min(seq.length, at + 5); k++) if (k !== at && semKey(seq[k]) === s) return true;
+    return all.filter(q => semKey(q) === s).length > 2;
+  };
+  const fixR = rngFrom('chapter-fix-v1-' + ch);
+  for (let pass = 0; pass < 3; pass++) for (let i = 0; i < 30; i++) {
+    if (fixedAt(i) || !clash(i, res[i])) continue;
+    let done = false;
+    for (let j = 0; j < 30 && !done; j++) {                                  // 同じ型のほかの位置と入れ替えて、両方ぶつからなければ採る
+      if (j === i || fixedAt(j) || res[j].t !== res[i].t) continue;
+      const a = res[i], b = res[j]; res[i] = b; res[j] = a;
+      if (!clash(i, res[i]) && !clash(j, res[j])) done = true; else { res[i] = a; res[j] = b; }
+    }
+    if (done) continue;
+    const cfg = ch === 1 ? Object.assign({}, base, { hand: res[i].hand ? res[i].hand.length : base.hand }) : base;   // だめならその位置だけ作り直す
+    for (let t = 0; t < 40; t++) { const p = genOne(fixR, cfg, res[i].t); if (p.t === res[i].t && !clash(i, p)) { res[i] = p; break; } }
+  }
+  return (chapterCache[ch] = res);
+}
+// ステージは固めたデータ(stages.js)から出す。無いときだけ生成する(tools/freeze.js が使う)
+const STAGES_FROZEN = typeof STAGE_DATA !== 'undefined' ? STAGE_DATA : (typeof require !== 'undefined' && !global.__NO_FROZEN ? (() => { try { return require('./stages.js'); } catch (e) { return null; } })() : null);
+const stage = n => (STAGES_FROZEN && STAGES_FROZEN[n - 1]) || FIXED[n] || chapter(Math.ceil(n / 30))[(n - 1) % 30];
+function daily(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number), wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  const hand = wd === 1 || wd === 2 ? 4 : wd === 3 || wd === 4 ? 5 : 6;
+  const cfg = Object.assign({}, DAILY, { hand, varied: true });
+  const gen = avoid => { const r = rngFrom('daily-v2-' + dateStr); let p = null; for (let t = 0; t < 20; t++) { p = genOne(r, cfg, 'fill'); if (!avoid.includes(semKey(p))) break; } return p; };
+  if (!dailyBase.avoid) return dailyMemo(dailyBase.memo, 'b' + dateStr, () => gen([]));
+  return clone(dailyMemo(dailyBase.memo, 'a' + dateStr, () => {
+    // 前の6日の答え(素の生成)と、きのう実際に出た答えを避ける(意味で比べる)
+    const t0 = Date.UTC(y, m - 1, d), day = k => new Date(t0 - k * 864e5).toISOString().slice(0, 10), avoid = [];
+    dailyBase.avoid = false;
+    try { for (let k = 1; k <= 6; k++) avoid.push(semKey(daily(day(k)))); } finally { dailyBase.avoid = true; }
+    const yb = semKey(daily1(day(1))); if (!avoid.includes(yb)) avoid.push(yb);
+    return gen(avoid);
+  }));
+}
+const clone = p => JSON.parse(JSON.stringify(p));
+// きのうの「実際の答え」: 前の6日の素の答えだけを避けた生成(1段だけたどる)
+function daily1(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number), t0 = Date.UTC(y, m - 1, d), avoid = [];
+  dailyBase.avoid = false;
+  try { for (let k = 1; k <= 6; k++) avoid.push(semKey(daily(new Date(t0 - k * 864e5).toISOString().slice(0, 10)))); } finally { dailyBase.avoid = true; }
+  const wd = new Date(t0).getUTCDay(), hand = wd === 1 || wd === 2 ? 4 : wd === 3 || wd === 4 ? 5 : 6, cfg = Object.assign({}, DAILY, { hand, varied: true });
+  const r = rngFrom('daily-v2-' + dateStr); let p = null; for (let t = 0; t < 20; t++) { p = genOne(r, cfg, 'fill'); if (!avoid.includes(semKey(p))) break; } return p;
+}
+const dailyBase = { avoid: true, memo: new Map() };
+const dailyMemo = (M, k, f) => { if (!M.has(k)) { if (M.size > 200) M.clear(); M.set(k, f()); } return M.get(k); };
+function endless(k, cap = 10, avoid = []) {
+  const r = rngFrom('endless-' + Date.now() + '-' + Math.random()), cfg = CH[Math.max(2, Math.min(10, cap, 2 + Math.floor(k / 3)))];
+  let p = null; for (let t = 0; t < 30; t++) { p = genOne(r, cfg, pick(r, cfg.types)); if (!avoid.includes(answerKey(p))) break; }
+  return p;
+}
+
+// ---- 画面と操作 ----
+const TXT = {
+  ja: {
+    doc: '1+1=4 前提パズル', title: '前提パズル', daily: '今日の1問', stages: 'ステージ', endless: 'エンドレス', list: 'ステージ一覧', cal: 'カレンダー', set: '設定', home: 'ホーム',
+    begin: 'はじめる', notyet: 'まだ解いていない', done: '解いた', streak: n => `連続 ${n}日`, best: n => `ベスト ${n}問`, lockE: '1章をクリアすると遊べる', lockD: 'ステージ3をクリアすると遊べる',
+    stage: n => `ステージ ${n}`, run: n => `エンドレス ${n}問目`, hint: 'ヒント',
+    askPick: 'ぜんぶの式が正しくなる前提は？', askCalc: 'この前提だと、答えは？', askFill: 'カードを入れて、ぜんぶの式を正しくしよう',
+    coach: { 1: '1+1=4 が正しくなる前提を作ろう。青と朱色のカードをタップ', 2: '使わないカードもある。1+3=4 はこわさないように', 3: '入れたカードは、タップすると戻せる', 121: '3つの足し算は、左から2つずつ。途中の答えにも前提を使う', 122: 'まず 1+2 を計算。その答えと 3 で、もう一度' },
+    l2r: '左から2つずつ計算する。途中の答えにも前提を使う', first: '両方当てはまるときは、上の前提を使う', rule: n => `前提${n}`, ruleOne: '前提', cond: 'どんなとき？', eff: 'どうなる？', decide: 'これで決定',
+    wrong: (e, v) => `この前提だと ${e} は ${v} になる`, whyNot: (e, c, v) => `${e} は「${c}」ではないので、ふつうに足して ${v}`, tooBig: e => `この前提だと ${e} は 999 より大きくなる`,
+    wrongCalc: 'ちがう。前提をもう一度読んでみよう', firstStep: (s, by) => `まず ${s}（${by}）。つづきは？`, plain: 'ふつうの足し算',
+    right: '正解', next: 'つぎへ', again: 'もう一度', over: 'おしまい', ran: n => `${n}問 連続で正解`, answerWas: '正解は', cont: '動画を見て続ける', contFree: '1回だけ続ける',
+    share: '結果をシェア', copied: 'コピーした', allDone: '全300ステージをクリア', try: n => `${n}回目で正解`,
+    noHint: 'ヒントがない', getHint: '動画を見てヒントを3個もらう', getHintFree: 'ヒントを3個もらう', close: 'とじる', ch: n => `${n}章`,
+    lang: '言語', size: '文字の大きさ', normal: '標準', large: '大きい', sound: '音', on: 'あり', off: 'なし', premium: '広告なし＋ヒント使い放題', buy: '購入する', restore: '購入を復元', bought: '購入済み',
+    repair: '動画を見て、きのうの連続記録を守る', repairFree: 'きのうの連続記録を守る',
+    shareText: (n, eq, sq, t, h, s) => `1+1=4 前提パズル #${n}\n${eq}\n${sq} ${t}回目で正解${h ? ' 💡' : ''}・🔥${s}日`,
+    week: ['日', '月', '火', '水', '木', '金', '土'], ok: '◯', ng: '✕', q: '？', dot: ' ・ ', paren: s => `（${s}）`, loc: 'ja-JP',
+  },
+  en: {
+    doc: '1+1=4: Make the Rule', title: 'Make the Rule', daily: "Today's puzzle", stages: 'Stages', endless: 'Endless', list: 'All stages', cal: 'Calendar', set: 'Settings', home: 'Home',
+    begin: 'Start', notyet: 'Not solved yet', done: 'Solved', streak: n => `${n}-day streak`, best: n => `Best: ${n}`, lockE: 'Finish Chapter 1 to unlock', lockD: 'Clear Stage 3 to unlock',
+    stage: n => `Stage ${n}`, run: n => `Endless #${n}`, hint: 'Hints',
+    askPick: 'Which rule makes every equation true?', askCalc: "Using this rule, what's the answer?", askFill: 'Place cards to make every equation true',
+    coach: { 1: 'Make a rule where 1+1=4 is true. Tap the blue card, then the orange one', 2: "You won't need every card. Don't break 1+3=4", 3: 'Tap a placed card to take it back', 121: 'With three numbers, go two at a time from the left. The rule also applies to the running answer', 122: 'Do 1+2 first. Then use that answer with 3' },
+    l2r: 'Go left to right, two numbers at a time. Rules also apply to the running answer', first: 'If both rules apply, use Rule 1', rule: n => `Rule ${n}`, ruleOne: 'Rule', cond: 'When?', eff: 'Then what?', decide: 'Check',
+    wrong: (e, v) => `With this rule, ${e} = ${v}`, whyNot: (e, c, v) => `${e} isn't "${c}", so it's regular addition: ${v}`, tooBig: e => `With this rule, ${e} goes over 999`,
+    wrongCalc: 'Not quite. Read the rule again', firstStep: (s, by) => `First, ${s} (${by}). What comes next?`, plain: 'regular addition',
+    right: 'Correct', next: 'Next', again: 'Play again', over: 'Game over', ran: n => `Streak: ${n}`, answerWas: 'The answer was', cont: 'Watch a video to continue', contFree: 'Continue once',
+    share: 'Share result', copied: 'Copied', allDone: 'All 300 stages cleared', try: n => n === 1 ? 'Solved first try' : `Solved in ${n} tries`,
+    noHint: 'No hints left', getHint: 'Watch a video for 3 hints', getHintFree: 'Get 3 hints', close: 'Close', ch: n => `Chapter ${n}`,
+    lang: 'Language', size: 'Text size', normal: 'Normal', large: 'Large', sound: 'Sound', on: 'On', off: 'Off', premium: 'No ads + unlimited hints', buy: 'Buy', restore: 'Restore purchase', bought: 'Purchased',
+    repair: "Watch a video to save yesterday's streak", repairFree: "Save yesterday's streak",
+    shareText: (n, eq, sq, t, h, s) => `1+1=4 #${n}\n${eq}\n${sq}${h ? ' 💡' : ''} · 🔥${s}`,
+    week: ['S', 'M', 'T', 'W', 'T', 'F', 'S'], ok: '✓', ng: '✗', q: '?', dot: ' · ', paren: s => ` (${s})`,
+  },
+};
+// 前提の文は「条件カード + は、 + 効果カード」。カードの文字は置く前も後も変わらない。「|」は改行してよい位置。
+const PH = {
+  ja: {
+    c: { '4': '4が入った|足し算', '0': '0が入った|足し算', same: '同じ数字|どうし', even: '偶数|どうし', odd: '奇数|どうし', big: '左のほうが|大きい足し算', dbl: '片方がもう片方の|2倍の足し算', near: '1ちがいの|数字どうし', sum10: '足して10になる|数字どうし', same3: '同じ数字が3つ|ならぶ足し算', any: 'すべての|足し算' },
+    e: { '4': '足すと|4になる', '0': '足すと|0になる', same: '足すと|左の数になる', even: '足して奇数なら|1ふやす', odd: '足して偶数なら|1ふやす', big: '足すと|大きい方になる', dbl: '足した答えを|2倍にする', mul: '足さずに|かける', x5: '足すと左の数の|5倍になる', plus1: '足した答えを|1ふやす', ten: '足すと|10になる', right: '足すと|右の数になる' },
+    sep: 'は、',
+  },
+  en: {
+    c: { '4': 'Either number is 4', '0': 'Either number is 0', same: 'Both numbers match', even: 'Both numbers are even', odd: 'Both numbers are odd', big: 'Left number is bigger', dbl: 'One is double the other', near: 'Numbers are 1 apart', sum10: 'Numbers add up to 10', same3: 'Three matching numbers in a row', any: 'Any two numbers' },
+    e: { '4': 'the answer is 4', '0': 'the answer is 0', same: 'the answer is the left number', even: 'add, then round up to even', odd: 'add, then round up to odd', big: 'the answer is the bigger number', dbl: 'add, then double', mul: 'multiply instead', x5: 'the answer is 5 × the left number', plus1: 'add, then add 1', ten: 'the answer is 10', right: 'the answer is the right number' },
+    sep: ' → ',
+  },
+};
+// ---- 追加の言語。足りない文言は英語にフォールバックする ----
+const L10N = {
+  'zh-Hans': {
+    t: {
+      doc: '1+1=4：规则你来定', title: '规则你来定', daily: '今日一题', stages: '关卡', endless: '无尽模式', list: '全部关卡', cal: '日历', set: '设置', home: '主页',
+      begin: '开始', notyet: '未解答', done: '已解答', streak: n => `连续${n}天`, best: n => `最高纪录 ${n}题`, lockE: '通关第1章后解锁', lockD: '通过第3关后解锁',
+      stage: n => `第${n}关`, run: n => `无尽 第${n}题`, hint: '提示',
+      askPick: '哪条规则能让所有算式都成立？', askCalc: '按照规则，答案是多少？', askFill: '放入卡片，让所有算式都成立',
+      coach: { 1: '定一条规则，让“1+1=4”成立。先点蓝色卡片，再点橙色卡片', 2: '有些卡片用不上。注意别让 1+3=4 不成立', 3: '点一下已放入的卡片就能拿回来', 121: '三个数相加时，从左边起每次算两个。中间的结果也要套用规则', 122: '先算 1+2，再用得到的结果和 3 计算' },
+      l2r: '从左到右，每次算两个数。中间的结果也要套用规则', first: '两条都符合时，用规则1', rule: n => `规则${n}`, ruleOne: '规则', cond: '什么时候？', eff: '会怎样？', decide: '确定',
+      wrong: (e, v) => `按这条规则，${e} = ${v}`, whyNot: (e, c, v) => `${e} 不符合“${c}”，所以照常相加得 ${v}`, tooBig: e => `按这条规则，${e} 会超过 999`,
+      wrongCalc: '不对哦，再读一遍规则吧', firstStep: (s, by) => `先算 ${s}（${by}）。接下来呢？`, plain: '普通加法',
+      right: '答对了！', next: '下一题', again: '再来一次', over: '游戏结束', ran: n => `连续答对${n}题`, answerWas: '正确答案是', cont: '看视频继续', contFree: '继续挑战（限1次）',
+      share: '分享结果', copied: '已复制', allDone: '300关全部通关', try: n => n === 1 ? '一次就答对' : `第${n}次答对`,
+      noHint: '提示用完了', getHint: '看视频获得3个提示', getHintFree: '获得3个提示', close: '关闭', ch: n => `第${n}章`,
+      lang: '语言', size: '文字大小', normal: '标准', large: '大', sound: '音效', on: '开', off: '关', premium: '去广告＋无限提示', buy: '购买', restore: '恢复购买', bought: '已购买',
+      repair: '看视频保住昨天的连续记录', repairFree: '保住昨天的连续记录',
+      shareText: (n, eq, sq, t, h, s) => `1+1=4：规则你来定 #${n}\n${eq}\n${sq} 第${t}次答对${h ? ' 💡' : ''} · 🔥${s}天`, week: ['日', '一', '二', '三', '四', '五', '六'], q: '？', paren: s => `（${s}）`, loc: 'zh-CN',
+    },
+    p: {
+      c: { '4': '其中一个数是4', '0': '其中一个数是0', same: '两个数相同', even: '两个数都是偶数', odd: '两个数都是奇数', big: '左边的数更大', dbl: '一个数是|另一个的2倍', near: '两个数相差1', sum10: '两个数相加得10', same3: '连续三个相同的数', any: '任意两个数' },
+      e: { '4': '答案是4', '0': '答案是0', same: '答案是左边的数', even: '相加得奇数，|就再加1', odd: '相加得偶数，|就再加1', big: '答案是较大的数', dbl: '相加后再乘以2', mul: '不相加，改为相乘', x5: '答案是|左边数的5倍', plus1: '相加后再加1', ten: '答案是10', right: '答案是右边的数' },
+      sep: ' → ',
+    },
+  },
+  'zh-Hant': {
+    t: {
+      doc: '1+1=4：規則你來定', title: '規則你來定', daily: '今日一題', stages: '關卡', endless: '無盡模式', list: '全部關卡', cal: '日曆', set: '設定', home: '首頁',
+      begin: '開始', notyet: '尚未解答', done: '已解答', streak: n => `連續${n}天`, best: n => `最高紀錄 ${n}題`, lockE: '通關第1章後解鎖', lockD: '通過第3關後解鎖',
+      stage: n => `第${n}關`, run: n => `無盡 第${n}題`, hint: '提示',
+      askPick: '哪條規則能讓所有算式都成立？', askCalc: '照規則來算，答案是多少？', askFill: '放入卡片，讓所有算式都成立',
+      coach: { 1: '訂一條規則，讓「1+1=4」成立。先點藍色卡片，再點橘色卡片', 2: '有些卡片用不到。注意別讓 1+3=4 不成立', 3: '點一下已放入的卡片就能拿回來', 121: '三個數相加時，從左邊起每次算兩個。中間的結果也要套用規則', 122: '先算 1+2，再用得到的結果和 3 計算' },
+      l2r: '從左到右，每次算兩個數。中間的結果也要套用規則', first: '兩條都符合時，用規則1', rule: n => `規則${n}`, ruleOne: '規則', cond: '什麼時候？', eff: '會怎樣？', decide: '確定',
+      wrong: (e, v) => `照這條規則，${e} = ${v}`, whyNot: (e, c, v) => `${e} 不符合「${c}」，所以照常相加得 ${v}`, tooBig: e => `照這條規則，${e} 會超過 999`,
+      wrongCalc: '不對喔，再讀一遍規則吧', firstStep: (s, by) => `先算 ${s}（${by}）。接下來呢？`, plain: '普通加法',
+      right: '答對了！', next: '下一題', again: '再玩一次', over: '遊戲結束', ran: n => `連續答對${n}題`, answerWas: '正確答案是', cont: '看影片繼續', contFree: '繼續挑戰（限1次）',
+      share: '分享結果', copied: '已複製', allDone: '300關全部通關', try: n => n === 1 ? '一次就答對' : `第${n}次答對`,
+      noHint: '提示用完了', getHint: '看影片獲得3個提示', getHintFree: '獲得3個提示', close: '關閉', ch: n => `第${n}章`,
+      lang: '語言', size: '文字大小', normal: '標準', large: '大', sound: '音效', on: '開', off: '關', premium: '移除廣告＋無限提示', buy: '購買', restore: '回復購買', bought: '已購買',
+      repair: '看影片保住昨天的連續紀錄', repairFree: '保住昨天的連續紀錄',
+      shareText: (n, eq, sq, t, h, s) => `1+1=4：規則你來定 #${n}\n${eq}\n${sq} 第${t}次答對${h ? ' 💡' : ''} · 🔥${s}天`, week: ['日', '一', '二', '三', '四', '五', '六'], q: '？', paren: s => `（${s}）`, loc: 'zh-TW',
+    },
+    p: {
+      c: { '4': '其中一個數是4', '0': '其中一個數是0', same: '兩個數相同', even: '兩個數都是偶數', odd: '兩個數都是奇數', big: '左邊的數較大', dbl: '一個數是|另一個的2倍', near: '兩個數相差1', sum10: '兩個數相加得10', same3: '連續三個相同的數', any: '任意兩個數' },
+      e: { '4': '答案是4', '0': '答案是0', same: '答案是左邊的數', even: '相加得奇數，|就再加1', odd: '相加得偶數，|就再加1', big: '答案是較大的數', dbl: '相加後再乘以2', mul: '不相加，改為相乘', x5: '答案是|左邊數的5倍', plus1: '相加後再加1', ten: '答案是10', right: '答案是右邊的數' },
+      sep: ' → ',
+    },
+  },
+  ko: {
+    t: {
+      doc: '1+1=4: 규칙을 만드는 퍼즐', title: '규칙을 만드는 퍼즐', daily: '오늘의 문제', stages: '스테이지', endless: '무한 모드', list: '전체 스테이지', cal: '달력', set: '설정', home: '홈',
+      begin: '시작하기', notyet: '아직 안 풀었어요', done: '풀었어요', streak: n => `${n}일 연속`, best: n => `최고 기록 ${n}문제`, lockE: '1장을 클리어하면 열려요', lockD: '스테이지 3을 클리어하면 열려요',
+      stage: n => `스테이지 ${n}`, run: n => `무한 모드 ${n}번 문제`, hint: '힌트',
+      askPick: '모든 식이 성립하는 규칙은?', askCalc: '이 규칙대로 하면 답은?', askFill: '카드를 넣어 모든 식이 성립하게 만드세요',
+      coach: { 1: '"1+1=4"가 성립하는 규칙을 만들어 보세요. 파란 카드와 주황 카드를 차례로 누르세요', 2: '안 쓰는 카드도 있어요. 1+3=4는 그대로 맞아야 해요', 3: '넣은 카드는 누르면 되돌릴 수 있어요', 121: '수가 세 개면 왼쪽부터 두 수씩 계산해요. 중간에 나온 답에도 규칙을 적용해요', 122: '먼저 1+2를 계산해요. 그 답과 3으로 한 번 더 계산해요' },
+      l2r: '왼쪽부터 두 수씩 계산해요. 중간에 나온 답에도 규칙을 적용해요', first: '두 규칙에 모두 해당하면 규칙 1을 적용해요', rule: n => `규칙 ${n}`, ruleOne: '규칙', cond: '어떤 경우에?', eff: '어떻게 될까요?', decide: '확인',
+      wrong: (e, v) => `이 규칙대로 하면 ${e} = ${v}`, whyNot: (e, c, v) => `${e}: "${c}"에 해당하지 않아서 그냥 더하면 ${v}`, tooBig: e => `이 규칙대로 하면 ${e}의 답이 999를 넘어요`,
+      wrongCalc: '틀렸어요. 규칙을 다시 읽어 보세요', firstStep: (s, by) => `먼저 ${s}(${by}). 다음은?`, plain: '그냥 덧셈',
+      right: '정답', next: '다음', again: '다시 하기', over: '게임 오버', ran: n => `${n}문제 연속 정답`, answerWas: '정답은', cont: '광고 보고 이어하기', contFree: '한 번만 이어하기',
+      share: '결과 공유', copied: '복사했어요', allDone: '스테이지 300개 모두 클리어!', try: n => n === 1 ? '한 번에 정답' : `${n}번 만에 정답`,
+      noHint: '힌트를 다 썼어요', getHint: '광고 보고 힌트 3개 받기', getHintFree: '힌트 3개 받기', close: '닫기', ch: n => `${n}장`,
+      lang: '언어', size: '글자 크기', normal: '보통', large: '크게', sound: '소리', on: '켬', off: '끔', premium: '광고 제거 + 힌트 무제한', buy: '구매하기', restore: '구매 복원', bought: '구매 완료',
+      repair: '광고 보고 어제 끊긴 연속 기록 되살리기', repairFree: '어제 끊긴 연속 기록 되살리기', paren: s => `(${s})`,
+      shareText: (n, eq, sq, t, h, s) => `1+1=4 규칙을 만드는 퍼즐 #${n}\n${eq}\n${sq} ${t}번 만에 정답${h ? ' 💡' : ''} · 🔥${s}일`, week: ['일', '월', '화', '수', '목', '금', '토'], loc: 'ko-KR',
+    },
+    p: {
+      c: { '4': '두 수 중에 4가 있음', '0': '두 수 중에 0이 있음', same: '두 수가 같음', even: '두 수가 모두 짝수', odd: '두 수가 모두 홀수', big: '왼쪽 수가 더 큼', dbl: '한쪽이 다른 쪽의 2배', near: '두 수의 차가 1', sum10: '두 수의 합이 10', same3: '같은 수가 3개 연속', any: '어떤 두 수든' },
+      e: { '4': '답은 4', '0': '답은 0', same: '답은 왼쪽 수', even: '합이 홀수면 1을 더함', odd: '합이 짝수면 1을 더함', big: '답은 둘 중 큰 수', dbl: '합의 2배', mul: '더하지 않고 곱함', x5: '답은 왼쪽 수의 5배', plus1: '합에 1을 더함', ten: '답은 10', right: '답은 오른쪽 수' },
+      sep: ' → ',
+    },
+  },
+  es: {
+    t: {
+      doc: '1+1=4: Tú pones las reglas', title: 'Tú pones las reglas', daily: 'Reto de hoy', stages: 'Niveles', endless: 'Sin fin', list: 'Capítulos', cal: 'Calendario', set: 'Configuración', home: 'Inicio',
+      begin: 'Empezar', notyet: 'Sin resolver', done: 'Resuelto', streak: n => `Racha de ${n} ${n === 1 ? 'día' : 'días'}`, best: n => `Récord: ${n}`, lockE: 'Termina el capítulo 1 para jugar', lockD: 'Pasa el nivel 3 para jugar',
+      stage: n => `Nivel ${n}`, run: n => `Sin fin #${n}`, hint: 'Pistas',
+      askPick: '¿Con qué regla se cumplen todas las sumas?', askCalc: 'Con esta regla, ¿cuál es el resultado?', askFill: 'Coloca cartas para que se cumplan todas las sumas',
+      coach: { 1: 'Crea una regla para que 1+1=4 sea verdad. Toca la carta azul y luego la naranja', 2: 'No se usan todas las cartas. 1+3=4 debe seguir siendo verdad', 3: 'Toca una carta ya colocada para quitarla', 121: 'Con tres números, ve de dos en dos desde la izquierda. La regla también se aplica al resultado parcial', 122: 'Primero haz 1+2. Luego usa ese resultado con 3' },
+      l2r: 'De izquierda a derecha, de dos en dos. Las reglas también se aplican al resultado parcial', first: 'Si se cumplen las dos, usa la regla 1', rule: n => `Regla ${n}`, ruleOne: 'Regla', cond: '¿Cuándo?', eff: '¿Qué pasa?', decide: 'Verificar',
+      wrong: (e, v) => `Con esta regla, ${e} = ${v}`, whyNot: (e, c, v) => `${e} no cumple "${c}": suma normal, ${v}`, tooBig: e => `Con esta regla, ${e} supera 999`,
+      wrongCalc: 'Incorrecto. Vuelve a leer la regla', firstStep: (s, by) => `Primero, ${s} (${by}). ¿Y después?`, plain: 'suma normal',
+      right: 'Correcto', next: 'Siguiente', again: 'Jugar otra vez', over: 'Fin', ran: n => `Aciertos seguidos: ${n}`, answerWas: 'La respuesta era', cont: 'Ver un video para continuar', contFree: 'Continuar una vez',
+      share: 'Compartir', copied: 'Copiado', allDone: '¡Completaste los 300 niveles!', try: n => n === 1 ? 'Resuelto a la primera' : `Resuelto en ${n} intentos`,
+      noHint: 'No quedan pistas', getHint: 'Ver un video y recibir 3 pistas', getHintFree: 'Obtener 3 pistas', close: 'Cerrar', ch: n => `Capítulo ${n}`,
+      lang: 'Idioma', size: 'Tamaño del texto', normal: 'Normal', large: 'Grande', sound: 'Sonido', on: 'Sí', off: 'No', premium: 'Sin anuncios + pistas sin fin', buy: 'Comprar', restore: 'Restaurar compra', bought: 'Comprado',
+      repair: 'Ver un video para salvar la racha de ayer', repairFree: 'Salvar la racha de ayer', week: ['D', 'L', 'M', 'M', 'J', 'V', 'S'], loc: 'es-419',
+    },
+    p: {
+      c: { '4': 'Uno de los dos es\u00a04', '0': 'Uno de los dos es\u00a00', same: 'Dos números iguales', even: 'Dos números pares', odd: 'Dos números impares', big: 'El de la izquierda es mayor', dbl: 'Uno es el doble del otro', near: 'La diferencia es\u00a01', sum10: 'Los dos suman\u00a010', same3: 'Tres iguales seguidos', any: 'Cualquier suma' },
+      e: { '4': 'el resultado es\u00a04', '0': 'el resultado es\u00a00', same: 'el resultado es el de la izquierda', even: 'suma; si sale impar, súmale\u00a01', odd: 'suma; si sale par, súmale\u00a01', big: 'el resultado es el mayor', dbl: 'suma y luego duplica', mul: 'multiplica en vez de sumar', x5: 'el resultado es el de la izquierda ×\u00a05', plus1: 'suma y luego súmale\u00a01', ten: 'el resultado es\u00a010', right: 'el resultado es el de la derecha' },
+      sep: ' → ',
+    },
+  },
+  pt: {
+    t: {
+      doc: '1+1=4: Você faz as regras', title: 'Você faz as regras', daily: 'Desafio do dia', stages: 'Fases', endless: 'Sem fim', list: 'Capítulos', cal: 'Calendário', set: 'Ajustes', home: 'Início',
+      begin: 'Começar', notyet: 'Ainda não resolvido', done: 'Resolvido', streak: n => `Sequência de ${n} ${n === 1 ? 'dia' : 'dias'}`, best: n => `Recorde: ${n}`, lockE: 'Conclua o capítulo 1 para liberar', lockD: 'Conclua a fase 3 para liberar',
+      stage: n => `Fase ${n}`, run: n => `Sem fim #${n}`, hint: 'Dicas',
+      askPick: 'Qual regra deixa todas as contas certas?', askCalc: 'Com esta regra, qual é o resultado?', askFill: 'Coloque cartas para deixar todas as contas certas',
+      coach: { 1: 'Crie uma regra que faça 1+1=4 ser verdade. Toque na carta azul e depois na laranja', 2: 'Você não vai usar todas as cartas. Não estrague 1+3=4', 3: 'Toque em uma carta colocada para retirá-la', 121: 'Com três números, vá de dois em dois a partir da esquerda. A regra também vale para o resultado parcial', 122: 'Primeiro faça 1+2. Depois use esse resultado com 3' },
+      l2r: 'Da esquerda para a direita, de dois em dois. As regras também valem para o resultado parcial', first: 'Se as duas valerem, use a regra 1', rule: n => `Regra ${n}`, ruleOne: 'Regra', cond: 'Quando?', eff: 'O que acontece?', decide: 'Conferir',
+      wrong: (e, v) => `Com esta regra, ${e} = ${v}`, whyNot: (e, c, v) => `${e} não se encaixa em "${c}": soma normal, ${v}`, tooBig: e => `Com esta regra, ${e} passa de 999`,
+      wrongCalc: 'Não é isso. Leia a regra de novo', firstStep: (s, by) => `Primeiro, ${s} (${by}). E depois?`, plain: 'soma normal',
+      right: 'Correto', next: 'Próxima', again: 'Jogar de novo', over: 'Fim', ran: n => `Acertos seguidos: ${n}`, answerWas: 'A resposta era', cont: 'Ver um vídeo para continuar', contFree: 'Continuar uma vez',
+      share: 'Compartilhar', copied: 'Copiado', allDone: 'Você concluiu as 300 fases!', try: n => n === 1 ? 'Resolvido de primeira' : `Resolvido em ${n} tentativas`,
+      noHint: 'Acabaram as dicas', getHint: 'Ver um vídeo e ganhar 3 dicas', getHintFree: 'Ganhar 3 dicas', close: 'Fechar', ch: n => `Capítulo ${n}`,
+      lang: 'Idioma', size: 'Tamanho do texto', normal: 'Normal', large: 'Grande', sound: 'Som', on: 'Sim', off: 'Não', premium: 'Sem anúncios + dicas sem fim', buy: 'Comprar', restore: 'Restaurar compra', bought: 'Comprado',
+      repair: 'Ver um vídeo para salvar a sequência de ontem', repairFree: 'Salvar a sequência de ontem', week: ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'], loc: 'pt-BR',
+    },
+    p: {
+      c: { '4': 'Um dos dois é\u00a04', '0': 'Um dos dois é\u00a00', same: 'Dois números iguais', even: 'Dois números pares', odd: 'Dois números ímpares', big: 'O da esquerda é maior', dbl: 'Um é o dobro do outro', near: 'A diferença é\u00a01', sum10: 'Os dois somam\u00a010', same3: 'Três iguais seguidos', any: 'Qualquer soma' },
+      e: { '4': 'o resultado é\u00a04', '0': 'o resultado é\u00a00', same: 'o resultado é o da esquerda', even: 'some; se der ímpar, adicione\u00a01', odd: 'some; se der par, adicione\u00a01', big: 'o resultado é o maior', dbl: 'some e depois dobre', mul: 'multiplique em vez de somar', x5: 'o resultado é o da esquerda ×\u00a05', plus1: 'some e depois adicione\u00a01', ten: 'o resultado é\u00a010', right: 'o resultado é o da direita' },
+      sep: ' → ',
+    },
+  },
+};
+TXT.en.loc = 'en-US';
+for (const k of Object.keys(L10N)) { TXT[k] = Object.assign({}, TXT.en, L10N[k].t); PH[k] = L10N[k].p; }
+Object.assign(TXT.ja, { bgm: 'BGM', sound: '効果音', zeroEven: '0 も偶数' }); Object.assign(TXT.en, { bgm: 'Music', sound: 'Sound effects', zeroEven: '0 counts as even' });
+Object.assign(TXT['zh-Hans'], { bgm: '音乐', zeroEven: '0 也是偶数' }); Object.assign(TXT['zh-Hant'], { bgm: '音樂', zeroEven: '0 也是偶數' }); Object.assign(TXT.ko, { bgm: '배경음악', sound: '효과음', zeroEven: '0도 짝수예요' });
+Object.assign(TXT.es, { bgm: 'Música', sound: 'Efectos', zeroEven: 'El 0 también es par' }); Object.assign(TXT.pt, { bgm: 'Música', sound: 'Efeitos', zeroEven: 'O 0 também é par' });
+Object.assign(TXT.ja, { rate: 'このアプリを評価する', loading: '読み込み中…', noAd: 'いまは動画を用意できない。少しあとで、もう一度ためしてね', restoreNone: '復元できる購入が見つからなかった',
+  premiumNote: '広告なし。ヒント・続行・記録の救済も動画なしで使える', privacy: 'プライバシーポリシー', contact: 'お問い合わせ', license: 'ライセンス', privOpt: 'プライバシーの設定',
+  webEnd: 'ここから先はアプリで', webEndNote: 'ブラウザ版はここまで。アプリ版(無料)なら300問すべて遊べる', webHint: 'ブラウザ版はヒントの補充がない。アプリ版(無料)なら動画を見て補充できる', getApp: 'アプリを入手(無料)' }); Object.assign(TXT.en, { rate: 'Rate this app', loading: 'Loading…', noAd: 'No video available right now. Please try again in a moment', restoreNone: 'No purchase to restore was found',
+  premiumNote: 'No ads. Hints, continues and streak saves without videos', privacy: 'Privacy policy', contact: 'Contact', license: 'Licenses', privOpt: 'Privacy settings',
+  webEnd: 'Continue in the app', webEndNote: 'The web version ends here. Play all 300 stages in the free app', webHint: "Hints can't be refilled on the web. In the free app, watch a video to refill", getApp: 'Get the app (free)' }); Object.assign(TXT['zh-Hans'], { rate: '给这个应用评分', loading: '加载中…', noAd: '暂时没有可播放的视频，请稍后再试', restoreNone: '没有找到可恢复的购买',
+  premiumNote: '去广告。提示、续关、保住记录都不用看视频', privacy: '隐私政策', contact: '联系我们', license: '许可信息', privOpt: '隐私设置',
+  webEnd: '后面请在应用中继续', webEndNote: '网页版到此为止。免费应用可以玩全部300关', webHint: '网页版不能补充提示。免费应用里看视频就能补充', getApp: '获取应用（免费）' }); Object.assign(TXT['zh-Hant'], { rate: '為這個 App 評分', loading: '載入中…', noAd: '目前沒有可播放的影片，請稍後再試', restoreNone: '找不到可回復的購買',
+  premiumNote: '移除廣告。提示、接關、保住紀錄都不用看影片', privacy: '隱私權政策', contact: '聯絡我們', license: '授權資訊', privOpt: '隱私權設定',
+  webEnd: '後面請在 App 中繼續', webEndNote: '網頁版到此為止。免費 App 可以玩全部300關', webHint: '網頁版不能補充提示。免費 App 裡看影片就能補充', getApp: '取得 App（免費）' });
+Object.assign(TXT.ko, { rate: '앱 평가하기', loading: '불러오는 중…', noAd: '지금은 광고를 불러올 수 없어요. 잠시 후 다시 시도해 주세요', restoreNone: '복원할 구매 내역이 없어요',
+  premiumNote: '광고 없음. 힌트·이어하기·기록 되살리기도 광고 없이', privacy: '개인정보 처리방침', contact: '문의하기', license: '라이선스', privOpt: '개인정보 설정',
+  webEnd: '이어서는 앱에서', webEndNote: '웹 버전은 여기까지예요. 무료 앱에서 300스테이지를 모두 즐길 수 있어요', webHint: '웹 버전에서는 힌트를 채울 수 없어요. 무료 앱에서는 광고를 보고 채울 수 있어요', getApp: '앱 받기(무료)' }); Object.assign(TXT.es, { rate: 'Calificar la app', loading: 'Cargando…', noAd: 'No hay videos disponibles ahora. Intenta de nuevo en un momento', restoreNone: 'No se encontró ninguna compra para restaurar',
+  premiumNote: 'Sin anuncios. Pistas, continuar y salvar racha sin videos', privacy: 'Privacidad', contact: 'Contacto', license: 'Licencias', privOpt: 'Opciones de privacidad',
+  webEnd: 'Sigue en la app', webEndNote: 'La versión web llega hasta aquí. En la app gratis juegas los 300 niveles', webHint: 'En la web no se recargan pistas. En la app gratis, mira un video para recargar', getApp: 'Obtener la app (gratis)' }); Object.assign(TXT.pt, { rate: 'Avaliar o app', loading: 'Carregando…', noAd: 'Nenhum vídeo disponível agora. Tente de novo daqui a pouco', restoreNone: 'Nenhuma compra para restaurar foi encontrada',
+  premiumNote: 'Sem anúncios. Dicas, continuar e salvar sequência sem vídeos', privacy: 'Privacidade', contact: 'Contato', license: 'Licenças', privOpt: 'Opções de privacidade',
+  webEnd: 'Continue no app', webEndNote: 'A versão web termina aqui. No app grátis você joga as 300 fases', webHint: 'Na web não dá para recarregar dicas. No app grátis, veja um vídeo para recarregar', getApp: 'Baixar o app (grátis)' });
+Object.assign(TXT['ja'], { hintCond: s => `ヒント: 条件は「${s}」`, hintEff: s => `ヒント: 効果は「${s}」`, hintDrop: 'ヒント: ちがうものを1つ消した', noMoreHint: 'これ以上のヒントはない', lockedByHint: 'ヒントで入れたカードは動かせない', tapBlue: '左の列の青いカードをタップ', tapOrange: '右の列の朱色のカードをタップ' });
+Object.assign(TXT['en'], { hintCond: s => `Hint: the condition is "${s}"`, hintEff: s => `Hint: the effect is "${s}"`, hintDrop: 'Hint: one wrong option removed', noMoreHint: 'No more hints for this one', lockedByHint: 'A card placed by a hint stays put', tapBlue: 'Tap a blue card in the left column', tapOrange: 'Tap an orange card in the right column' });
+Object.assign(TXT['zh-Hans'], { hintCond: s => `提示：条件是“${s}”`, hintEff: s => `提示：效果是“${s}”`, hintDrop: '提示：去掉了一个错误选项', noMoreHint: '这一题没有更多提示了', lockedByHint: '提示放入的卡片不能移动', tapBlue: '点左列的蓝色卡片', tapOrange: '点右列的橙色卡片' });
+Object.assign(TXT['zh-Hant'], { hintCond: s => `提示：條件是「${s}」`, hintEff: s => `提示：效果是「${s}」`, hintDrop: '提示：去掉了一個錯誤選項', noMoreHint: '這一題沒有更多提示了', lockedByHint: '提示放入的卡片不能移動', tapBlue: '點左列的藍色卡片', tapOrange: '點右列的橘色卡片' });
+Object.assign(TXT['ko'], { hintCond: s => `힌트: 조건은 "${s}"`, hintEff: s => `힌트: 효과는 "${s}"`, hintDrop: '힌트: 틀린 것을 하나 지웠어요', noMoreHint: '이 문제는 더 이상 힌트가 없어요', lockedByHint: '힌트로 넣은 카드는 옮길 수 없어요', tapBlue: '왼쪽 줄의 파란 카드를 누르세요', tapOrange: '오른쪽 줄의 주황 카드를 누르세요' });
+Object.assign(TXT['es'], { hintCond: s => `Pista: la condición es "${s}"`, hintEff: s => `Pista: el efecto es "${s}"`, hintDrop: 'Pista: se quitó una opción incorrecta', noMoreHint: 'No hay más pistas para este', lockedByHint: 'La carta puesta por una pista no se mueve', tapBlue: 'Toca una carta azul de la columna izquierda', tapOrange: 'Toca una carta naranja de la columna derecha' });
+Object.assign(TXT['pt'], { hintCond: s => `Dica: a condição é "${s}"`, hintEff: s => `Dica: o efeito é "${s}"`, hintDrop: 'Dica: uma opção errada foi removida', noMoreHint: 'Não há mais dicas para esta', lockedByHint: 'A carta colocada pela dica não sai', tapBlue: 'Toque numa carta azul da coluna esquerda', tapOrange: 'Toque numa carta laranja da coluna direita' });
+// ライセンス表記(全言語共通。英語のまま表示するのが通例)
+for (const k of Object.keys(TXT)) TXT[k].licenseText = 'Numerals: Yusei Magic — Copyright The Yusei Magic Project Authors. Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).';
+for (const [k, v] of Object.entries({"ja": "購入は承認待ち。承認されると自動で使えるようになる", "en": "Purchase is pending approval. It will unlock automatically", "zh-Hans": "购买正在等待批准，批准后会自动生效", "zh-Hant": "購買正在等待核准，核准後會自動生效", "ko": "구매 승인을 기다리는 중이에요. 승인되면 자동으로 적용돼요", "es": "La compra espera aprobación. Se activará sola", "pt": "A compra aguarda aprovação. Será ativada sozinha"})) TXT[k].pending = v;
+const LANGS = [['ja', '日本語'], ['en', 'English'], ['zh-Hans', '简体中文'], ['zh-Hant', '繁體中文'], ['ko', '한국어'], ['es', 'Español'], ['pt', 'Português']];
+function detectLang() {
+  const l = String(window.__appLang || navigator.language || 'en').toLowerCase();   // __appLang はiOSの外枠が入れる(アプリの言語)
+  if (l.startsWith('ja')) return 'ja';
+  if (l.startsWith('zh')) return l.includes('hans') ? 'zh-Hans' : /hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans';
+  if (l.startsWith('ko')) return 'ko'; if (l.startsWith('es')) return 'es'; if (l.startsWith('pt')) return 'pt';
+  return 'en';
+}
+const KEY = 'zentei-v2', EPOCH = new Date(2026, 10, 21);   // EPOCH: 今日の1問の通し番号 #1 の日。公開日に合わせて変えてよい(問題の中身は変わらない)
+// ---- 公開前に決めて入れる値(引き継ぎ書を参照) ----
+const CONFIG = {
+  shareUrl: '',          // シェア文の最後に付けるURL(ブラウザ版の今日の1問のページ)。空なら付けない
+  appStoreUrl: '',       // ブラウザ版から誘導するアプリのURL(https://apps.apple.com/app/idXXXX)。空ならリンクを出さない
+  privacyUrl: '',        // プライバシーポリシー。アプリ版では必須
+  contactUrl: '',        // 問い合わせ(不適切な広告の報告もここで受ける)
+  webStageLimit: 60,     // ブラウザ版で遊べるステージ数。アプリ版は300問すべて
+};
+const WEB = () => !Native.has() && location.hash !== '#all';                 // #all を付けると、ブラウザ版でも制限なしで確認できる
+const P = {};
+(function load() {
+  const obj = x => (x && typeof x === 'object' && !Array.isArray(x) ? x : {}), int = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
+  const parse = s => { try { return obj(JSON.parse(s || 'null')); } catch (e) { return {}; } };
+  let ls = ''; try { ls = localStorage.getItem(KEY); } catch (e) {}
+  const a = parse(ls), b = parse(window.__savedState), ta = Number.isFinite(a.at) ? a.at : 0, tb = Number.isFinite(b.at) ? b.at : 0;
+  let d = !Object.keys(a).length ? b : !Object.keys(b).length ? a : tb > ta ? b : a;   // 控え(アプリ版)のほうが新しければ控えを使う
+  P.at = Number.isFinite(d.at) ? d.at : 0;
+  P.lang = Object.prototype.hasOwnProperty.call(TXT, d.lang) ? d.lang : detectLang();
+  P.large = d.large === true || (d.large === undefined && window.__largeText === true); P.sound = d.sound !== false; P.bgm = d.bgm !== false; P.premium = d.premium === true;
+  P.hints = int(d.hints, 0, 99999) ? d.hints : 5; P.best = int(d.best, 0, 99999) ? d.best : 0;
+  P.stars = {}; for (const [k, v] of Object.entries(obj(d.stars))) if (int(+k, 1, 300) && int(v, 1, 3)) P.stars[+k] = v;
+  P.tries = {}; for (const [k, v] of Object.entries(obj(d.tries))) if (int(+k, 1, 300) && int(v, 1, 99)) P.tries[+k] = v;
+  P.daily = {}; for (const [k, v] of Object.entries(obj(d.daily))) if (/^\d{4}-\d\d-\d\d$/.test(k) && int(v, 0, 199)) P.daily[k] = v;   // 値: 何回目で正解したか(ヒント使用は+100)。0は記録を守った日
+  P.ads = int(d.ads, 0, 9999) ? d.ads : 0;   // 見た全画面広告の数(買い切りの案内を出す回に使う)
+  P.asked = Array.isArray(d.asked) ? d.asked.filter(x => typeof x === 'string').slice(0, 50) : []; P.lastAsk = Number.isFinite(d.lastAsk) ? Math.min(d.lastAsk, Date.now()) : 0;   // 時計を進めたあと戻しても、依頼が止まりっぱなしにならない
+  P.hs = {}; for (const [k, v] of Object.entries(obj(d.hs))) if (/^(s\d{1,3}|d\d{4}-\d\d-\d\d)$/.test(k) && v && typeof v === 'object') P.hs[k] = { lock: v.lock === true, gone: Array.isArray(v.gone) ? v.gone.filter(x => typeof x === 'string').slice(0, 6) : [], out: Array.isArray(v.out) ? v.out.filter(Number.isInteger).slice(0, 4) : [], e: typeof v.e === 'string' && Object.prototype.hasOwnProperty.call(PH.ja.e, v.e) ? v.e : null };   // 使ったヒントの効果(入り直しても消えない)
+  const t = obj(d.dtry); P.dtry = /^\d{4}-\d\d-\d\d$/.test(t.d) && int(t.t, 0, 99) ? { d: t.d, t: t.t, h: t.h === true } : { d: '', t: 0, h: false };
+})();
+let saveTimer = null;
+const save = () => {
+  P.at = Date.now(); const s = JSON.stringify(P); try { localStorage.setItem(KEY, s); } catch (e) {}
+  clearTimeout(saveTimer); saveTimer = setTimeout(() => { saveTimer = null; Native.post('save', { data: s }); }, 300);   // 控え(アプリ版)。まとめて送る
+};
+const flushSave = () => { if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; Native.post('save', { data: JSON.stringify(P) }); } };
+window.addEventListener('pagehide', flushSave);
+const t = () => TXT[P.lang], ph = () => PH[P.lang];
+const br = s => s.replace(/\|/g, '<wbr>'), flat = s => s.replace(/\|/g, '');
+const sentence = r => br(ph().c[r[0]]) + ph().sep + '<wbr>' + br(ph().e[r[1]]);
+const cardText = h => br(ph()[h[0]][h.slice(2)]);
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => ymd(new Date());
+const shift = (s, n) => { const [y, m, d] = s.split('-').map(Number); return ymd(new Date(y, m - 1, d + n)); };
+const solved = d => P.daily[d] !== undefined;
+function streak() { let d = today(); if (!solved(d)) d = shift(d, -1); let n = 0; while (solved(d)) { n++; d = shift(d, -1); } return n; }
+const repairedStreak = () => { let d = shift(today(), -2), n = 0; while (solved(d)) { n++; d = shift(d, -1); } return n + 1 + (solved(today()) ? 1 : 0); };
+const canRepair = () => { const y = shift(today(), -1); return !solved(y) && solved(shift(y, -1)) && P.daily[shift(y, -1)] !== 0; };   // 救済した日の次の日は救済できない(解かずに伸ばし続けられない)
+const cleared = () => Object.keys(P.stars).length;
+const nextStage = () => { for (let n = 1; n <= 300; n++) if (!P.stars[n]) return n; return 300; };
+const dailyNo = d => { const [y, m, dd] = d.split('-').map(Number); return Math.max(1, Math.round((new Date(y, m - 1, dd) - EPOCH) / 864e5) + 1); };
+
+// ネイティブ(iOSの外枠)との橋渡し。ブラウザでは has() が false になり、広告なしでそのまま進む。
+const Native = {
+  has() { try { return !!window.webkit.messageHandlers.native; } catch (e) { return false; } },
+  post(type, data) { try { window.webkit.messageHandlers.native.postMessage(Object.assign({ type }, data || {})); return true; } catch (e) { return false; } },
+};
+let pendingReward = null, pendingAt = 0, waitTimer = null, adGuard = null, lastKind = null, lastKindAt = 0;
+function askReward(kind) {
+  if (V.adOn || (pendingReward && Date.now() - pendingAt < 20000)) return;
+  if (P.premium || !Native.has()) { if (WEB()) return; applyReward(kind); return; }      // ブラウザ版には動画の報酬はない
+  pendingReward = kind; pendingAt = Date.now(); lastKind = kind; lastKindAt = Date.now(); V.wait = kind; V.notice = '';
+  clearTimeout(waitTimer); waitTimer = setTimeout(() => { if (pendingReward === kind) { pendingReward = null; V.wait = null; V.notice = t().noAd; render(); } }, 20000);
+  Native.post('rewarded', { for: kind });
+}
+function applyReward(kind) {
+  lastKind = null; pendingReward = null; V.wait = null; clearTimeout(waitTimer); const c = V.cur;
+  if (kind === 'hint') { P.hints += 3; V.sheet = null; }
+  else if (kind === 'continue' && V.view === 'play' && c && c.mode === 'endless' && c.over && !c.contUsed) { const n = c.n; start('endless', n); V.cur.contUsed = true; }
+  else if (kind === 'streak' && canRepair()) P.daily[shift(today(), -1)] = 0;
+  save();
+}
+window.onNative = m => {
+  if (!m) return;
+  if (m.type === 'rewarded') {
+    if (m.ok && pendingReward) applyReward(pendingReward);
+    else if (m.ok && lastKind && Date.now() - lastKindAt < 180000) { const k = lastKind; lastKind = null; applyReward(k); }   // 待ちを打ち切ったあとに届いた返事
+    else { pendingReward = null; V.wait = null; clearTimeout(waitTimer); if (m.reason === 'noad') V.notice = t().noAd; }
+  }
+  else if (m.type === 'premium') { P.premium = m.on === true; V.buying = false; save(); }
+  else if (m.type === 'product') { V.price = typeof m.price === 'string' ? m.price.replace(/[<>&"'`]/g, '').slice(0, 20) : ''; }
+  else if (m.type === 'purchaseEnd') { V.buying = false; if (m.pending === true) V.notice = t().pending; }
+  else if (m.type === 'restoreNone') { V.buying = false; V.notice = t().restoreNone; }
+  else if (m.type === 'privacyOptions') V.privOpt = m.on === true;
+  else if (m.type === 'pause') { V.adOn = true; clearTimeout(waitTimer); clearTimeout(adGuard); adGuard = setTimeout(() => { V.adOn = false; if (pendingReward) { pendingReward = null; V.wait = null; V.notice = t().noAd; } render(); }, 60000); bgmStop(); try { if (AC) AC.suspend(); } catch (e) {} return; }      // 広告が画面をおおっている間
+  else if (m.type === 'resume') { V.adOn = false; if (m.interstitial === true) { P.ads = Math.min(9999, (P.ads | 0) + 1); if (P.ads === 3 || P.ads === 10) V.promo = true; save(); }
+    if (pendingReward) { clearTimeout(waitTimer); waitTimer = setTimeout(() => { if (pendingReward) { pendingReward = null; V.wait = null; V.notice = t().noAd; render(); } }, 5000); }   // 広告が閉じても返事が来なければ5秒で戻す
+    clearTimeout(adGuard); try { if (AC) AC.resume(); } catch (e) {} bgmStart(); }
+  render();
+};
+let AC = null;
+const audio = () => (AC = AC || new (window.AudioContext || window.webkitAudioContext)());
+// ---- BGM: index.html と同じ場所に bgm.mp3 を置くと、ループで流れる。無ければBGMなしで動く ----
+const BGM = { el: null, ok: false };
+try {
+  const el = new Audio(); el.loop = true; el.volume = 0.35; el.preload = 'auto';
+  el.addEventListener('canplaythrough', () => { if (!BGM.ok) { BGM.ok = true; bgmStart(); if (V.view === 'set') render(); } });
+  el.addEventListener('error', () => { BGM.ok = false; });
+  if (Native.has() || location.hash === '#all') { el.src = 'bgm.mp3'; BGM.el = el; }   // ブラウザ版はBGMなし(読みにも行かない)
+} catch (e) {}
+function bgmStart() { if (V.adOn || !P.bgm || !BGM.el || !BGM.ok || document.hidden) return; try { const p = BGM.el.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+function bgmStop() { try { if (BGM.el) BGM.el.pause(); } catch (e) {} }
+document.addEventListener('visibilitychange', () => {
+  try { if (document.hidden) { flushSave(); bgmStop(); if (AC) AC.suspend(); } else { if (AC && !V.adOn) AC.resume(); bgmStart(); } } catch (e) {}
+  if (!document.hidden) { try { endDrag(); } catch (e) {} if (V.view !== 'play') render(); }
+});
+let shownDay = null;
+setInterval(() => { const d = today(); if (shownDay && d !== shownDay && V.view !== 'play') render(); shownDay = d; }, 30000);
+// 音は「指を離した瞬間」か「クリック」でしか鳴らし始められない(iOSの決まり)。最初の操作で必ず始める。
+function unlockAudio() { try { if (P.sound || P.bgm) { const ctx = audio(); if (ctx.state === 'suspended') ctx.resume(); } } catch (e) {} bgmStart(); }
+for (const type of ['touchend', 'click']) window.addEventListener(type, unlockAudio, { passive: true, capture: true });
+function tone(freqs, dur) {
+  if (!P.sound) return;
+  try {
+    audio(); const t0 = AC.currentTime;
+    freqs.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), a = t0 + i * dur; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, a); g.gain.exponentialRampToValueAtTime(0.14, a + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, a + dur + 0.08); o.connect(g); g.connect(AC.destination); o.start(a); o.stop(a + dur + 0.1); });
+  } catch (e) {}
+}
+
+const recent = [];
+// エンドレスで出す章の上限: 自分が進んだ章まで。3つの足し算の導入(122問目)を越えるまでは4章まで
+const endlessCap = () => { const n = nextStage(); return n <= 122 ? Math.min(4, Math.ceil(n / 30)) : Math.ceil(n / 30); };
+const V = { view: 'home', cur: null, sheet: null, month: null, chap: 1, copied: false };
+function start(mode, n) {
+  const date = today(), p = mode === 'stage' ? stage(n) : mode === 'daily' ? daily(date) : endless(n, endlessCap(), recent.slice(-5));
+  if (mode === 'endless') { recent.push(answerKey(p)); if (recent.length > 20) recent.shift(); }
+  const c = V.cur = { mode, n, p, date, tries: 0, hinted: false, out: [], gone: [], msg: '', bad: null, sel: { c: null, e: null }, lock: false, won: false, over: false, contUsed: false };
+  V.view = 'play'; V.sheet = null; V.copied = false; V.readyAt = Date.now() + 500;   // 「つぎへ」の二度押しが新しい問題に当たらないように
+  if (mode === 'stage' && !P.stars[n]) c.tries = P.tries[n] || 0;
+  if (mode === 'daily') {
+    if (P.daily[date] > 0) { const v = P.daily[date]; c.tries = Math.max(0, v % 100 - 1); c.hinted = v >= 100; c.won = true; c.sel = { c: p.ans[0], e: p.ans[1] }; V.sheet = 'win'; }   // 解いた日は結果を見せる
+    else if (P.dtry.d === date) { c.tries = P.dtry.t; c.hinted = P.dtry.h; }
+  }
+  const hs = !c.won && P.hs[hsKey(c)];
+  if (hs) { c.lock = hs.lock; c.gone = hs.gone.filter(h => p.t !== 'fill' || (h !== 'c:' + p.ans[0] && h !== 'e:' + p.ans[1])); c.out = hs.out.filter(i => i !== p.ans).slice(0, Math.max(0, (p.choices || p.opts || []).length - 2)); c.hinted = true; if (p.t === 'fill' && hs.lock) c.sel.c = p.ans[0]; if (p.t === 'fill' && hs.e && p.hand.includes('e:' + hs.e)) c.sel.e = hs.e; if (p.t === 'fill') c.gone = c.gone.filter(h => p.hand.includes(h)); }
+}
+const hsKey = c => c.mode === 'stage' ? 's' + c.n : c.mode === 'daily' ? 'd' + c.date : null;
+function keepHint(c) { const k = hsKey(c); if (k) P.hs[k] = { lock: c.lock, gone: c.gone.slice(), out: c.out.slice(), e: c.lock && c.sel.e === c.p.ans[1] ? c.sel.e : null }; }
+const eqText = e => e.join(' + '), eqShort = e => e.join('+');
+function eqRows(eqs) {
+  const c = V.cur, size = Math.max(eqs.length, ...eqs.map(q => q[0].length));
+  return `<div class="eqs n${size}">` + eqs.map(([e, v], i) => {
+    const st = c.won ? 'ok' : c.bad && c.bad.i === i ? 'ng' : '';
+    const got = st === 'ng' ? `<small class="got">→${Number.isFinite(c.bad.v) ? c.bad.v : '999+'}</small>` : '';
+    return `<div class="eq ${st}"><span class="ex">${eqText(e)} = ${v}</span><span class="mk">${st === 'ok' ? t().ok : st === 'ng' ? t().ng + got : ''}</span></div>`;
+  }).join('') + `</div>`;
+}
+const byLabel = (p, by) => by < 0 ? t().plain : p.rules.length > 1 ? t().rule(by + 1) : t().ruleOne;
+function traceLines(p) {
+  const res = calc(p.eq, p.rules); let prev = p.eq;
+  return res.steps.map(s => { const head = prev.slice(0, prev.length - s.a.length + 1); const txt = `${eqShort(head)} → ${s.a[0]}${t().paren(byLabel(p, s.by))}`; prev = s.a; return txt; });
+}
+// なぜその式が成り立たないかを言葉にする
+function explain(e, rule) {
+  const res = calc(e, [rule]);
+  if (!Number.isFinite(res.v)) return t().tooBig(eqShort(e));
+  if (!res.fired.some(f => f >= 0)) { if (e.length === 2) return t().whyNot(eqShort(e), flat(ph().c[rule[0]]), res.v); let prev = e; const parts = [eqShort(e)]; for (const s of res.steps) { prev = s.a; parts.push(eqShort(s.a)); } return parts.join(' → ') + t().paren(t().plain); }
+  if (e.length === 2) return t().wrong(eqShort(e), res.v);
+  let prev = e; const parts = [eqShort(e)];
+  for (const s of res.steps) { prev = s.a; parts.push(eqShort(s.a)); }
+  return parts.join(' → ');
+}
+function failing(eqs, rule) { for (let i = 0; i < eqs.length; i++) { const v = calc(eqs[i][0], [rule]).v; if (v !== eqs[i][1]) return { i, v }; } return null; }
+// 次のヒントで何をするか。null = もう出せるヒントがない
+function nextHint(c) {
+  const p = c.p; if (c.won || c.over) return null;
+  const floor = c.mode === 'endless' ? 1 : 0;                                               // エンドレスは最後の2択までしか絞らない
+  if (p.t === 'fill') {
+    const conds = p.hand.filter(h => h[0] === 'c'), wrongE = p.hand.filter(h => h[0] === 'e' && h.slice(2) !== p.ans[1] && !c.gone.includes(h));
+    if (c.sel.c !== p.ans[0] && conds.length > 1) return 'cond';
+    if (c.sel.c !== p.ans[0]) return 'condFree';                                               // 条件カードが1枚だけなら、置くだけ(ヒントは減らない)
+    if (wrongE.length > 1) return 'dropE';
+    if (wrongE.length === 1 && floor === 0) return c.sel.e === p.ans[1] ? null : 'eff';
+    return null;
+  }
+  const n = (p.choices || p.opts).length; let left = 0; for (let i = 0; i < n; i++) if (i !== p.ans && !c.out.includes(i)) left++;
+  return left > floor ? 'drop' : null;
+}
+const hintOk = c => !!nextHint(c);
+function playView() {
+  const c = V.cur, p = c.p, T = t(), dead = c.won || c.over;
+  const where = c.mode === 'stage' ? T.stage(c.n) : c.mode === 'daily' ? T.daily : T.run(c.n + 1);
+  const long = p.eqs ? p.eqs.some(q => q[0].length > 2) : p.eq.length > 2;
+  let ask = p.t === 'pick' ? T.askPick : p.t === 'calc' ? T.askCalc : T.askFill;
+  if (c.mode === 'stage' && T.coach[c.n]) ask = T.coach[c.n];
+  let board, answer;
+  if (p.t === 'pick') {
+    board = eqRows(p.eqs);
+    answer = `<div class="choices">` + p.choices.map((r, i) => `<button class="choice${c.out.includes(i) ? ' out' : ''}${c.won && i === p.ans ? ' hit' : ''}" data-a="pick" data-v="${i}"${c.out.includes(i) || dead ? ' disabled' : ''}>${sentence(r)}</button>`).join('') + `</div>`;
+  } else if (p.t === 'calc') {
+    board = `<div class="rules">` + p.rules.map((r, i) => `<div class="rule"><small>${p.rules.length > 1 ? T.rule(i + 1) : T.ruleOne}</small>${sentence(r)}</div>`).join('') + `</div>` +
+      `<div class="eqs n${Math.max(2, p.eq.length)}"><div class="eq ${c.won ? 'ok' : ''}"><span class="ex">${eqText(p.eq)} = ${c.won ? p.opts[p.ans] : T.q}</span><span class="mk">${c.won ? T.ok : ''}</span></div></div>`;
+    answer = `<div class="opts">` + p.opts.map((o, i) => `<button class="opt${c.out.includes(i) ? ' out' : ''}" data-a="opt" data-v="${i}"${c.out.includes(i) || dead ? ' disabled' : ''}>${o}</button>`).join('') + `</div>`;
+  } else {
+    board = eqRows(p.eqs);
+    const slot = k => c.sel[k]
+      ? `<button class="slot full ${k}${c.lock && k === 'c' ? ' locked' : ''}" data-k="${k}" data-a="unslot" data-v="${k}"${dead ? ' disabled' : ''}>${br(ph()[k][c.sel[k]])}</button>`
+      : `<button class="slot ${k}" data-k="${k}" data-a="emptyslot" data-v="${k}"${dead ? ' disabled' : ''}>${k === 'c' ? T.cond : T.eff}</button>`;
+    answer = `<div class="fill"><div class="slots"><div class="frame">${slot('c')}<span class="sep">${ph().sep.trim()}</span></div><div class="frame">${slot('e')}<span class="sep"></span></div></div>` +
+      `<div class="hand">` + ['c', 'e'].map(k => `<div class="col">` + p.hand.filter(h => h[0] === k).map(h => { const used = c.sel[h[0]] === h.slice(2), gone = c.gone.includes(h); return `<button class="word ${h[0]}${gone ? ' out' : ''}" data-a="word" data-v="${h}"${used || gone || dead ? ' disabled' : ''}>${cardText(h)}</button>`; }).join('') + `</div>`).join('') + `</div>` +
+      `<button class="go" data-a="decide"${c.sel.c && c.sel.e && !dead ? '' : ' disabled'}>${T.decide}</button></div>`;
+  }
+  const coached = c.mode === 'stage' && !!T.coach[c.n];
+  const usesEven = (p.t === 'fill' ? p.hand.includes('c:even') : p.t === 'pick' ? p.choices.some(x => x[0] === 'even') : p.rules.some(x => x[0] === 'even'));
+  const ansRules = p.t === 'fill' ? [p.ans] : p.t === 'pick' ? [p.choices[p.ans]] : p.rules;
+  const hasZero = (p.eqs ? p.eqs.map(q => q[0]) : [p.eq]).some(e => e.includes(0) || calc(e, ansRules).steps.slice(0, -1).some(s => s.a[0] === 0));   // 途中の答えが0になる式も含める
+  const four = p.eqs ? p.eqs.some(q => q[0].length > 3) : p.eq.length > 3;
+  const learned = (c.mode === 'stage' ? c.n : nextStage()) > 180 && !four;                // 7章からは、計算のきまりの注記を出さない(もう覚えている)。4つ並ぶ式があるときは出す
+  const note = c.won ? '' : [long && !coached && !learned && !c.bad ? T.l2r : '', p.t === 'calc' && p.rules.length > 1 ? T.first : '', usesEven && hasZero ? T.zeroEven : ''].filter(Boolean).join('<br>');
+  return `<main class="play"><header><button class="back" data-a="home">‹ ${T.home}</button><div class="where">${where}</div><button class="hintb${hintOk(c) ? '' : ' spent'}" data-a="hint"${c.won || c.over ? ' disabled' : ''}>${T.hint} ${P.premium ? '∞' : P.hints}</button></header>` +
+    `<p class="ask">${ask}</p><section class="board"><div class="inner">${board}${note ? `<p class="note">${note}</p>` : ''}</div></section>` +
+    (V.sheet ? sheetView() : `<p class="msg${c.bad || c.err ? '' : ' info'}" role="status">${c.msg || '&nbsp;'}</p><section class="answer">${answer}</section>`) + `</main>`;
+}
+function answerHtml(p) { return p.t === 'calc' ? `<p class="made num">${eqText(p.eq)} = ${p.opts[p.ans]}</p>` : `<p class="made">${sentence(p.t === 'fill' ? p.ans : p.choices[p.ans])}</p>`; }
+function sheetView() { const h = sheetHtml(); return V.wait ? h.replace('<div class="sheet', '<div class="waiting sheet') : h; }
+function sheetHtml() {
+  const s = V.sheet, T = t(), c = V.cur; if (!s) return '';
+  const free = P.premium || !Native.has();
+  const waiting = V.wait ? ' disabled' : '', note = V.notice ? `<p class="notice">${V.notice}</p>` : '';
+  if (s === 'license') return `<div class="sheet"><strong class="plainh">${T.license}</strong><p class="small">${T.licenseText}</p><button class="ghost2" data-a="closesheet">${T.close}</button></div>`;
+  if (s === 'getapp') return `<div class="sheet"><strong class="plainh">${T.webEnd}</strong><p>${T.webEndNote}</p>` + (CONFIG.appStoreUrl ? `<button class="go" data-a="getapp">${T.getApp}</button>` : '') + `<button class="ghost2" data-a="home">${T.home}</button></div>`;
+  if (s === 'nohint') {
+    if (WEB()) return `<div class="sheet"><strong class="plainh">${T.noHint}</strong><p>${T.webHint}</p>` + (CONFIG.appStoreUrl ? `<button class="go" data-a="getapp">${T.getApp}</button>` : '') + `<button class="ghost2" data-a="closesheet">${T.close}</button></div>`;
+    return `<div class="sheet"><strong class="plainh">${T.noHint}</strong><button class="go" data-a="gethint"${waiting}>${V.wait ? T.loading : free ? T.getHintFree : T.getHint}</button>` +
+      (Native.has() && !P.premium ? `<button class="ghost2" data-a="buy"${V.buying ? ' disabled' : ''}>${T.premium}${V.price ? ' ' + V.price : ''}</button>` : '') + note + `<button class="ghost2" data-a="closesheet">${T.close}</button></div>`;
+  }
+  if (s === 'over') return `<div class="sheet"><strong class="plainh">${T.over}</strong><p>${c.n > 0 ? T.ran(c.n) + T.dot : ''}${T.best(P.best)}</p>${c.msg ? `<p class="small">${c.msg}</p>` : ''}<p class="small">${T.answerWas}</p>${answerHtml(c.p)}` +
+    (c.contUsed || WEB() ? '' : `<button class="go" data-a="continue"${waiting}>${V.wait ? T.loading : free ? T.contFree : T.cont}</button>`) + note + `<div class="row"><button class="${c.contUsed || WEB() ? 'go' : 'ghost2 wide'}" data-a="endless">${T.again}</button><button class="ghost2" data-a="home">${T.home}</button></div></div>`;
+  const stars = c.mode === 'stage' ? (P.stars[c.n] || 1) : 0;
+  let h = `<div class="sheet win"><strong>${T.right}</strong>`;
+  h += c.p.t === 'calc' ? `<p class="trace">${traceLines(c.p).join('<br>')}</p>` : answerHtml(c.p);
+  if (c.mode === 'stage') h += `<span class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3 - stars)}</i></span>`;
+  if (c.mode === 'daily') h += `<p>${T.try(c.tries + 1)}${T.dot}${T.streak(streak())}</p><div class="row"><button class="go" data-a="share">${V.copied ? T.copied : T.share}</button><button class="ghost2" data-a="home">${T.home}</button></div>`;
+  else if (c.mode === 'stage' && c.n >= 300) h += `<p>${T.allDone}</p><button class="go" data-a="home">${T.home}</button>`;
+  else {
+    if (V.promo && Native.has() && !P.premium) h += `<button class="promo" data-a="buy"${V.buying ? ' disabled' : ''}>${T.premium}${V.price ? ' ' + V.price : ''}</button>`;   // 全画面広告の3回目・10回目のあとだけ。「つぎへ」の位置は動かさない(上に小さく)
+    h += (V.notice ? `<p class="notice">${V.notice}</p>` : '') + `<button class="go" data-a="next">${T.next}</button>`;
+  }
+  return h + `</div>`;
+}
+function homeView() {
+  const T = t(), d = solved(today()), st = streak(), n = cleared(), openD = n >= 3, openE = n >= 30, free = P.premium || !Native.has();
+  const stageBtn = `<button class="big${openD && !d ? '' : ' primary'}" data-a="stages"><span>${n ? T.stages : T.begin}</span><small>${n >= 300 ? '300 / 300' : T.stage(nextStage())}</small></button>`;
+  const dailyBtn = `<button class="big${openD && !d ? ' primary' : ''}" data-a="daily"${openD ? '' : ' disabled'}><span>${T.daily}</span><small>${!openD ? T.lockD : (d ? T.done + ' ' + T.ok : T.notyet) + (st ? T.dot + T.streak(st) : '')}</small></button>`;
+  return `<main class="home"><div class="brand"><div class="logo">1+1=4</div><div class="sub">${T.title}</div></div><div class="menu">` +
+    (openD && !d ? dailyBtn + stageBtn : stageBtn + dailyBtn) +
+    `<button class="big" data-a="endless"${openE ? '' : ' disabled'}><span>${T.endless}</span><small>${openE ? T.best(P.best) : T.lockE}</small></button>` +
+    (canRepair() && !WEB() ? `<button class="repair" data-a="repair"${V.wait ? ' disabled' : ''}>${V.wait ? T.loading : (free ? T.repairFree : T.repair) + T.dot + T.streak(repairedStreak())}</button>` : '') + `</div>` +
+    `<nav class="foot"><button data-a="list">${T.list}</button><button data-a="cal">${T.cal}</button><button data-a="set">${T.set}</button></nav></main>`;
+}
+const topBar = title => `<header><button class="back" data-a="${V.view === 'chap' ? 'list' : 'home'}">‹ ${V.view === 'chap' ? t().list : t().home}</button><div class="where">${title}</div><span class="hintb ghostsp"></span></header>`;
+function listView() {
+  const nx = nextStage();
+  return `<main class="sub-view">${topBar(t().list)}<div class="chaps">` + Array.from({ length: 10 }, (_, i) => {
+    const ch = i + 1, from = i * 30 + 1; let n = 0, st = 0; for (let k = from; k < from + 30; k++) if (P.stars[k]) { n++; st += P.stars[k]; }
+    return `<button class="chrow" data-a="chap" data-v="${ch}"${from <= nx ? '' : ' disabled'}><span>${t().ch(ch)}</span><span class="bar"><i style="width:${n / 30 * 100}%"></i></span><small class="st">★${st}</small><small>${n}/30</small></button>`;
+  }).join('') + `</div></main>`;
+}
+function chapView() {
+  const from = (V.chap - 1) * 30 + 1, nx = nextStage();
+  return `<main class="sub-view">${topBar(t().ch(V.chap))}<div class="grid">` + Array.from({ length: 30 }, (_, i) => {
+    const n = from + i, s = P.stars[n] || 0;
+    return `<button class="cell${s ? ' done' : ''}${n === nx && !s ? ' next' : ''}" data-a="stage" data-v="${n}"${n <= nx ? '' : ' disabled'}><b>${n}</b><small>${'★'.repeat(s)}</small></button>`;
+  }).join('') + `</div></main>`;
+}
+function calView() {
+  const m = V.month || (V.month = new Date(new Date().getFullYear(), new Date().getMonth(), 1));
+  const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), pad = m.getDay(), td = today();
+  let cells = t().week.map(w => `<span class="wk">${w}</span>`).join('') + '<span></span>'.repeat(pad);
+  for (let d = 1; d <= days; d++) { const k = ymd(new Date(m.getFullYear(), m.getMonth(), d)); cells += `<span class="day${solved(k) ? ' done' : ''}${k === td ? ' today' : ''}">${d}</span>`; }
+  const head = P.lang === 'ja' ? `${m.getFullYear()}年${m.getMonth() + 1}月` : m.toLocaleDateString(t().loc, { year: 'numeric', month: 'long' });
+  return `<main class="sub-view">${topBar(t().cal)}<div class="calhead"><button class="icon" data-a="month" data-v="-1" aria-label="‹">‹</button><strong>${head}</strong><button class="icon" data-a="month" data-v="1" aria-label="›">›</button></div><div class="cal">${cells}</div><p class="streak">${t().streak(streak())}</p></main>`;
+}
+function setView() {
+  const T = t(), seg = (a, opts, cur) => `<div class="seg">` + opts.map(([v, l]) => `<button data-a="${a}" data-v="${v}" class="${String(cur) === v ? 'on' : ''}">${l}</button>`).join('') + `</div>`;
+  const rate = '';
+  const shop = Native.has() ? `<label>${T.premium}</label>` + (P.premium ? `<div class="row"><span class="ghost2 wide center">${T.bought}</span></div>` : `<p class="small">${T.premiumNote}</p><div class="row"><button class="go" data-a="buy"${V.buying ? ' disabled' : ''}>${T.buy}${V.price ? ' ' + V.price : ''}</button><button class="ghost2" data-a="restore"${V.buying ? ' disabled' : ''}>${T.restore}</button></div>`) : '';
+  const links = [Native.has() ? `<button data-a="rate">${T.rate}</button>` : '', Native.has() && V.privOpt ? `<button data-a="privopts">${T.privOpt}</button>` : '', Native.has() || CONFIG.privacyUrl ? `<a href="${CONFIG.privacyUrl || '#'}" data-a="open" data-v="privacy" target="_blank" rel="noopener">${T.privacy}</a>` : '', Native.has() || CONFIG.contactUrl ? `<a href="${CONFIG.contactUrl || '#'}" data-a="open" data-v="contact" target="_blank" rel="noopener">${T.contact}</a>` : '', `<button data-a="license">${T.license}</button>`].filter(Boolean).join('');
+  return `<main class="sub-view">${topBar(T.set)}<div class="settings"><label>${T.size}</label>${seg('size', [['false', T.normal], ['true', T.large]], P.large)}` + (BGM.ok ? `<div class="pair"><div><label>${T.bgm}</label>${seg('bgm', [['true', T.on], ['false', T.off]], P.bgm)}</div><div><label>${T.sound}</label>${seg('sound', [['true', T.on], ['false', T.off]], P.sound)}</div></div>` : `<label>${T.sound}</label>${seg('sound', [['true', T.on], ['false', T.off]], P.sound)}`) + `<label>${T.lang}</label><div class="langs">` + LANGS.map(([v, l]) => `<button data-a="lang" data-v="${v}" class="${P.lang === v ? 'on' : ''}">${l}</button>`).join('') + `</div>${shop}${rate}${V.notice ? `<p class="notice">${V.notice}</p>` : ''}<div class="links">${links}</div></div>${V.sheet === 'license' ? sheetView() : ''}</main>`;
+}
+// 式が入りきらないときは、入るまで式を小さくする
+function fit() {
+  const b = document.querySelector('.board'); if (!b) return; const inner = b.firstElementChild; let s = 1.5;
+  b.style.setProperty('--s', s);
+  while (s > 0.45 && (inner.offsetHeight > b.clientHeight + 0.5 || inner.scrollWidth > b.clientWidth + 0.5)) { s -= 0.05; b.style.setProperty('--s', s); }
+}
+function render() {
+  document.documentElement.lang = P.lang; document.documentElement.classList.toggle('large', !!P.large); document.title = t().doc;
+  const v = { home: homeView, play: playView, list: listView, chap: chapView, cal: calView, set: setView }[V.view];
+  if ((V.view === 'play' ? V.sheet : null) !== lastSheet) { lastSheet = V.view === 'play' ? V.sheet : null; sheetAt = Date.now(); }   // シートが出た時刻
+  document.getElementById('app').innerHTML = v(); fit();
+}
+let lastSheet = null, sheetAt = 0;
+// レビュー依頼: 気分がいい瞬間にだけ出す。間違えた直後・広告の直後・最初の20問のうちは出さない。
+// 実際に出すかはiOSが決める(1年に3回まで)。こちらでも同じ節目では1回しか頼まない。
+function maybeAskReview(c) {
+  const done = cleared(), at = [];
+  if (c.mode === 'stage' && c.tries === 0 && c.n % 30 === 0) at.push('chapter' + c.n / 30);   // 章の最後を一発で解いた
+  if (c.mode === 'daily' && c.tries === 0 && [3, 7, 30].includes(streak())) at.push('streak' + streak());
+  if (c.mode === 'endless' && c.n >= 15 && c.n === P.best) at.push('endless' + Math.floor(c.n / 15));
+  const key = at.find(k => !P.asked.includes(k));
+  if (!key || done < 20 || Date.now() - P.lastAsk < 30 * 864e5) return false;
+  P.asked.push(key); P.lastAsk = Date.now(); save();
+  setTimeout(() => Native.post('review'), 900);                                            // 正解の表示を見てから
+  return true;
+}
+function win() {
+  const c = V.cur; c.won = true; c.msg = ''; c.bad = null; V.sheet = 'win'; V.copied = false;
+  if (c.p.t === 'fill') c.sel = { c: c.p.ans[0], e: c.p.ans[1] };
+  if (hsKey(c)) delete P.hs[hsKey(c)];
+  if (c.mode === 'stage') { if (!P.stars[c.n]) P.stars[c.n] = c.tries === 0 ? 3 : c.tries === 1 ? 2 : 1; delete P.tries[c.n]; }   // 星は最初にクリアしたときの成績
+  if (c.mode === 'daily' && !solved(c.date)) { P.daily[c.date] = Math.min(99, c.tries + 1) + (c.hinted ? 100 : 0); P.dtry = { d: '', t: 0, h: false }; }
+  if (c.mode === 'endless') { c.n++; if (c.n > P.best) P.best = c.n; }
+  save(); tone([660, 880, 1320], 0.09); Native.post('haptic', { kind: 'success' }); const asked = Native.has() ? maybeAskReview(c) : false; Native.post('cleared', { mode: c.mode, review: asked });   // 評価を頼んだクリアでは全画面広告を出さない
+}
+function miss(msg, bad) {
+  const c = V.cur; c.tries++; c.msg = msg; c.bad = bad || null; c.err = true;
+  if (c.mode === 'stage' && !P.stars[c.n]) P.tries[c.n] = Math.min(99, c.tries);
+  if (c.mode === 'daily') P.dtry = { d: c.date, t: Math.min(99, c.tries), h: c.hinted };
+  if (c.mode === 'endless') { c.over = true; V.sheet = 'over'; Native.post('over', { n: c.n }); }
+  save(); tone([196], 0.16); Native.post('haptic', { kind: 'error' });
+}
+let swallow = false;
+const a0 = el => el.dataset.a;
+document.getElementById('app').addEventListener('click', ev => {
+  const el = ev.target.closest('[data-a]'); if (!el || el.disabled || V.adOn) return;
+  if (el.closest('.sheet') && Date.now() - sheetAt < 600) return;                           // シートが出た直後の二度押しで読まずに進まない
+  if (V.wait && (el.closest('.sheet') || a0(el) === 'home')) return;                        // 動画を待っている間はシートのボタンもホームも押せない(報酬が消えないように)
+  const a = el.dataset.a, v = el.dataset.v, c = V.cur, playing = c && !c.won && !c.over;
+  if ((a === 'word' || a === 'unslot') && swallow) return;                                   // ドラッグを離した瞬間のクリックだけ無視する
+  if (['word', 'unslot', 'emptyslot', 'decide', 'pick', 'opt', 'hint'].includes(a) && Date.now() < (V.readyAt || 0)) return;   // 問題の始めの0.5秒は効かない(「つぎへ」の二度押し対策)
+  V.notice = '';
+  if (a === 'home') { V.view = 'home'; V.sheet = null; V.promo = false; }
+  else if (a === 'daily') start('daily', 0);
+  else if (a === 'stages') { if (cleared() >= 300) { V.view = 'list'; render(); return; } const n = nextStage(); if (WEB() && n > CONFIG.webStageLimit) { start('stage', CONFIG.webStageLimit); V.sheet = 'getapp'; } else start('stage', n); }
+  else if (a === 'continue') { if (V.view === 'play' && c && c.mode === 'endless' && c.over && !c.contUsed) askReward('continue'); }
+  else if (a === 'stage') { const n = Number(v); if (WEB() && n > CONFIG.webStageLimit) { start('stage', CONFIG.webStageLimit); V.sheet = 'getapp'; } else start('stage', n); }
+  else if (a === 'endless') start('endless', 0);
+  else if (a === 'list') V.view = 'list';
+  else if (a === 'chap') { V.chap = Number(v); V.view = 'chap'; }
+  else if (a === 'cal') { V.month = null; V.view = 'cal'; }
+  else if (a === 'month') V.month = new Date(V.month.getFullYear(), V.month.getMonth() + Number(v), 1);
+  else if (a === 'set') V.view = 'set';
+  else if (a === 'lang') { P.lang = v; save(); }
+  else if (a === 'size') { P.large = v === 'true'; save(); }
+  else if (a === 'sound') { P.sound = v === 'true'; save(); }
+  else if (a === 'bgm') { P.bgm = v === 'true'; save(); if (P.bgm) bgmStart(); else bgmStop(); }
+  else if (a === 'buy') { if (!V.buying) { V.buying = true; Native.post('purchase'); } }
+  else if (a === 'restore') { if (!V.buying) { V.buying = true; Native.post('restore'); } }
+  else if (a === 'rate') Native.post('writeReview');
+  else if (a === 'privopts') Native.post('privacyOptions');
+  else if (a === 'open') { if (Native.post('open', { what: v })) ev.preventDefault(); return; }
+  else if (a === 'license') V.sheet = 'license';
+  else if (a === 'getapp') { if (CONFIG.appStoreUrl) location.href = CONFIG.appStoreUrl; return; }
+  else if (a === 'repair') askReward('streak');
+  else if (a === 'closesheet') V.sheet = null;
+  else if (a === 'gethint') askReward('hint');
+  else if (a === 'next') { V.promo = false; Native.post('breakpoint'); if (c.mode === 'stage') { const n = Math.min(300, c.n + 1); if (WEB() && n > CONFIG.webStageLimit) V.sheet = 'getapp'; else start('stage', n); } else { const n = c.n, used = c.contUsed; start('endless', n); V.cur.contUsed = used; } }
+  else if (a === 'share') {
+    const p = c.p, eq = p.eqs[0], n = c.tries + 1, sq = '🟥'.repeat(Math.min(4, n - 1)) + '🟩';
+    const text = t().shareText(dailyNo(c.date), `${eqText(eq[0])} = ${eq[1]}`, sq, n, c.hinted, streak());
+    const full = CONFIG.shareUrl ? text + '\n' + CONFIG.shareUrl : text;
+    if (!Native.post('share', { text: full })) {
+      if (navigator.share) navigator.share({ text: full }).catch(() => {});
+      else { try { navigator.clipboard.writeText(full).then(() => { V.copied = true; render(); }, () => {}); } catch (e) {} }
+    }
+  }
+  else if (!playing) return;
+  else if (a === 'pick') { const i = Number(v), p = c.p; if (i === p.ans) win(); else { c.out.push(i); const f = failing(p.eqs, p.choices[i]); miss(explain(p.eqs[f.i][0], p.choices[i]), f); } }
+  else if (a === 'opt') {
+    const i = Number(v), p = c.p;
+    if (i === p.ans) win();
+    else { c.out.push(i); const s0 = calc(p.eq, p.rules).steps[0], n0 = p.eq.length - s0.a.length + 1; miss(p.eq.length > 2 ? t().firstStep(`${eqShort(p.eq.slice(0, n0))} → ${s0.a[0]}`, byLabel(p, s0.by)) : t().wrongCalc); }
+  }
+  else if (a === 'word') { const k = v[0]; if (!(c.lock && k === 'c')) { c.sel[k] = v.slice(2); c.msg = ''; c.bad = null; } }
+  else if (a === 'unslot') { if (c.lock && v === 'c') c.err = false, c.msg = t().lockedByHint; else { c.sel[v] = null; c.msg = ''; c.bad = null; } }
+  else if (a === 'emptyslot') c.err = false, c.msg = v === 'c' ? t().tapBlue : t().tapOrange;
+  else if (a === 'decide') {
+    const r = [c.sel.c, c.sel.e]; if (!r[0] || !r[1]) return; const f = failing(c.p.eqs, r);
+    if (!f) win(); else if (c.lastWrong === r.join('>')) { c.msg = explain(c.p.eqs[f.i][0], r); c.bad = f; } else { c.lastWrong = r.join('>'); miss(explain(c.p.eqs[f.i][0], r), f); }
+  }
+  else if (a === 'hint') {
+    if (Date.now() - (V.hintAt || 0) < 500) return; V.hintAt = Date.now();               // 二度押しで2個減らない
+    const kind = nextHint(c), T = t(), p = c.p;
+    if (!kind) { c.err = false; c.msg = T.noMoreHint; render(); return; }
+    if (kind === 'condFree') { c.sel.c = p.ans[0]; c.lock = true; c.err = false, c.msg = T.hintCond(flat(ph().c[p.ans[0]])); c.bad = null; render(); return; }
+    if (!P.premium && P.hints <= 0) V.sheet = 'nohint';
+    else {
+      if (kind === 'cond') { c.sel.c = p.ans[0]; c.lock = true; c.err = false, c.msg = T.hintCond(flat(ph().c[p.ans[0]])); }                 // 正しい条件カードを入れる
+      else if (kind === 'dropE') { c.sel.c = p.ans[0]; c.lock = true; const h = p.hand.find(x => x[0] === 'e' && x.slice(2) !== p.ans[1] && !c.gone.includes(x)); c.gone.push(h); if (c.sel.e === h.slice(2)) c.sel.e = null; c.err = false, c.msg = T.hintDrop; }   // ちがう効果カードを1枚消す
+      else if (kind === 'eff') { c.sel.c = p.ans[0]; c.sel.e = p.ans[1]; c.lock = true; c.err = false, c.msg = T.hintEff(flat(ph().e[p.ans[1]])); }   // 最後のヒント: 正しい効果カードも入れる
+      else { const n = (p.choices || p.opts).length; for (let i = 0; i < n; i++) if (i !== p.ans && !c.out.includes(i)) { c.out.push(i); break; } c.err = false, c.msg = T.hintDrop; }
+      c.hinted = true; c.bad = null; if (!P.premium) P.hints--; keepHint(c);
+      if (c.mode === 'daily') P.dtry = { d: c.date, t: c.tries, h: true };
+      save();
+    }
+  }
+  render();
+});
+// カードのドラッグ（タップでも置ける）
+let drag = null;
+function endDrag() { if (!drag) return; if (drag.g) drag.g.remove(); drag.el.classList.remove('lifting'); document.querySelectorAll('.over').forEach(e => e.classList.remove('over')); drag = null; }
+const slotAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('.slot'); };
+document.getElementById('app').addEventListener('pointerdown', ev => {
+  if (drag) return;                                                                          // 2本目の指は無視する
+  const el = ev.target.closest('.word, .slot.full'); if (!el || el.disabled || ev.button > 0 || !V.cur || V.cur.won || V.cur.over) return;
+  const from = el.classList.contains('slot') ? el.dataset.k : null;
+  if (from === 'c' && V.cur.lock) return;
+  drag = { k: from || el.dataset.v[0], w: from ? V.cur.sel[from] : el.dataset.v.slice(2), from, el, x: ev.clientX, y: ev.clientY, on: false, pid: ev.pointerId };
+});
+window.addEventListener('pointermove', ev => {
+  if (!drag || ev.pointerId !== drag.pid) return;
+  if (!drag.on) {
+    if (Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) < 12) return;
+    const r = drag.el.getBoundingClientRect(); drag.on = true; drag.dx = drag.x - r.left; drag.dy = drag.y - r.top;
+    drag.g = drag.el.cloneNode(true); drag.g.classList.add('ghost-card'); drag.g.style.width = r.width + 'px'; drag.g.style.height = r.height + 'px';
+    document.body.appendChild(drag.g); drag.el.classList.add('lifting');
+  }
+  drag.g.style.transform = `translate(${ev.clientX - drag.dx}px,${ev.clientY - drag.dy}px)`;
+  const s = slotAt(ev.clientX, ev.clientY);
+  document.querySelectorAll('.over').forEach(e => { if (e !== s) e.classList.remove('over'); });
+  if (s && s.dataset.k === drag.k && !drag.from) s.classList.add('over');
+});
+window.addEventListener('pointerup', ev => {
+  if (!drag || ev.pointerId !== drag.pid) return;
+  if (!drag.on) { drag = null; return; }
+  const s = slotAt(ev.clientX, ev.clientY), d = drag, c = V.cur; endDrag(); swallow = true; setTimeout(() => { swallow = false; }, 0);
+  if (c && !c.won && !c.over) {
+    const k = s ? s.dataset.k : null;
+    if (!d.from && k === d.k && !(c.lock && k === 'c')) { c.sel[k] = d.w; c.msg = ''; c.bad = null; }      // 手札から自分の枠へ
+    else if (d.from && k !== d.from && !(c.lock && d.from === 'c')) { c.sel[d.from] = null; c.msg = ''; c.bad = null; }                   // 枠の外へ出したら手札に戻る
+  }
+  render();
+});
+window.addEventListener('pointercancel', ev => { if (drag && ev.pointerId === drag.pid) { endDrag(); render(); } });
+window.addEventListener('resize', fit);
+render();
+</script>
+</body>
+</html>
