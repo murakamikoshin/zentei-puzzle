@@ -1,0 +1,50 @@
+# Xcode プロジェクトの元。.xcodeproj は `xcodegen generate` で作る(手で直さない)。
+# Xcode Cloud がプロジェクトを見つけられるように .xcodeproj もコミットするが、ci_scripts/ci_post_clone.sh で毎回作り直す(こちらが正)。
+name: ZenteiPuzzle
+options:
+  bundleIdPrefix: com.koshin
+  deploymentTarget:
+    iOS: "15.0"
+  developmentLanguage: ja
+targets:
+  ZenteiPuzzle:
+    type: application
+    platform: iOS
+    sources:
+      # Swift・PrivacyInfo・アイコン・InfoPlist の翻訳。bgm.mp3 を置くなら、このフォルダに置けば同梱される(Web 版には入らない)
+      - path: ios/ZenteiPuzzle
+      # ゲーム本体(./tools/build.sh で作ったもの)。アプリの直下に「ファイルとして」入る
+      - path: web/index.html
+        buildPhase: resources
+    info:
+      path: ios/ZenteiPuzzle/Info.plist
+      properties:
+        CFBundleDisplayName: "1+1=4"
+        CFBundleLocalizations: [ja, en, zh-Hans, zh-Hant, ko, es, pt]
+        ITSAppUsesNonExemptEncryption: false
+        NSUserTrackingUsageDescription: 広告を最適化するために使います。許可しなくても遊べます。
+        UILaunchScreen:
+          UIColorName: LaunchBG
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIStatusBarStyle: UIStatusBarStyleDefault
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.koshin.zentei
+        PRODUCT_NAME: ZenteiPuzzle
+        DEVELOPMENT_TEAM: 49Q2CLPBWK
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"          # iPhone のみ(iPad を含めると全向き対応を求められる)
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"         # Xcode Cloud がビルド番号を自動で振る
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+        INFOPLIST_KEY_UIRequiresFullScreen: YES
+schemes:
+  ZenteiPuzzle:
+    build:
+      targets:
+        ZenteiPuzzle: all
+    archive:
+      config: Release

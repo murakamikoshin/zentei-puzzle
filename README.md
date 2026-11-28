@@ -22,12 +22,13 @@ e2e はURLに `#all` を付けてブラウザ版の制限を外して検査し�
 - 指紋が合わないと `node web/test.js` が落ちる。意図して変えたときだけ `node web/test.js --update`
 
 ## iOSアプリにする手順
-1. Xcode 26 以降で新規 iOS App（SwiftUI）を作る。最低OSは iOS 15 で足りる
-2. 自動生成された App の .swift を `ZenteiPuzzleApp.swift` に置き換える
-3. `web/index.html`（と `bgm.mp3`）と `ios/ZenteiPuzzle/PrivacyInfo.xcprivacy` をプロジェクト直下に「ファイルとして」追加する（フォルダ参照にしない。Copy Bundle Resources に入ること）
-4. iPhone専用・縦向き固定にする（iPadを含めると全向き対応が要求されるため）
-5. Info.plist の CFBundleLocalizations に ja, en, zh-Hans, zh-Hant, ko, es, pt を入れる（ストアの対応言語表示のため）
-6. 実機で確かめること: 進行がアプリ再起動後も残るか / ノッチまわりの余白 / ドラッグの感触 / 音と振動
+- Xcode プロジェクトは `project.yml`（XcodeGen）が正。`.xcodeproj` は手で直さない。作り直し: `~/.local/xcodegen-dl/xcodegen/bin/xcodegen generate`
+- `.xcodeproj` もコミットしてある（Xcode Cloud がプロジェクトを見つけるため）。Xcode Cloud では `ci_scripts/ci_post_clone.sh` が毎回作り直す
+- 同梱されるもの: `ios/ZenteiPuzzle/` の中身（Swift・PrivacyInfo・アイコン・InfoPlist の7言語の翻訳）と `web/index.html`。BGM は `ios/ZenteiPuzzle/bgm.mp3` に置けば入る（Web 版には入らない）
+- iPhone のみ・縦固定・最低 iOS 15。Bundle ID `com.koshin.zentei`
+- アイコンは `tools/icon.html` から `node tools/make_icon.mjs` で作る
+- 手元（Xcode 15.2）の確認: `xcodebuild -project ZenteiPuzzle.xcodeproj -scheme ZenteiPuzzle -sdk iphoneos CODE_SIGNING_ALLOWED=NO build`。提出用は Xcode Cloud（Xcode 26）
+- 実機で確かめること: 進行がアプリ再起動後も残るか / ノッチまわりの余白 / ドラッグの感触 / 音と振動
 
 ## まだ入っていないもの
 - AdMob / UMP（同意）/ ATT … Swift の `TODO(AdMob)` の箇所。今は動画を見たことにして即OKを返す仮実装

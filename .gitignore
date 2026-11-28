@@ -5,3 +5,12 @@ __pycache__/
 xcuserdata/
 DerivedData/
 build/
+*.p8
+*.p12
+*.mobileprovision
+.env
+.env.*
+GoogleService-Info.plist
+serviceAccount*.json
+ZenteiPuzzle.xcodeproj/xcuserdata/
+ZenteiPuzzle.xcodeproj/project.xcworkspace/xcuserdata/
