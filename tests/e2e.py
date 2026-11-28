@@ -66,7 +66,7 @@ with sync_playwright() as pw:
     J(pg, "start('stage',2);V.cur.sel={c:'same',e:'dbl'};render()")
     msg = J(pg, "explain([1,3],['same','dbl'])"); check('「〜ではないので」の説明', 'ではないので' in msg, msg)
     # 5. ヒント: 空振りしない
-    J(pg, "P.hints=5;start('stage',70);render()"); p = J(pg, 'V.cur.p')
+    J(pg, "P.hints=5;(()=>{for(let n=61;n<=200;n++){const p=stage(n);if(p.t==='fill'&&p.hand.filter(h=>h[0]==='e').length>=3){start('stage',n);return}}})();render()"); p = J(pg, 'V.cur.p')   # 効果カードが3枚以上ある問題で
     tap(pg, f'.word[data-v="c:{p["ans"][0]}"]'); tap(pg, '[data-a=hint]')
     check('正しい条件を置いた後のヒントは効果カードを消す', len(J(pg, 'V.cur.gone')) == 1 and J(pg, 'P.hints') == 4)
     while J(pg, 'hintOk(V.cur)'): tap(pg, '[data-a=hint]')
