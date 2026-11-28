@@ -7,5 +7,7 @@
   <key>teamID</key><string>49Q2CLPBWK</string>
   <key>signingStyle</key><string>automatic</string>
   <key>uploadSymbols</key><true/>
+  <!-- ビルド番号は Actions の実行番号(CURRENT_PROJECT_VERSION)をそのまま使う。自動で振り直すと、処理中のビルドと番号がぶつかる -->
+  <key>manageAppVersionAndBuildNumber</key><false/>
 </dict>
 </plist>
