@@ -5,7 +5,7 @@ import SafariServices
 import AVFoundation
 
 // ゲーム本体は同梱の index.html。ここは表示と、ネイティブの機能(共有・振動・広告・課金・レビュー依頼)の橋渡しだけを受け持つ。
-// 未ビルド。Claude Code が Xcode 26 でビルドして仕上げる。AdMob の部分は TODO(AdMob) のところに SDK を入れて書く。
+// 広告(AdMob・UMP・ATT)は Ads.swift。
 //
 // Web → ネイティブ: window.webkit.messageHandlers.native.postMessage({type: ...})
 //   share {text} / haptic {kind} / rewarded {for: hint|continue|streak} / cleared {mode, review} / breakpoint / over {n}
@@ -85,6 +85,8 @@ struct GameView: UIViewRepresentable {
     final class Coordinator: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         weak var web: WKWebView?
         private let store = Store()
+        private let ads = Ads()
+        private var pageReady = false
         private let defaults = UserDefaults.standard
         private var adReady = false
         // 前回の全画面広告の時刻は保存しておく(起動し直してすぐに出さない)
@@ -98,6 +100,22 @@ struct GameView: UIViewRepresentable {
             super.init()
             store.onChange = { [weak self] premium in self?.send("{type:'premium',on:\(premium)}") }
             store.onHints = { [weak self] tx in self?.send("{type:'hints',n:10,tx:\(jsString(tx))}") }
+            // 広告が画面をおおう間は Web を止める(BGM・二度押し)。resume は閉じたときと表示に失敗したときの両方で届く
+            ads.onPresent = { [weak self] in self?.send("{type:'pause'}") }
+            ads.onDismiss = { [weak self] interstitial in self?.send(interstitial ? "{type:'resume',interstitial:true}" : "{type:'resume'}") }
+            // 前面に戻ったら、始められていなかった広告をやり直し、期限切れを読み直す
+            NotificationCenter.default.addObserver(self, selector: #selector(appDidBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
+        }
+
+        @objc private func appDidBecomeActive() { startAds() }
+
+        /// 広告の準備(同意 → ATT → SDK 開始)。買い切りの人には何もしない。何度呼んでもよい
+        private func startAds() {
+            guard pageReady, !store.isPremium else { return }
+            Task {
+                await ads.start()
+                if ads.privacyOptionsRequired { send("{type:'privacyOptions',on:true}") }
+            }
         }
 
         private func send(_ js: String) {
@@ -113,7 +131,8 @@ struct GameView: UIViewRepresentable {
                 let price = await store.displayPrice() ?? "", hintsPrice = await store.hintsPrice() ?? ""
                 if !price.isEmpty || !hintsPrice.isEmpty { send("{type:'product',price:\(jsString(price)),hintsPrice:\(jsString(hintsPrice))}") }
                 store.flushHints()   // 前回受け取り損ねたヒント購入を渡す
-                // TODO(AdMob): UMP の privacyOptionsRequirementStatus == .required なら send("{type:'privacyOptions',on:true}")
+                pageReady = true
+                startAds()
             }
         }
         // 外部へのリンクはアプリ内で開かず、Safari の画面で開く
@@ -145,16 +164,17 @@ struct GameView: UIViewRepresentable {
                 UINotificationFeedbackGenerator().notificationOccurred((body["kind"] as? String) == "error" ? .error : .success)
 
             case "rewarded":
-                // body["for"] は "hint" / "continue" / "streak"
-                // TODO(AdMob): 読み込み済みのリワード広告を出す。
-                //   表示が始まるとき(adWillPresentFullScreenContent) send("{type:'pause'}")、閉じたとき・表示に失敗したとき send("{type:'resume'}")
-                //   最後まで見たら(userDidEarnReward) send("{type:'rewarded',ok:true}")、途中で閉じたら ok:false
-                //   在庫がない・読み込みや表示に失敗したら、必ず send("{type:'rewarded',ok:false,reason:'noad'}")(pause を送ったあとなら resume も)
-                //   返事は1回の依頼につき必ず1回。順番は resume → rewarded でも rewarded → resume でもよい
-                //   見たら lastRewardedAd = Date() にして、次の広告をすぐ先読みする
-                // 広告を入れるまでは、そのまま付与する
-                lastRewardedAd = Date()
-                send("{type:'rewarded',ok:true}")
+                // body["for"] は "hint" / "continue" / "streak"。返事は1回の依頼につき必ず1回
+                guard !ads.isShowing else { send("{type:'rewarded',ok:false}"); return }
+                Task {
+                    let outcome = await ads.showRewarded()
+                    if outcome != .noAd { lastRewardedAd = Date() }
+                    switch outcome {
+                    case .earned: send("{type:'rewarded',ok:true}")
+                    case .closed: send("{type:'rewarded',ok:false}")
+                    case .noAd: send("{type:'rewarded',ok:false,reason:'noad'}")   // 在庫なし・機内モード・読み込み失敗
+                    }
+                }
 
             case "cleared":
                 // 全画面広告を出す「権利」だけ決める。出すのは次の区切り(breakpoint = 「つぎへ」を押したとき)。
@@ -172,9 +192,8 @@ struct GameView: UIViewRepresentable {
                 guard adReady, !store.isPremium,
                       now.timeIntervalSince(lastFullscreenAd) > 90,
                       now.timeIntervalSince(lastRewardedAd) > 60 else { return }
-                // TODO(AdMob): 全画面広告が読み込めていれば send("{type:'pause'}") → 表示 → 閉じたら send("{type:'resume',interstitial:true}")
-                //   pause は adWillPresentFullScreenContent で、resume は adDidDismissFullScreenContent と didFailToPresentFullScreenContent の両方で必ず送る
-                //   表示できたときだけ下を実行する。読み込めていなければ adReady を残し、次の区切りで出す
+                // 読み込めていなければ adReady を残し、次の区切りで出す。pause / resume は Ads が送る
+                guard ads.showInterstitial() else { return }
                 adReady = false
                 defaults.set(0, forKey: "clearsSinceAd")
                 lastFullscreenAd = now
@@ -232,7 +251,7 @@ struct GameView: UIViewRepresentable {
                 if let s = s, let url = URL(string: s) { openSafari(url) }
 
             case "privacyOptions":
-                break   // TODO(AdMob): ConsentForm.presentPrivacyOptionsForm(from: root)
+                ads.presentPrivacyOptions()
 
             default:
                 break

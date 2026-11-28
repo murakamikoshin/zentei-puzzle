@@ -9,6 +9,10 @@
 /* Begin PBXBuildFile section */
 		00FF61960373DBA96337B3AA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F2FC6945040E110E5EF01A74 /* Assets.xcassets */; };
 		098F5CBE398E7663D9756E99 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 119FA79D857535A12D8C3D11 /* PrivacyInfo.xcprivacy */; };
+		4EAA3784382946C7098B769F /* AdsCompat.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6FD7C0398C059E87D457BB1 /* AdsCompat.swift */; };
+		51243037A2E0927E442C0480 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = B7A4DB3456D9F301FCE58528 /* GoogleUserMessagingPlatform */; };
+		9167A0C4F0590898B65E86DB /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = F2EA7A8641A5966A69EFFBE3 /* GoogleMobileAds */; };
+		B6AA3AFCAD5D4179E48917DA /* Ads.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B752E7BFBBEF05C0DD57BB5 /* Ads.swift */; };
 		C283A62A098DA51411B7DF1C /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = 68BCE34C34FEBE874D2CBD19 /* index.html */; };
 		EE4D4FB75A9C7901E2924EDA /* ZenteiPuzzleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3A6CA8B5CC32B08410A807E /* ZenteiPuzzleApp.swift */; };
 		F60CE96FFD367B95DE44ABE5 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 957206DF2B8ED31F7591FCEE /* InfoPlist.xcstrings */; };
@@ -16,18 +20,34 @@
 
 /* Begin PBXFileReference section */
 		119FA79D857535A12D8C3D11 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1B752E7BFBBEF05C0DD57BB5 /* Ads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ads.swift; sourceTree = "<group>"; };
 		68BCE34C34FEBE874D2CBD19 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
 		957206DF2B8ED31F7591FCEE /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		A3A6CA8B5CC32B08410A807E /* ZenteiPuzzleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZenteiPuzzleApp.swift; sourceTree = "<group>"; };
 		C4888C968FBB3422108F7D90 /* ZenteiPuzzle.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ZenteiPuzzle.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CC32A32F510E55BDB47BE70E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E6FD7C0398C059E87D457BB1 /* AdsCompat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdsCompat.swift; sourceTree = "<group>"; };
 		F2FC6945040E110E5EF01A74 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2CD0D37718C68DA0EF3B7107 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9167A0C4F0590898B65E86DB /* GoogleMobileAds in Frameworks */,
+				51243037A2E0927E442C0480 /* GoogleUserMessagingPlatform in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		1016D06D0CCE4B6BAFA449FA /* ZenteiPuzzle */ = {
 			isa = PBXGroup;
 			children = (
+				1B752E7BFBBEF05C0DD57BB5 /* Ads.swift */,
+				E6FD7C0398C059E87D457BB1 /* AdsCompat.swift */,
 				F2FC6945040E110E5EF01A74 /* Assets.xcassets */,
 				CC32A32F510E55BDB47BE70E /* Info.plist */,
 				957206DF2B8ED31F7591FCEE /* InfoPlist.xcstrings */,
@@ -72,6 +92,7 @@
 			buildPhases = (
 				57B7DFBEE61556E8025E5991 /* Sources */,
 				E88D6B1D6916E61B9C3160FC /* Resources */,
+				2CD0D37718C68DA0EF3B7107 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -79,6 +100,8 @@
 			);
 			name = ZenteiPuzzle;
 			packageProductDependencies = (
+				F2EA7A8641A5966A69EFFBE3 /* GoogleMobileAds */,
+				B7A4DB3456D9F301FCE58528 /* GoogleUserMessagingPlatform */,
 			);
 			productName = ZenteiPuzzle;
 			productReference = C4888C968FBB3422108F7D90 /* ZenteiPuzzle.app */;
@@ -114,6 +137,10 @@
 			);
 			mainGroup = 21EAE103A6A48CC25E02F6A4;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				16CB411DBA8E5005C14A50CB /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				E6FB478DB2EC571C90F710EE /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 32F02E7D01BB6D5358D3AA20 /* Products */;
 			projectDirPath = "";
@@ -143,6 +170,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B6AA3AFCAD5D4179E48917DA /* Ads.swift in Sources */,
+				4EAA3784382946C7098B769F /* AdsCompat.swift in Sources */,
 				EE4D4FB75A9C7901E2924EDA /* ZenteiPuzzleApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -209,6 +238,9 @@
 		CFB488B954983F0C5C397143 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ADMOB_APP_ID = "ca-app-pub-3940256099942544~1458002511";
+				ADMOB_INTERSTITIAL_UNIT_ID = "ca-app-pub-3940256099942544/4411468910";
+				ADMOB_REWARDED_UNIT_ID = "ca-app-pub-3940256099942544/1712485313";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
@@ -233,6 +265,9 @@
 		D0DBE29E4CDED2C9EEE4CA79 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ADMOB_APP_ID = "ca-app-pub-3940256099942544~1458002511";
+				ADMOB_INTERSTITIAL_UNIT_ID = "ca-app-pub-3940256099942544/4411468910";
+				ADMOB_REWARDED_UNIT_ID = "ca-app-pub-3940256099942544/1712485313";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
@@ -339,6 +374,38 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		16CB411DBA8E5005C14A50CB /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads";
+			requirement = {
+				kind = exactVersion;
+				version = 13.12.0;
+			};
+		};
+		E6FB478DB2EC571C90F710EE /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-user-messaging-platform";
+			requirement = {
+				kind = exactVersion;
+				version = 2.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B7A4DB3456D9F301FCE58528 /* GoogleUserMessagingPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E6FB478DB2EC571C90F710EE /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */;
+			productName = GoogleUserMessagingPlatform;
+		};
+		F2EA7A8641A5966A69EFFBE3 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 16CB411DBA8E5005C14A50CB /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = B4D8AD60FC02D3F9B3E43735 /* Project object */;
 }

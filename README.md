@@ -31,7 +31,7 @@ e2e はURLに `#all` を付けてブラウザ版の制限を外して検査し�
 - 実機で確かめること: 進行がアプリ再起動後も残るか / ノッチまわりの余白 / ドラッグの感触 / 音と振動
 
 ## まだ入っていないもの
-- AdMob / UMP（同意）/ ATT … Swift の `TODO(AdMob)` の箇所。今は動画を見たことにして即OKを返す仮実装
+- AdMob / UMP（同意）/ ATT … `ios/ZenteiPuzzle/Ads.swift` に実装済み。広告 ID はまだ Google のテスト用（`project.yml` の `TODO(AdMob)`。提出直前に本番 ID へ）。TestFlight での動作確認はまだ
 - StoreKit 2 の購入・復元、レビュー依頼、保存データの控え、外部リンク … 書いてあるが未ビルド
 - `web/app.js` の CONFIG（shareUrl / appStoreUrl / privacyUrl / contactUrl）と Swift の Config は空・仮。公開URLが決まったら両方そろえる
 - 詳しい手順は `HANDOFF.md`
