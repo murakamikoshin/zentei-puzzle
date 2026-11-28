@@ -229,6 +229,13 @@ with sync_playwright() as pw:
         J(pg, "(()=>{const p=V.cur.p;V.readyAt=0;sheetAt=0;if(p.t==='fill'){V.cur.sel={c:p.ans[0],e:p.ans[1]};render();document.querySelector('[data-a=decide]').click()}else document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+p.ans+'\"]').click()})()")
         if i < 9: pg.wait_for_timeout(750)
     check('10問で段位が出る', J(pg, "V.sheet==='rankres'&&V.cur.result.sec>=10&&P.rankBest>=0"), J(pg, "[V.sheet,V.cur.n]"))
+    # 3分で何問: 時間切れで結果、まちがいは -5秒
+    J(pg, "V.sheet=null;V.view='home';render()"); tap(pg, '[data-a=rank]'); tap(pg, '[data-a=rankgo][data-v=blitz]')
+    check('3分で何問が始まる', J(pg, "V.rk==='blitz'&&!V.sheet&&!!document.getElementById('clock')"))
+    for i in range(2):
+        J(pg, "(()=>{const p=V.cur.p;V.readyAt=0;sheetAt=0;if(p.t==='fill'){V.cur.sel={c:p.ans[0],e:p.ans[1]};render();document.querySelector('[data-a=decide]').click()}else document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+p.ans+'\"]').click()})()"); pg.wait_for_timeout(750)
+    J(pg, "RK.acc=179.5"); pg.wait_for_timeout(1200)
+    check('3分たつと何問解けたか出る', J(pg, "V.sheet==='blitzres'&&V.cur.result.n===2&&P.blitzBest>=2"), J(pg, "[V.sheet,V.cur.n]"))
     check('JSエラーなし(アプリ版)', not pg.errs, pg.errs); pg.close()
     # 14. ブラウザ版の制限(#all なし)
     ctx = b.new_context(viewport={'width': 375, 'height': 667}); pg = ctx.new_page(); pg.goto(URL.replace('#all', ''), wait_until='domcontentloaded'); pg.wait_for_timeout(200)
@@ -265,7 +272,7 @@ with sync_playwright() as pw:
         J(pg, "window.webkit={messageHandlers:{native:{postMessage:()=>{}}}};V.price='US$2.99';V.hprice='US$0.99'")
         for L in ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'es', 'pt']:
             for lg in ['false', 'true']:
-                for sh in ["start('rank',0);V.sheet='rankintro'", "start('rank',9);V.cur.result={sec:245,g:4,best:false};P.rankBest=3;P.rankSec=200;V.cur.pen=2;V.sheet='rankres'", "P.premium=false;P.chAds={3:4};start('stage',90);V.cur.won=true;V.cur.chClear=true;V.cur.newNote=12;V.sheet='win'", "P.premium=false;start('stage',50);V.sheet='nohint'"]:
+                for sh in ["start('rank',0);V.sheet='rankintro'", "V.rk='blitz';start('rank',12);V.cur.result={n:12,best:false};P.blitzBest=15;V.cur.pen=3;V.sheet='blitzres'", "V.rk='ten';start('rank',9);V.cur.result={sec:245,g:4,best:false};P.rankBest=3;P.rankSec=200;V.cur.pen=2;V.sheet='rankres'", "P.premium=false;P.chAds={3:4};start('stage',90);V.cur.won=true;V.cur.chClear=true;V.cur.newNote=12;V.sheet='win'", "P.premium=false;start('stage',50);V.sheet='nohint'"]:
                     o = J(pg, f"(()=>{{P.lang='{L}';P.large={lg};{sh};render();const m=document.querySelector('main');return m.scrollHeight>innerHeight+1||[...m.querySelectorAll('button,span,strong,p')].some(e=>{{const r=e.getBoundingClientRect();return r.right>innerWidth+0.5||r.bottom>innerHeight+0.5}})}})()")
                     if o: check(f'  シート {sh[:30]} {L} {"大" if lg=="true" else "標準"} {w}x{h}', False)
         pg.close()

@@ -763,13 +763,13 @@ Object.assign(TXT['zh-Hant'], { cont2: '繼續', chapProg: (c, n) => `第${c}章
 Object.assign(TXT['ko'], { cont2: '이어서 하기', chapProg: (c, n) => `${c}장 ${n} / 30`, notes: '전제 노트', noteCount: (a, b) => `${a} / ${b}`, noteNew: n => `전제 노트에 추가 (${n}번째)`, noteLock: '？？？', noteEmpty: '푼 전제가 여기에 모여요', page: (a, b) => `${a} / ${b}쪽`, near: (ok, n) => `${n}개 중 ${ok}개는 맞아요. `, gift: '오늘의 힌트 1개를 드려요', chClear: n => `${n}장 클리어`, adsSeen: n => `이 장에서 본 광고 ${n}번`, pitch: '광고 없이, 힌트도 무제한으로', hintPack: '힌트 10개', hintsAdded: n => `힌트가 ${n}개 늘었어요`, thisWeek: '이번 주' });
 Object.assign(TXT['es'], { cont2: 'Continuar', chapProg: (c, n) => `Capítulo ${c}  ${n} / 30`, notes: 'Cuaderno de reglas', noteCount: (a, b) => `${a} / ${b}`, noteNew: n => `Nueva regla en tu cuaderno (n.º ${n})`, noteLock: '???', noteEmpty: 'Aquí se guardan las reglas que resuelves', page: (a, b) => `Página ${a} / ${b}`, near: (ok, n) => `${ok} de ${n} están bien. `, gift: 'Te regalamos una pista hoy', chClear: n => `Capítulo ${n} completado`, adsSeen: n => `Anuncios en este capítulo: ${n}`, pitch: 'Quita los anuncios y usa pistas sin límite', hintPack: '10 pistas', hintsAdded: n => `+${n} pistas`, thisWeek: 'Esta semana' });
 Object.assign(TXT['pt'], { cont2: 'Continuar', chapProg: (c, n) => `Capítulo ${c}  ${n} / 30`, notes: 'Caderno de regras', noteCount: (a, b) => `${a} / ${b}`, noteNew: n => `Nova regra no seu caderno (nº ${n})`, noteLock: '???', noteEmpty: 'As regras que você resolve ficam aqui', page: (a, b) => `Página ${a} / ${b}`, near: (ok, n) => `${ok} de ${n} estão certas. `, gift: 'Ganhe uma dica grátis hoje', chClear: n => `Capítulo ${n} concluído`, adsSeen: n => `Anúncios neste capítulo: ${n}`, pitch: 'Tire os anúncios e use dicas sem limite', hintPack: '10 dicas', hintsAdded: n => `+${n} dicas`, thisWeek: 'Esta semana' });
-Object.assign(TXT['ja'], { rank: '前提検定', rankSub: '10問で段位判定', rankLock: '2章をクリアすると遊べる', rankRes: '検定の結果', newBest: '自己ベスト更新', grades: ['名人','八段','六段','四段','二段','初段','1級','3級','5級','7級','10級'], pen: n => `まちがい ${n}回（+${n * 10}秒）`, bestG: g => `自己ベスト ${g}`, rankQ: i => `検定 ${i} / 10`, rankShare: (g, tm) => `1+1=4 前提パズル\n前提検定 ${g}（${tm}）`, penNote: 'まちがえると +10秒', rankIntro: 'ヒントなしで10問。速く正確に解くほど上の段位に', go: 'はじめる' });
-Object.assign(TXT['en'], { rank: 'Rule Test', rankSub: '10-puzzle time attack', rankLock: 'Clear chapter 2 to play', rankRes: 'Your result', newBest: 'New personal best', grades: ['S+','S','A+','A','B+','B','C+','C','D+','D','E'], pen: n => `Mistakes: ${n} (+${n * 10}s)`, bestG: g => `Best: ${g}`, rankQ: i => `Test ${i} / 10`, rankShare: (g, tm) => `1+1=4: Make the Rule\nRule Test: ${g} (${tm})`, penNote: 'Each mistake adds 10 seconds', rankIntro: '10 puzzles, no hints. Faster and cleaner means a higher grade', go: 'Start' });
-Object.assign(TXT['zh-Hans'], { rank: '前提检定', rankSub: '10题计时挑战', rankLock: '通关第2章后开放', rankRes: '检定结果', newBest: '刷新个人最佳', grades: ['名人','八段','六段','四段','二段','初段','1级','3级','5级','7级','10级'], pen: n => `答错 ${n}次（+${n * 10}秒）`, bestG: g => `个人最佳 ${g}`, rankQ: i => `检定 ${i} / 10`, rankShare: (g, tm) => `1+1=4：规则你来定\n前提检定 ${g}（${tm}）`, penNote: '答错加10秒', rankIntro: '不用提示，10题。越快越准，段位越高', go: '开始' });
-Object.assign(TXT['zh-Hant'], { rank: '前提檢定', rankSub: '10題計時挑戰', rankLock: '通過第2章後開放', rankRes: '檢定結果', newBest: '刷新個人最佳', grades: ['名人','八段','六段','四段','二段','初段','1級','3級','5級','7級','10級'], pen: n => `答錯 ${n}次（+${n * 10}秒）`, bestG: g => `個人最佳 ${g}`, rankQ: i => `檢定 ${i} / 10`, rankShare: (g, tm) => `1+1=4：規則你來定\n前提檢定 ${g}（${tm}）`, penNote: '答錯加10秒', rankIntro: '不用提示，10題。越快越準，段位越高', go: '開始' });
-Object.assign(TXT['ko'], { rank: '전제 검정', rankSub: '10문제 타임어택', rankLock: '2장을 클리어하면 열려요', rankRes: '검정 결과', newBest: '자기 최고 기록 갱신', grades: ['명인','8단','6단','4단','2단','초단','1급','3급','5급','7급','10급'], pen: n => `틀린 횟수 ${n}번 (+${n * 10}초)`, bestG: g => `최고 기록 ${g}`, rankQ: i => `검정 ${i} / 10`, rankShare: (g, tm) => `1+1=4 규칙을 만드는 퍼즐\n전제 검정 ${g} (${tm})`, penNote: '틀리면 +10초', rankIntro: '힌트 없이 10문제. 빠르고 정확할수록 높은 단', go: '시작' });
-Object.assign(TXT['es'], { rank: 'Examen de reglas', rankSub: 'Contrarreloj de 10 retos', rankLock: 'Completa el capítulo 2 para jugar', rankRes: 'Tu resultado', newBest: 'Nuevo récord personal', grades: ['S+','S','A+','A','B+','B','C+','C','D+','D','E'], pen: n => `Errores: ${n} (+${n * 10} s)`, bestG: g => `Récord: ${g}`, rankQ: i => `Examen ${i} / 10`, rankShare: (g, tm) => `1+1=4: Tú pones las reglas\nExamen: ${g} (${tm})`, penNote: 'Cada error suma 10 segundos', rankIntro: '10 retos sin pistas. Cuanto más rápido y preciso, mejor nota', go: 'Empezar' });
-Object.assign(TXT['pt'], { rank: 'Prova de regras', rankSub: 'Contra o relógio: 10 desafios', rankLock: 'Conclua o capítulo 2 para jogar', rankRes: 'Seu resultado', newBest: 'Novo recorde pessoal', grades: ['S+','S','A+','A','B+','B','C+','C','D+','D','E'], pen: n => `Erros: ${n} (+${n * 10} s)`, bestG: g => `Recorde: ${g}`, rankQ: i => `Prova ${i} / 10`, rankShare: (g, tm) => `1+1=4: Você faz as regras\nProva: ${g} (${tm})`, penNote: 'Cada erro soma 10 segundos', rankIntro: '10 desafios sem dicas. Quanto mais rápido e certo, maior a nota', go: 'Começar' });
+Object.assign(TXT['ja'], { rank: '前提検定', rankSub: '段位と3分チャレンジ', rankLock: '2章をクリアすると遊べる', rankRes: '検定の結果', newBest: '自己ベスト更新', grades: ['名人','八段','六段','四段','二段','初段','1級','3級','5級','7級','10級'], pen: n => `まちがい ${n}回（+${n * 10}秒）`, bestG: g => `自己ベスト ${g}`, rankQ: i => `検定 ${i} / 10`, rankShare: (g, tm) => `1+1=4 前提パズル\n前提検定 ${g}（${tm}）`, penNote: 'まちがえると +10秒', rankIntro: 'ヒントなしで10問。速く正確に解くほど上の段位に', go: 'はじめる' });
+Object.assign(TXT['en'], { rank: 'Rule Test', rankSub: 'Grade or 3-min sprint', rankLock: 'Clear chapter 2 to play', rankRes: 'Your result', newBest: 'New personal best', grades: ['S+','S','A+','A','B+','B','C+','C','D+','D','E'], pen: n => `Mistakes: ${n} (+${n * 10}s)`, bestG: g => `Best: ${g}`, rankQ: i => `Test ${i} / 10`, rankShare: (g, tm) => `1+1=4: Make the Rule\nRule Test: ${g} (${tm})`, penNote: 'Each mistake adds 10 seconds', rankIntro: '10 puzzles, no hints. Faster and cleaner means a higher grade', go: 'Start' });
+Object.assign(TXT['zh-Hans'], { rank: '前提检定', rankSub: '段位·3分钟', rankLock: '通关第2章后开放', rankRes: '检定结果', newBest: '刷新个人最佳', grades: ['名人','八段','六段','四段','二段','初段','1级','3级','5级','7级','10级'], pen: n => `答错 ${n}次（+${n * 10}秒）`, bestG: g => `个人最佳 ${g}`, rankQ: i => `检定 ${i} / 10`, rankShare: (g, tm) => `1+1=4：规则你来定\n前提检定 ${g}（${tm}）`, penNote: '答错加10秒', rankIntro: '不用提示，10题。越快越准，段位越高', go: '开始' });
+Object.assign(TXT['zh-Hant'], { rank: '前提檢定', rankSub: '段位·3分鐘', rankLock: '通過第2章後開放', rankRes: '檢定結果', newBest: '刷新個人最佳', grades: ['名人','八段','六段','四段','二段','初段','1級','3級','5級','7級','10級'], pen: n => `答錯 ${n}次（+${n * 10}秒）`, bestG: g => `個人最佳 ${g}`, rankQ: i => `檢定 ${i} / 10`, rankShare: (g, tm) => `1+1=4：規則你來定\n前提檢定 ${g}（${tm}）`, penNote: '答錯加10秒', rankIntro: '不用提示，10題。越快越準，段位越高', go: '開始' });
+Object.assign(TXT['ko'], { rank: '전제 검정', rankSub: '단 판정·3분 도전', rankLock: '2장을 클리어하면 열려요', rankRes: '검정 결과', newBest: '자기 최고 기록 갱신', grades: ['명인','8단','6단','4단','2단','초단','1급','3급','5급','7급','10급'], pen: n => `틀린 횟수 ${n}번 (+${n * 10}초)`, bestG: g => `최고 기록 ${g}`, rankQ: i => `검정 ${i} / 10`, rankShare: (g, tm) => `1+1=4 규칙을 만드는 퍼즐\n전제 검정 ${g} (${tm})`, penNote: '틀리면 +10초', rankIntro: '힌트 없이 10문제. 빠르고 정확할수록 높은 단', go: '시작' });
+Object.assign(TXT['es'], { rank: 'Examen de reglas', rankSub: 'Nota y reto de 3 min', rankLock: 'Completa el capítulo 2 para jugar', rankRes: 'Tu resultado', newBest: 'Nuevo récord personal', grades: ['S+','S','A+','A','B+','B','C+','C','D+','D','E'], pen: n => `Errores: ${n} (+${n * 10} s)`, bestG: g => `Récord: ${g}`, rankQ: i => `Examen ${i} / 10`, rankShare: (g, tm) => `1+1=4: Tú pones las reglas\nExamen: ${g} (${tm})`, penNote: 'Cada error suma 10 segundos', rankIntro: '10 retos sin pistas. Cuanto más rápido y preciso, mejor nota', go: 'Empezar' });
+Object.assign(TXT['pt'], { rank: 'Prova de regras', rankSub: 'Nota e desafio de 3 min', rankLock: 'Conclua o capítulo 2 para jogar', rankRes: 'Seu resultado', newBest: 'Novo recorde pessoal', grades: ['S+','S','A+','A','B+','B','C+','C','D+','D','E'], pen: n => `Erros: ${n} (+${n * 10} s)`, bestG: g => `Recorde: ${g}`, rankQ: i => `Prova ${i} / 10`, rankShare: (g, tm) => `1+1=4: Você faz as regras\nProva: ${g} (${tm})`, penNote: 'Cada erro soma 10 segundos', rankIntro: '10 desafios sem dicas. Quanto mais rápido e certo, maior a nota', go: 'Começar' });
 TXT['ja'].opsNote = '× はかけ算、− はひき算。前提はどの式にも使う';
 TXT['en'].opsNote = '× is multiply, − is subtract. The rule applies to every equation';
 TXT['zh-Hans'].opsNote = '× 是乘法，− 是减法。规则对每个算式都适用';
@@ -777,6 +777,13 @@ TXT['zh-Hant'].opsNote = '× 是乘法，− 是減法。規則對每個算式�
 TXT['ko'].opsNote = '×는 곱셈, −는 뺄셈. 규칙은 모든 식에 적용돼요';
 TXT['es'].opsNote = '× es multiplicar y − es restar. La regla vale para todas las cuentas';
 TXT['pt'].opsNote = '× é multiplicar e − é subtrair. A regra vale para todas as contas';
+Object.assign(TXT['ja'], { blitz: '3分で何問', blitzIntro: '3分間で何問解けるか。まちがえると −5秒', goTen: '10問で段位', goBlitz: '3分で何問', blitzRes: n => `${n}問`, blitzBest: n => `自己ベスト ${n}問`, solvedN: n => `${n}問正解`, blitzShare: n => `1+1=4 前提パズル\n前提検定 3分で${n}問`, penBlitz: 'まちがえると −5秒' });
+Object.assign(TXT['en'], { blitz: '3-minute sprint', blitzIntro: 'How many can you solve in 3 minutes? Each mistake costs 5 seconds', goTen: '10 puzzles: grade', goBlitz: '3-minute sprint', blitzRes: n => `${n} solved`, blitzBest: n => `Best: ${n}`, solvedN: n => `${n} solved`, blitzShare: n => `1+1=4: Make the Rule\n3-minute sprint: ${n} solved`, penBlitz: 'Each mistake costs 5 seconds' });
+Object.assign(TXT['zh-Hans'], { blitz: '3分钟挑战', blitzIntro: '3分钟内能解几题？答错扣5秒', goTen: '10题定段位', goBlitz: '3分钟挑战', blitzRes: n => `${n}题`, blitzBest: n => `个人最佳 ${n}题`, solvedN: n => `答对${n}题`, blitzShare: n => `1+1=4：规则你来定\n3分钟挑战 ${n}题`, penBlitz: '答错扣5秒' });
+Object.assign(TXT['zh-Hant'], { blitz: '3分鐘挑戰', blitzIntro: '3分鐘內能解幾題？答錯扣5秒', goTen: '10題定段位', goBlitz: '3分鐘挑戰', blitzRes: n => `${n}題`, blitzBest: n => `個人最佳 ${n}題`, solvedN: n => `答對${n}題`, blitzShare: n => `1+1=4：規則你來定\n3分鐘挑戰 ${n}題`, penBlitz: '答錯扣5秒' });
+Object.assign(TXT['ko'], { blitz: '3분 도전', blitzIntro: '3분 동안 몇 문제를 풀 수 있을까요? 틀리면 5초 감소', goTen: '10문제로 단 판정', goBlitz: '3분 도전', blitzRes: n => `${n}문제`, blitzBest: n => `최고 기록 ${n}문제`, solvedN: n => `${n}문제 정답`, blitzShare: n => `1+1=4 규칙을 만드는 퍼즐\n3분 도전 ${n}문제`, penBlitz: '틀리면 5초 감소' });
+Object.assign(TXT['es'], { blitz: 'Reto de 3 minutos', blitzIntro: '¿Cuántos resuelves en 3 minutos? Cada error resta 5 segundos', goTen: '10 retos: nota', goBlitz: 'Reto de 3 minutos', blitzRes: n => `${n} resueltos`, blitzBest: n => `Récord: ${n}`, solvedN: n => `${n} resueltos`, blitzShare: n => `1+1=4: Tú pones las reglas\nReto de 3 minutos: ${n}`, penBlitz: 'Cada error resta 5 segundos' });
+Object.assign(TXT['pt'], { blitz: 'Desafio de 3 minutos', blitzIntro: 'Quantos você resolve em 3 minutos? Cada erro tira 5 segundos', goTen: '10 desafios: nota', goBlitz: 'Desafio de 3 minutos', blitzRes: n => `${n} resolvidos`, blitzBest: n => `Recorde: ${n}`, solvedN: n => `${n} resolvidos`, blitzShare: n => `1+1=4: Você faz as regras\nDesafio de 3 minutos: ${n}`, penBlitz: 'Cada erro tira 5 segundos' });
 const LANGS = [['ja', '日本語'], ['en', 'English'], ['zh-Hans', '简体中文'], ['zh-Hant', '繁體中文'], ['ko', '한국어'], ['es', 'Español'], ['pt', 'Português']];
 function detectLang() {
   const l = String(window.__appLang || navigator.language || 'en').toLowerCase();   // __appLang はiOSの外枠が入れる(アプリの言語)
@@ -821,6 +828,7 @@ function addNotes(keys) { let added = 0; for (const k of keys) if (NOTE_KEYS.inc
   P.txs = Array.isArray(d.txs) ? d.txs.filter(x => typeof x === 'string').slice(-50) : [];   // 受け取り済みのヒント購入(二重に足さない)
   P.gift = typeof d.gift === 'string' ? d.gift : '';   // 毎日のヒントを贈った日
   for (const n of Object.keys(P.stars)) addNotes(rulesOf(stage(+n)));                      // 前からの記録もノートに入れる
+  P.blitzBest = int(d.blitzBest, 0, 9999) ? d.blitzBest : 0;   // 3分で何問の自己ベスト
   P.rankBest = int(d.rankBest, 0, 10) ? d.rankBest : -1; P.rankSec = int(d.rankSec, 0, 99999) ? d.rankSec : 0;   // 検定の自己ベスト(段位の番号・秒)
   const t = obj(d.dtry); P.dtry = /^\d{4}-\d\d-\d\d$/.test(t.d) && int(t.t, 0, 99) ? { d: t.d, t: t.t, h: t.h === true } : { d: '', t: 0, h: false };
 })();
@@ -949,9 +957,9 @@ const recent = [];
 const endlessCap = () => { const n = nextStage(); return n <= 122 ? Math.min(4, Math.ceil(n / 30)) : Math.ceil(n / 30); };
 const V = { view: 'home', cur: null, sheet: null, month: null, chap: 1, copied: false };
 function start(mode, n) {
-  const date = today(), p = mode === 'stage' ? stage(n) : mode === 'daily' ? daily(date) : mode === 'rank' ? endless(Math.floor(n / 2) * 3, 10, recent.slice(-5)) : endless(n, endlessCap(), recent.slice(-5));   // 検定は2〜6章の難しさを2問ずつ
+  const date = today(), p = mode === 'stage' ? stage(n) : mode === 'daily' ? daily(date) : mode === 'rank' ? endless(V.rk === 'blitz' ? Math.min(24, n * 2) : Math.floor(n / 2) * 3, 10, recent.slice(-5)) : endless(n, endlessCap(), recent.slice(-5));   // 検定は2〜6章の難しさを2問ずつ
   if (mode === 'endless' || mode === 'rank') { recent.push(answerKey(p)); if (recent.length > 20) recent.shift(); }
-  const prevPen = V.cur && V.cur.mode === 'rank' && mode === 'rank' && n > 0 ? V.cur.pen : 0;
+  const prevPen = V.cur && V.cur.mode === 'rank' && mode === 'rank' && n > 0 ? V.cur.pen : 0;   // 検定の中では、まちがいの数を引き継ぐ
   const c = V.cur = { mode, n, p, date, pen: prevPen, tries: 0, hinted: false, out: [], gone: [], msg: '', bad: null, sel: { c: null, e: null }, lock: false, won: false, over: false, contUsed: false };
   V.view = 'play'; V.sheet = null; V.copied = false; V.readyAt = Date.now() + 500;   // 「つぎへ」の二度押しが新しい問題に当たらないように
   if (mode === 'stage' && !P.stars[n]) c.tries = P.tries[n] || 0;
@@ -1008,7 +1016,7 @@ function nextHint(c) {
 const hintOk = c => !!nextHint(c);
 function playView() {
   const c = V.cur, p = c.p, T = t(), dead = c.won || c.over;
-  const where = c.mode === 'stage' ? T.stage(c.n) : c.mode === 'daily' ? T.daily : c.mode === 'rank' ? `${T.rankQ(c.n + 1)} <span id="clock" class="clock">${fmtTime(rkNow() + c.pen * 10)}</span>` : T.run(c.n + 1);
+  const where = c.mode === 'stage' ? T.stage(c.n) : c.mode === 'daily' ? T.daily : c.mode === 'rank' ? (V.rk === 'blitz' ? `${T.solvedN(c.n)} <span id="clock" class="clock">${fmtTime(blitzLeft())}</span>` : `${T.rankQ(c.n + 1)} <span id="clock" class="clock">${fmtTime(rkNow() + c.pen * 10)}</span>`) : T.run(c.n + 1);
   const long = p.eqs ? p.eqs.some(q => q[0].length > 2) : p.eq.length > 2;
   let ask = p.t === 'pick' ? T.askPick : p.t === 'calc' ? T.askCalc : T.askFill;
   if (c.mode === 'stage' && T.coach[c.n]) ask = T.coach[c.n];
@@ -1053,7 +1061,11 @@ function sheetHtml() {
     return `<div class="sheet"><strong class="plainh">${T.noHint}</strong><button class="go" data-a="gethint"${waiting}>${V.wait ? T.loading : free ? T.getHintFree : T.getHint}</button>` +
       (Native.has() && !P.premium ? `<button class="ghost2 best" data-a="buy"${V.buying ? ' disabled' : ''}>${T.premium}${V.price ? ' ' + V.price : ''}</button>` + (V.hprice ? `<button class="ghost2" data-a="buyhints"${V.buying ? ' disabled' : ''}>${T.hintPack} ${V.hprice}</button>` : '') : '') + note + `<button class="ghost2" data-a="closesheet">${T.close}</button></div>`;   // 動画・買い切り・ヒント10個(買い切りが割安に見える並び)
   }
-  if (s === 'rankintro') return `<div class="sheet"><strong class="plainh">${T.rank}</strong><p>${T.rankIntro}</p>${P.rankBest >= 0 ? `<p class="small">${T.bestG(T.grades[P.rankBest] + ' ' + fmtTime(P.rankSec))}</p>` : ''}<button class="go" data-a="rankgo">${T.go}</button><button class="ghost2" data-a="home">${T.home}</button></div>`;
+  if (s === 'rankintro') return `<div class="sheet"><strong class="plainh">${T.rank}</strong>` +
+    `<button class="go" data-a="rankgo" data-v="ten">${T.goTen}</button><p class="small">${T.rankIntro}${P.rankBest >= 0 ? '<br>' + T.bestG(T.grades[P.rankBest] + ' ' + fmtTime(P.rankSec)) : ''}</p>` +
+    `<button class="go" data-a="rankgo" data-v="blitz">${T.goBlitz}</button><p class="small">${T.blitzIntro}${P.blitzBest ? '<br>' + T.blitzBest(P.blitzBest) : ''}</p><button class="ghost2" data-a="home">${T.home}</button></div>`;
+  if (s === 'blitzres') { const r = c.result; return `<div class="sheet win"><strong class="plainh">${T.blitz}</strong><p class="grade">${T.blitzRes(r.n)}</p>${c.pen ? `<p class="small">${T.penBlitz} × ${c.pen}</p>` : ''}<p class="small">${r.best ? T.newBest : T.blitzBest(P.blitzBest | 0)}</p>` +
+    `<div class="row"><button class="go" data-a="rankshare">${V.copied ? T.copied : T.share}</button><button class="ghost2" data-a="rankagain">${T.again}</button></div><button class="ghost2" data-a="home">${T.home}</button></div>`; }
   if (s === 'rankres') { const r = c.result; return `<div class="sheet win"><strong class="plainh">${T.rankRes}</strong><p class="grade">${T.grades[r.g]}</p><p class="num">${fmtTime(r.sec)}</p>${c.pen ? `<p class="small">${T.pen(c.pen)}</p>` : ''}<p class="small">${r.best ? T.newBest : T.bestG(T.grades[P.rankBest] + ' ' + fmtTime(P.rankSec))}</p>` +
     `<div class="row"><button class="go" data-a="rankshare">${V.copied ? T.copied : T.share}</button><button class="ghost2" data-a="rankagain">${T.again}</button></div><button class="ghost2" data-a="home">${T.home}</button></div>`; }
   if (s === 'over') return `<div class="sheet"><strong class="plainh">${T.over}</strong><p>${c.n > 0 ? T.ran(c.n) + T.dot : ''}${T.best(P.best)}</p>${c.msg ? `<p class="small">${c.msg}</p>` : ''}<p class="small">${T.answerWas}</p>${answerHtml(c.p)}` +
@@ -1077,9 +1089,11 @@ const GRADE_CUT = [100, 130, 160, 200, 240, 290, 350, 420, 500, 600, Infinity];
 const gradeOf = sec => GRADE_CUT.findIndex(x => sec <= x);
 const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 // 検定の時計: 裏に回っている間は止める
-const RK = { acc: 0, from: 0, timer: null };
+const RK = { acc: 0, from: 0, timer: null }, BLITZ = 180;   // 3分で何問: 180秒、まちがえると -5秒
+const blitzLeft = () => Math.max(0, BLITZ - rkNow() - V.cur.pen * 5);
 const rkNow = () => RK.acc + (RK.from ? (Date.now() - RK.from) / 1000 : 0);
-function rkRun(on) { if (on && !RK.from) RK.from = Date.now(); if (!on && RK.from) { RK.acc += (Date.now() - RK.from) / 1000; RK.from = 0; } clearInterval(RK.timer); RK.timer = on ? setInterval(() => { const el = document.getElementById('clock'); if (el) el.textContent = fmtTime(rkNow() + V.cur.pen * 10); }, 250) : null; }
+function rkRun(on) { if (on && !RK.from) RK.from = Date.now(); if (!on && RK.from) { RK.acc += (Date.now() - RK.from) / 1000; RK.from = 0; } clearInterval(RK.timer); RK.timer = on ? setInterval(() => { const el = document.getElementById('clock'), b = V.rk === 'blitz'; if (el) el.textContent = fmtTime(b ? blitzLeft() : rkNow() + V.cur.pen * 10); if (b && blitzLeft() <= 0 && V.view === 'play' && V.cur.mode === 'rank' && !V.sheet) blitzEnd(); }, 250) : null; }
+function blitzEnd() { const c = V.cur; rkRun(false); c.won = true; c.result = { n: c.n, best: c.n > (P.blitzBest | 0) }; if (c.result.best) P.blitzBest = c.n; V.sheet = 'blitzres'; save(); bgmDuck(); tone([660, 880, 1320], 0.09); Native.post('cleared', { mode: 'rank', review: false }); render(); }
 function homeView() {
   const T = t(), d = solved(today()), st = streak(), n = cleared(), openD = n >= 3, openE = n >= 30, free = P.premium || !Native.has();
   const nx = Math.min(300, nextStage()), ch = Math.ceil(nx / 30), inCh = Object.keys(P.stars).filter(k => Math.ceil(k / 30) === ch).length;
@@ -1176,14 +1190,14 @@ function win() {
 function nearMsg(eqs, r) { const ok = eqs.filter(q => calc(q[0], [r], q[2]).v === q[1]).length; return ok > 0 && ok < eqs.length ? t().near(ok, eqs.length) : ''; }
 function rankWin() {
   const c = V.cur; c.won = true; c.msg = ''; c.bad = null; addNotes(rulesOf(c.p)); tone([660, 880], 0.07); Native.post('haptic', { kind: 'success' });
-  if (c.n < 9) { render(); setTimeout(() => { if (V.cur === c && V.view === 'play') { start('rank', c.n + 1); render(); } }, 650); return; }   // つぎの問題へ自動で
+  if (V.rk === 'blitz' || c.n < 9) { render(); setTimeout(() => { if (V.cur === c && V.view === 'play' && !V.sheet) { start('rank', c.n + 1); render(); } }, 650); return; }   // つぎの問題へ自動で
   rkRun(false); const sec = Math.round(rkNow() + c.pen * 10), g = gradeOf(sec);
   c.result = { sec, g, best: P.rankBest < 0 || g < P.rankBest || (g === P.rankBest && sec < P.rankSec) };
   if (c.result.best) { P.rankBest = g; P.rankSec = sec; }
   V.sheet = 'rankres'; save(); tone([660, 880, 1320], 0.09); Native.post('cleared', { mode: 'rank', review: false }); render();
 }
 function miss(msg, bad) {
-  if (V.cur.mode === 'rank') { const c = V.cur; c.pen++; c.msg = t().penNote + '。' + msg; c.bad = bad || null; c.err = true; c.tries++; tone([196], 0.16); Native.post('haptic', { kind: 'error' }); return; }
+  if (V.cur.mode === 'rank') { const c = V.cur; c.pen++; c.msg = (V.rk === 'blitz' ? t().penBlitz : t().penNote) + '。' + msg; if (V.rk === 'blitz' && blitzLeft() <= 0) { blitzEnd(); return; } c.bad = bad || null; c.err = true; c.tries++; tone([196], 0.16); Native.post('haptic', { kind: 'error' }); return; }
   const c = V.cur; c.tries++; c.msg = msg; c.bad = bad || null; c.err = true;
   if (c.mode === 'stage' && !P.stars[c.n]) P.tries[c.n] = Math.min(99, c.tries);
   if (c.mode === 'daily') P.dtry = { d: c.date, t: Math.min(99, c.tries), h: c.hinted };
@@ -1207,9 +1221,9 @@ document.getElementById('app').addEventListener('click', ev => {
   else if (a === 'stage') { const n = Number(v); if (WEB() && n > CONFIG.webStageLimit) { start('stage', CONFIG.webStageLimit); V.sheet = 'getapp'; } else start('stage', n); }
   else if (a === 'endless') start('endless', 0);
   else if (a === 'rank') { start('rank', 0); V.sheet = 'rankintro'; rkRun(false); RK.acc = 0; }
-  else if (a === 'rankgo') { V.sheet = null; RK.acc = 0; RK.from = 0; rkRun(true); V.readyAt = Date.now() + 300; }
+  else if (a === 'rankgo') { V.rk = v === 'blitz' ? 'blitz' : 'ten'; start('rank', 0); V.sheet = null; RK.acc = 0; RK.from = 0; rkRun(true); V.readyAt = Date.now() + 300; }
   else if (a === 'rankagain') { Native.post('breakpoint'); start('rank', 0); V.sheet = 'rankintro'; RK.acc = 0; }
-  else if (a === 'rankshare') { const r = c.result, text = t().rankShare(t().grades[r.g], fmtTime(r.sec)), full = CONFIG.shareUrl ? text + '\n' + CONFIG.shareUrl : text;
+  else if (a === 'rankshare') { const r = c.result, text = V.rk === 'blitz' ? t().blitzShare(r.n) : t().rankShare(t().grades[r.g], fmtTime(r.sec)), full = CONFIG.shareUrl ? text + '\n' + CONFIG.shareUrl : text;
     if (!Native.post('share', { text: full })) { if (navigator.share) navigator.share({ text: full }).catch(() => {}); else { try { navigator.clipboard.writeText(full).then(() => { V.copied = true; render(); }, () => {}); } catch (e) {} } } }
   else if (a === 'list') V.view = 'list';
   else if (a === 'chap') { V.chap = Number(v); V.view = 'chap'; }
