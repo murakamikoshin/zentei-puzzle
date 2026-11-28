@@ -28,6 +28,8 @@ targets:
     info:
       path: ios/ZenteiPuzzle/Info.plist
       properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDisplayName: "1+1=4"   # 日本語は「前提パズル」(InfoPlist.xcstrings)
         CFBundleLocalizations: [ja, en, zh-Hans, zh-Hant, ko, es, pt]
         ITSAppUsesNonExemptEncryption: false
@@ -225,7 +227,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"          # iPhone のみ(iPad を含めると全向き対応を求められる)
-        MARKETING_VERSION: "1.0.0"
+        MARKETING_VERSION: "1.0"            # App Store Connect のバージョンと同じ書き方
         CURRENT_PROJECT_VERSION: "1"         # Actions のビルドでは実行番号で上書きする
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
