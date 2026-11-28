@@ -1,7 +1,8 @@
 """ブラウザで実際に操作する検査。 使い方: python3 tests/e2e.py  (playwright と Chrome が必要)"""
 import json, sys
 from playwright.sync_api import sync_playwright
-URL = 'file:///home/claude/zentei-app/web/index.html#all'
+import pathlib
+URL = (pathlib.Path(__file__).resolve().parent.parent / 'web' / 'index.html').as_uri() + '#all'   # このリポジトリの index.html
 fails = []
 def check(name, cond, info=''):
     print(('ok  ' if cond else 'FAIL'), name, info if not cond else '')
@@ -60,7 +61,7 @@ with sync_playwright() as pw:
     tap(pg, '[data-a=home]'); tap(pg, '[data-a=stages]'); solve(pg); check('入り直しても星は2', J(pg, 'P.stars[2]') == 2)
     tap(pg, '[data-a=next]'); tap(pg, '.word[data-v="c:same"]'); tap(pg, '.word[data-v="e:dbl"]'); tap(pg, '[data-a=decide]')
     check('当てはまるが値がちがう説明', J(pg, 'V.cur.msg') != ''); solve(pg)
-    tap(pg, '[data-a=home]'); check('3問クリアで今日の1問が主ボタン', J(pg, "document.querySelector('.big.primary').dataset.a") == 'daily')
+    tap(pg, '[data-a=home]'); check('3問クリアで今日の1問が目立つ', J(pg, "!!document.querySelector('.tcard.due')"))
     # 4. 当てはまらない理由の説明
     J(pg, "start('stage',2);V.cur.sel={c:'same',e:'dbl'};render()")
     msg = J(pg, "explain([1,3],['same','dbl'])"); check('「〜ではないので」の説明', 'ではないので' in msg, msg)
@@ -206,6 +207,28 @@ with sync_playwright() as pw:
     check('救済した日の次の日は救済できない', not J(pg, 'canRepair()'))
     pg4 = b.new_context(viewport={'width': 375, 'height': 667}).new_page(); pg4.add_init_script("localStorage.setItem('zentei-v2',JSON.stringify({lastAsk:Date.now()+400*864e5}))")
     pg4.goto(URL, wait_until='domcontentloaded'); check('未来の lastAsk は今に直す', J(pg4, 'P.lastAsk<=Date.now()')); pg4.close()
+    # 2026-11 改訂の機能
+    J(pg, "V.adOn=false;V.wait=null;pendingReward=null;V.buying=false;V.sheet=null;P.premium=false;P.notes=[];P.stars={};for(let n=1;n<=29;n++)P.stars[n]=3;start('stage',30);V.readyAt=0;render()")
+    J(pg, "(()=>{const p=V.cur.p;if(p.t==='fill'){V.cur.sel={c:p.ans[0],e:p.ans[1]};render();document.querySelector('[data-a=decide]').click()}else document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+p.ans+'\"]').click()})()")
+    check('章の最後で「章クリア」と買い切りの案内', J(pg, "V.cur.chClear&&!!document.querySelector('.sheet .promo')&&document.querySelector('.sheet strong').textContent.includes('1')"))
+    check('解いた前提がノートに入る', J(pg, "P.notes.length>0&&!!document.querySelector('.newnote')"))
+    hb = J(pg, "P.hints"); J(pg, "window.onNative({type:'hints',n:10,tx:'t1'});window.onNative({type:'hints',n:10,tx:'t1'})")
+    check('ヒント10個は同じ取引で1回だけ足す', J(pg, "P.hints") == hb + 10 and 'hintsDone' in sent())
+    J(pg, "P.gift='';P.hints=2;P.daily={};start('daily',0);render()")
+    check('今日の1問を開くとヒントを1つ贈る', J(pg, "P.hints") == 3 and J(pg, "P.gift===today()"))
+    J(pg, "start('daily',0);render()"); check('ヒントの贈り物は1日1回', J(pg, "P.hints") == 3)
+    J(pg, "(()=>{for(let k=0;k<60;k++){start('stage',61+k);const p=V.cur.p;if(p.t!=='fill'||p.eqs.length<3)continue;const cs=p.hand.filter(h=>h[0]==='c').map(h=>h.slice(2)),es=p.hand.filter(h=>h[0]==='e').map(h=>h.slice(2));for(const a of cs)for(const e of es){const ok=p.eqs.filter(q=>calc(q[0],[[a,e]]).v===q[1]).length;if(ok>0&&ok<p.eqs.length){V.readyAt=0;V.cur.sel={c:a,e};render();document.querySelector('[data-a=decide]').click();return}}}})()")
+    check('惜しいときは何個合っているか言う', J(pg, "/[23]/.test(V.cur.msg)&&V.cur.err"), J(pg, "V.cur.msg"))
+    # 前提検定: ヒントなし・まちがいは+10秒・10問で段位
+    J(pg, "for(let n=1;n<=60;n++)P.stars[n]=3;V.view='home';render()"); tap(pg, '[data-a=rank]')
+    check('検定は説明から始まる', J(pg, "V.sheet==='rankintro'")); tap(pg, '[data-a=rankgo]')
+    check('検定はヒントが使えない', J(pg, "document.querySelector('[data-a=hint]').disabled"))
+    J(pg, "(()=>{const p=V.cur.p;V.readyAt=0;if(p.t==='fill'){const cs=p.hand.filter(h=>h[0]==='c').map(h=>h.slice(2));const a=cs.find(x=>x!==p.ans[0]);V.cur.sel={c:a,e:p.ans[1]};render();document.querySelector('[data-a=decide]').click()}else document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+((p.ans+1)%(p.t==='pick'?p.choices.length:4))+'\"]').click()})()")
+    check('検定のまちがいは+10秒で続く', J(pg, "V.cur.pen") == 1 and not J(pg, "V.cur.over"))
+    for i in range(10):
+        J(pg, "(()=>{const p=V.cur.p;V.readyAt=0;sheetAt=0;if(p.t==='fill'){V.cur.sel={c:p.ans[0],e:p.ans[1]};render();document.querySelector('[data-a=decide]').click()}else document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+p.ans+'\"]').click()})()")
+        if i < 9: pg.wait_for_timeout(750)
+    check('10問で段位が出る', J(pg, "V.sheet==='rankres'&&V.cur.result.sec>=10&&P.rankBest>=0"), J(pg, "[V.sheet,V.cur.n]"))
     check('JSエラーなし(アプリ版)', not pg.errs, pg.errs); pg.close()
     # 14. ブラウザ版の制限(#all なし)
     ctx = b.new_context(viewport={'width': 375, 'height': 667}); pg = ctx.new_page(); pg.goto(URL.replace('#all', ''), wait_until='domcontentloaded'); pg.wait_for_timeout(200)
@@ -232,11 +255,19 @@ with sync_playwright() as pw:
     for (w, h) in [(320, 568), (360, 640), (375, 667), (390, 844), (430, 932)]:
         pg = page(w, h); res = J(pg, SCAN); bad = [r for r in res if not r.startswith('minScale')]
         check(f'レイアウト {w}x{h}', not bad, f'{len(bad)}件 ' + ' | '.join(bad[:6])); print('    ', ' '.join(r for r in res if r.startswith('minScale')))
-        for v in ['home', 'list', 'chap', 'cal', 'set']:
+        for v in ['home', 'list', 'chap', 'cal', 'set', 'notes']:
             for lg in ['false', 'true']:
               for L in ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'es', 'pt']:
                 o = J(pg, f"(()=>{{P.lang='{L}';P.large={lg};V.view='{v}';V.month=null;render();const m=document.querySelector('main');return m.scrollHeight>innerHeight+1||[...m.querySelectorAll('button,span,strong')].some(e=>{{const r=e.getBoundingClientRect();return r.right>innerWidth+0.5||r.bottom>innerHeight+0.5}})}})()")
                 if o: check(f'  {v} {L} {"大" if lg=="true" else "標準"} {w}x{h}', False)
+                if v == 'notes' and J(pg, "(()=>{const l=[...document.querySelectorAll('.notes li')].pop(),c=document.querySelector('.calhead');return l.getBoundingClientRect().bottom>c.getBoundingClientRect().top+1})()"): check(f'  ノートとページ送りが重なる {L} {w}x{h}', False)
+        # 新しいシート(検定・章クリア・ヒント0)もはみ出さない
+        J(pg, "window.webkit={messageHandlers:{native:{postMessage:()=>{}}}};V.price='US$2.99';V.hprice='US$0.99'")
+        for L in ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'es', 'pt']:
+            for lg in ['false', 'true']:
+                for sh in ["start('rank',0);V.sheet='rankintro'", "start('rank',9);V.cur.result={sec:245,g:4,best:false};P.rankBest=3;P.rankSec=200;V.cur.pen=2;V.sheet='rankres'", "P.premium=false;P.chAds={3:4};start('stage',90);V.cur.won=true;V.cur.chClear=true;V.cur.newNote=12;V.sheet='win'", "P.premium=false;start('stage',50);V.sheet='nohint'"]:
+                    o = J(pg, f"(()=>{{P.lang='{L}';P.large={lg};{sh};render();const m=document.querySelector('main');return m.scrollHeight>innerHeight+1||[...m.querySelectorAll('button,span,strong,p')].some(e=>{{const r=e.getBoundingClientRect();return r.right>innerWidth+0.5||r.bottom>innerHeight+0.5}})}})()")
+                    if o: check(f'  シート {sh[:30]} {L} {"大" if lg=="true" else "標準"} {w}x{h}', False)
         pg.close()
     b.close()
 print('\n結果:', '全部OK' if not fails else f'{len(fails)}件 失敗'); sys.exit(1 if fails else 0)

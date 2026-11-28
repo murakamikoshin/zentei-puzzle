@@ -1,5 +1,7 @@
 # Claude Code への引き継ぎ（1+1=4 前提パズル）
 
+> 2026-11 改訂: ホーム一新・前提ノート・前提検定（タイムアタック）・ヒント10個（消耗型）・章クリアの演出・BGM の継ぎ目なしループを追加した。**方針と理由は `docs/STRATEGY.md`**。中身を変えるときは先に読むこと。
+
 ゲーム本体（web/）は完成・検査済み。残りは iOS の外枠の仕上げ・ビルド・ストア申請。
 この文書の順に進めれば出せる状態になる。各項目の「完了の条件」を満たしたら次へ。
 
@@ -47,6 +49,8 @@
 
 ## 3. 課金（StoreKit 2、書いてある。確認と設定だけ）
 - App Store Connect で非消耗型を作成: ID `com.koshin.zentei.premium`、表示名（30文字まで）ja「広告なし＋ヒント使い放題」/ en「No Ads + Unlimited Hints」/ zh-Hans「去广告＋无限提示」/ zh-Hant「移除廣告＋無限提示」/ ko「광고 제거 + 힌트 무제한」/ es「Sin anuncios + pistas sin fin」/ pt「Sem anúncios + dicas sem fim」。説明は45文字まで。価格は「日本を基準国にして ¥480」で設定（Tier 方式は廃止済み）。審査用スクショは設定画面の購入ボタン
+- 消耗型も作成: ID `com.koshin.zentei.hints10`、表示名 ja「ヒント10個」/ en「10 Hints」/ zh-Hans「提示10个」/ zh-Hant「提示10個」/ ko「힌트 10개」/ es「10 pistas」/ pt「10 dicas」、¥160。Swift は Web から「足した」(`hintsDone`)が返るまで取引を finish しない（落ちても次の起動で渡し直し、Web は同じ取引IDを二重に足さない）
+- 確認: Sandbox でヒント10個を買う → すぐアプリを落とす → 起動し直してヒントが10個だけ増えている
 - **最初のApp内課金はアプリ本体のバージョンと一緒に審査に出す**（バージョンの画面で「App内課金」に追加してから提出）
 - `.storekit` 設定ファイルを作ってシミュレータ/TestFlight Sandbox で 購入・キャンセル・保留・復元・返金（取り消し）を確認
 - 完了の条件: 購入で即広告が消えヒント∞、再インストール→復元で戻る、Sandbox で返金すると戻る
@@ -55,6 +59,7 @@
 - 進行は localStorage + UserDefaults の控え（`save` メッセージ）。アプリ削除以外では消えないことを確認（端末の空き容量が少ない状態でも）
 - レビュー依頼: Web 側が条件を判定して `review` を送る（20問以上クリア後、章の最後・連続記録3/7/30日・エンドレス自己ベストのいずれかを一発で解いた直後、30日に1回まで）。iOS 16+ は `AppStore.requestReview(in:)`。設定の「このアプリを評価する」は App Store の書き込み画面を開く（`Config.appStoreID` を本物に）
 - 共有・振動・外部リンク（SFSafariViewController）
+- BGM: Web は `bgm.mp3` を XHR で読んで Web Audio で継ぎ目なくループする。Swift で `allowFileAccessFromFileURLs` を有効にしてある（読めなければ audio タグで鳴るが、ループの継ぎ目で一瞬止まる）。TestFlight で、ループの継ぎ目・正解の音で BGM が下がること・広告の間止まることを耳で確認
 - URL を2か所そろえる: `web/app.js` の `CONFIG`（shareUrl = App Store のURL、appStoreUrl、privacyUrl、contactUrl）と Swift の `Config`。直したら build.sh → テスト
 
 ## 5. ストア申請
@@ -75,7 +80,7 @@
   - es: 「1+1=4: Tú pones las reglas」/ 「Lógica: tú creas las reglas」
   - pt: 「1+1=4: Você faz as regras」/ 「Lógica: você cria as regras」
   - 名前はアプリ内の題名（app.js の TXT[*].title）とそろえてある。文字数は App Store Connect で最終確認。キーワード欄は各言語で「脳トレ, 計算, パズル, 論理, 頭の体操」相当
-- スクショ（6.9インチ必須、各言語）: ① 1+1=4 の式とカードを入れる瞬間「この式を正しくする前提を作れ」② 2+2=4 も通る瞬間 ③ 3つの式が同時に正しくなる ④ 今日の1問と連続記録 ⑤ エンドレス。文字は大きく、画面の上に一言
+- スクショ（6.9インチ必須、各言語）: ① 1+1=4 の式とカードを入れる瞬間「この式を正しくする前提を作れ」② 3つの式に丸が入る瞬間「ひらめいたら、ぜんぶ正しくなる」③ 前提検定の結果（段位）「10問で段位がわかる」④ 前提ノート「解いた前提が、あなたのノートに」⑤ 今日の1問と今週の丸。文字は大きく、画面の上に一言。「脳年齢」「脳が若返る」など効能の言葉は使わない（docs/STRATEGY.md §6）
 - 完了の条件: 審査提出
 
 ## 6. 公開後
