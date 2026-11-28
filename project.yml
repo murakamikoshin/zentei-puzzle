@@ -205,8 +205,8 @@ targets:
         product: GoogleUserMessagingPlatform
     settings:
       configs:
-        # いまは両方とも Google のテスト用 ID。AdMob でアプリと広告ユニットを作ったら、Release を本番 ID に替える(提出直前)
-        # TODO(AdMob): 提出直前に Release を下の本番 ID に替える(TestFlight の間に本物の広告を自分で押すと不正クリック扱いになるため)
+        # Debug は Google のテスト用 ID、Release(TestFlight と App Store)は本番 ID(1.0 の提出のときに切り替えた)。
+        # 本番 ID のビルドでは、自分で広告をタップしない(不正クリック扱いになる)
         #   アプリ ID:              ca-app-pub-3863314847163872~4632638209
         #   リワード(zentei_rewarded):        ca-app-pub-3863314847163872/4220081371
         #   インタースティシャル(zentei_interstitial): ca-app-pub-3863314847163872/2906999701
@@ -215,9 +215,9 @@ targets:
           ADMOB_REWARDED_UNIT_ID: ca-app-pub-3940256099942544/1712485313
           ADMOB_INTERSTITIAL_UNIT_ID: ca-app-pub-3940256099942544/4411468910
         Release:
-          ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
-          ADMOB_REWARDED_UNIT_ID: ca-app-pub-3940256099942544/1712485313
-          ADMOB_INTERSTITIAL_UNIT_ID: ca-app-pub-3940256099942544/4411468910
+          ADMOB_APP_ID: ca-app-pub-3863314847163872~4632638209
+          ADMOB_REWARDED_UNIT_ID: ca-app-pub-3863314847163872/4220081371
+          ADMOB_INTERSTITIAL_UNIT_ID: ca-app-pub-3863314847163872/2906999701
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.koshin.zentei
         PRODUCT_NAME: ZenteiPuzzle
