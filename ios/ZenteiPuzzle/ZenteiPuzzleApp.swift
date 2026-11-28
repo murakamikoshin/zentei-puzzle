@@ -12,7 +12,8 @@ import AVFoundation
 //   purchase {id?: 'hints10'} / hintsDone {tx} / restore / review / writeReview / open {what: privacy|contact} / privacyOptions / save {data}
 // ネイティブ → Web: window.onNative({...})
 //   {type:'rewarded', ok:Bool, reason?:'noad'}  ← rewarded には必ず返事をする(返さないとWeb側が20秒待つ)
-//   {type:'premium', on:Bool} / {type:'product', price:String} / {type:'purchaseEnd'} / {type:'restoreNone'}
+//   {type:'premium', on:Bool} / {type:'product', price:String, hintsPrice:String} / {type:'purchaseEnd', pending?:true} / {type:'restoreNone'}
+//   {type:'hints', n:10, tx:String} ヒント10個が買えた(Web は足したら hintsDone {tx} を返す。同じ tx は二重に足さない)
 //   {type:'pause'} 広告を出す直前 / {type:'resume', interstitial?:true} 広告を閉じたあと(全画面広告なら interstitial:true)
 //   rewarded への返事は1回の依頼につき1回だけ / {type:'privacyOptions', on:Bool}
 
@@ -100,7 +101,7 @@ struct GameView: UIViewRepresentable {
         }
 
         private func send(_ js: String) {
-            DispatchQueue.main.async { self.web?.evaluateJavaScript("window.onNative && window.onNative(\(js))", completionHandler: nil) }
+            web?.evaluateJavaScript("window.onNative && window.onNative(\(js))", completionHandler: nil)
         }
         private var root: UIViewController? { web?.window?.rootViewController }
 
@@ -109,17 +110,18 @@ struct GameView: UIViewRepresentable {
             Task {
                 await store.refresh()
                 send("{type:'premium',on:\(store.isPremium)}")
-                if let price = await store.displayPrice() { send("{type:'product',price:\(jsString(price)),hintsPrice:\(jsString(await store.hintsPrice() ?? ""))}") }
+                let price = await store.displayPrice() ?? "", hintsPrice = await store.hintsPrice() ?? ""
+                if !price.isEmpty || !hintsPrice.isEmpty { send("{type:'product',price:\(jsString(price)),hintsPrice:\(jsString(hintsPrice))}") }
                 store.flushHints()   // 前回受け取り損ねたヒント購入を渡す
                 // TODO(AdMob): UMP の privacyOptionsRequirementStatus == .required なら send("{type:'privacyOptions',on:true}")
             }
         }
         // 外部へのリンクはアプリ内で開かず、Safari の画面で開く
-        func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-            if let url = action.request.url, url.scheme == "https" || url.scheme == "http" {
-                decisionHandler(.cancel); openSafari(url); return
+        func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
+            if let url = navigationAction.request.url, url.scheme == "https" || url.scheme == "http" {
+                openSafari(url); return .cancel
             }
-            decisionHandler(.allow)
+            return .allow
         }
         // 何かのはずみでWebの処理が落ちたら読み直す(真っ白のままにしない)
         func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { webView.reload() }
@@ -202,6 +204,7 @@ struct GameView: UIViewRepresentable {
 
             case "hintsDone":
                 // Web がヒントを足し終えた。ここで取引を完了する(足す前に落ちても、次の起動でもう一度渡せる)
+                // Web は先に save(控え)を送ってから hintsDone を送る。メッセージは順番どおり届くので、控えが UserDefaults に入ってから finish になる
                 if let tx = body["tx"] as? String { Task { await store.finishHints(tx) } }
 
             case "restore":
@@ -257,13 +260,12 @@ final class Store {
     /// ヒント10個(消耗型)。Web に渡して「足した」と返事が来るまで finish しない
     var onHints: ((String) -> Void)?
     private var hintsProduct: Product?
-    private var pendingHints: [String: Transaction] = [:]
-    var hasPendingHints: Bool { !pendingHints.isEmpty }
+    private var pendingHints: [String: StoreKit.Transaction] = [:]
 
     init() {
         // 返金・家族共有の取り消し・別の端末での購入・承認待ちだった購入を拾う
         updates = Task { [weak self] in
-            for await update in Transaction.updates {
+            for await update in StoreKit.Transaction.updates {
                 if case .verified(let t) = update, t.productID == Config.hintsProductID { self?.deliver(t); continue }
                 if case .verified(let t) = update { await t.finish() }
                 await self?.refresh()
@@ -274,7 +276,7 @@ final class Store {
 
     func refresh() async {
         var owned = false
-        for await entitlement in Transaction.currentEntitlements {
+        for await entitlement in StoreKit.Transaction.currentEntitlements {
             if case .verified(let t) = entitlement, t.productID == Config.premiumProductID, t.revocationDate == nil { owned = true }
         }
         isPremium = owned
@@ -302,7 +304,7 @@ final class Store {
         } catch { return .failed }
     }
 
-    private func deliver(_ t: Transaction) {
+    private func deliver(_ t: StoreKit.Transaction) {
         guard t.revocationDate == nil else { Task { await t.finish() }; return }
         pendingHints[String(t.id)] = t
         onHints?(String(t.id))
@@ -311,8 +313,9 @@ final class Store {
     /// 起動時: 完了していないヒント購入をもう一度 Web に渡す(Web は同じ取引IDを二重に足さない)
     func flushHints() {
         Task {
-            for await u in Transaction.unfinished { if case .verified(let t) = u, t.productID == Config.hintsProductID { deliver(t) } }
-            for id in pendingHints.keys { onHints?(id) }
+            var sent = Set<String>()
+            for await u in StoreKit.Transaction.unfinished { if case .verified(let t) = u, t.productID == Config.hintsProductID { deliver(t); sent.insert(String(t.id)) } }
+            for id in pendingHints.keys where !sent.contains(id) { onHints?(id) }   // 起動直後(ページの読み込み前)に届いていた分
         }
     }
 

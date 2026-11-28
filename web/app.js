@@ -322,11 +322,11 @@ window.onNative = m => {
   }
   else if (m.type === 'premium') { P.premium = m.on === true; V.buying = false; save(); }
   else if (m.type === 'product') { const s = x => (typeof x === 'string' ? x.replace(/[<>&"'`]/g, '').slice(0, 20) : ''); V.price = s(m.price); V.hprice = s(m.hintsPrice); }
-  else if (m.type === 'hints') { V.buying = false; const tx = String(m.tx || ''); if (Number.isInteger(m.n) && m.n > 0 && m.n <= 100 && tx && !P.txs.includes(tx)) { P.txs.push(tx); P.txs = P.txs.slice(-50); P.hints = Math.min(99999, P.hints + m.n); V.notice = t().hintsAdded(m.n); if (V.sheet === 'nohint') V.sheet = null; save(); } Native.post('hintsDone', { tx }); }   // 受け取ったら iOS に「足した」と返す(そこで取引を完了する)
+  else if (m.type === 'hints') { V.buying = false; const tx = String(m.tx || ''); if (Number.isInteger(m.n) && m.n > 0 && m.n <= 100 && tx && !P.txs.includes(tx)) { P.txs.push(tx); P.txs = P.txs.slice(-50); P.hints = Math.min(99999, P.hints + m.n); V.notice = t().hintsAdded(m.n); if (V.sheet === 'nohint') V.sheet = null; save(); flushSave(); } Native.post('hintsDone', { tx }); }   // 受け取ったら iOS に「足した」と返す(そこで取引を完了する)
   else if (m.type === 'purchaseEnd') { V.buying = false; if (m.pending === true) V.notice = t().pending; }
   else if (m.type === 'restoreNone') { V.buying = false; V.notice = t().restoreNone; }
   else if (m.type === 'privacyOptions') V.privOpt = m.on === true;
-  else if (m.type === 'pause') { V.adOn = true; clearTimeout(waitTimer); clearTimeout(adGuard); adGuard = setTimeout(() => { V.adOn = false; if (pendingReward) { pendingReward = null; V.wait = null; V.notice = t().noAd; } render(); }, 60000); bgmStop(); try { if (AC) AC.suspend(); } catch (e) {} return; }      // 広告が画面をおおっている間
+  else if (m.type === 'pause') { V.adOn = true; clearTimeout(waitTimer); clearTimeout(adGuard); adGuard = setTimeout(() => { V.adOn = false; if (pendingReward) { pendingReward = null; V.wait = null; V.notice = t().noAd; } render(); }, 60000); bgmStop(true); try { if (AC) AC.suspend(); } catch (e) {} return; }      // 広告が画面をおおっている間
   else if (m.type === 'resume') { V.adOn = false; if (m.interstitial === true) { P.ads = Math.min(9999, (P.ads | 0) + 1); { const ch = V.cur && V.cur.mode === 'stage' ? Math.min(10, Math.ceil(V.cur.n / 30)) : 0; if (ch) P.chAds[ch] = Math.min(9999, (P.chAds[ch] | 0) + 1); } if (P.ads === 3 || P.ads === 10) V.promo = true; save(); }
     if (pendingReward) { clearTimeout(waitTimer); waitTimer = setTimeout(() => { if (pendingReward) { pendingReward = null; V.wait = null; V.notice = t().noAd; render(); } }, 5000); }   // 広告が閉じても返事が来なければ5秒で戻す
     clearTimeout(adGuard); try { if (AC) AC.resume(); } catch (e) {} bgmStart(); }
@@ -364,10 +364,10 @@ function bgmStart() {
     BGM.on = true;
   } catch (e) { BGM.on = false; }
 }
-function bgmStop() {
+function bgmStop(now) {
   BGM.on = false;
   try {
-    if (BGM.src) { const ctx = audio(), s = BGM.src, gn = BGM.gain; gn.gain.cancelScheduledValues(ctx.currentTime); gn.gain.setValueAtTime(gn.gain.value, ctx.currentTime); gn.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5); setTimeout(() => { try { s.stop(); } catch (e) {} }, 600); BGM.src = null; }
+    if (BGM.src) { const ctx = audio(), s = BGM.src, gn = BGM.gain; gn.gain.cancelScheduledValues(ctx.currentTime); gn.gain.setValueAtTime(gn.gain.value, ctx.currentTime); if (now) { try { s.stop(); } catch (e) {} } else { gn.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5); setTimeout(() => { try { s.stop(); } catch (e) {} }, 600); } BGM.src = null; }
     if (BGM.el) BGM.el.pause();
   } catch (e) {}
 }
@@ -375,7 +375,7 @@ function bgmStop() {
 function bgmDuck() { try { if (BGM.src && BGM.gain) { const ctx = audio(), g = BGM.gain.gain, n = ctx.currentTime; g.cancelScheduledValues(n); g.setValueAtTime(BGM_VOL, n); g.linearRampToValueAtTime(BGM_VOL * 0.4, n + 0.08); g.setValueAtTime(BGM_VOL * 0.4, n + 0.9); g.linearRampToValueAtTime(BGM_VOL, n + 1.6); } } catch (e) {} }
 document.addEventListener('visibilitychange', () => {
   if (V.cur && V.cur.mode === 'rank' && V.view === 'play' && !V.sheet) rkRun(!document.hidden);
-  try { if (document.hidden) { flushSave(); bgmStop(); if (AC) AC.suspend(); } else { if (AC && !V.adOn) AC.resume(); bgmStart(); } } catch (e) {}
+  try { if (document.hidden) { flushSave(); bgmStop(true); if (AC) AC.suspend(); } else { if (AC && !V.adOn) AC.resume(); bgmStart(); } } catch (e) {}
   if (!document.hidden) { try { endDrag(); } catch (e) {} if (V.view !== 'play') render(); }
 });
 let shownDay = null;
@@ -406,7 +406,7 @@ function start(mode, n) {
     if (P.daily[date] > 0) { const v = P.daily[date]; c.tries = Math.max(0, v % 100 - 1); c.hinted = v >= 100; c.won = true; c.sel = { c: p.ans[0], e: p.ans[1] }; V.sheet = 'win'; }   // 解いた日は結果を見せる
     else if (P.dtry.d === date) { c.tries = P.dtry.t; c.hinted = P.dtry.h; }
   }
-  if (mode === 'daily' && !c.won && !P.premium && P.gift !== date && P.hints < 9) { P.gift = date; P.hints++; save(); c.msg = t().gift; }   // 今日の1問を開いた日にヒントを1つ(9個まで)
+  if (mode === 'daily' && !c.won && !P.premium && !WEB() && P.gift !== date && P.hints < 9) { P.gift = date; P.hints++; save(); c.msg = t().gift; }   // 今日の1問を開いた日にヒントを1つ(9個まで)
   const hs = !c.won && P.hs[hsKey(c)];
   if (hs) { c.lock = hs.lock; c.gone = hs.gone.filter(h => p.t !== 'fill' || (h !== 'c:' + p.ans[0] && h !== 'e:' + p.ans[1])); c.out = hs.out.filter(i => i !== p.ans).slice(0, Math.max(0, (p.choices || p.opts || []).length - 2)); c.hinted = true; if (p.t === 'fill' && hs.lock) c.sel.c = p.ans[0]; if (p.t === 'fill' && hs.e && p.hand.includes('e:' + hs.e)) c.sel.e = hs.e; if (p.t === 'fill') c.gone = c.gone.filter(h => p.hand.includes(h)); }
 }
@@ -485,7 +485,7 @@ function playView() {
   const note = c.won ? '' : [(p.eqs ? p.eqs.some(q => q[2]) : !!p.ops) && c.mode === 'stage' && c.n <= 75 && !c.bad ? T.opsNote : '', long && !coached && !learned && !c.bad ? T.l2r : '', p.t === 'calc' && p.rules.length > 1 ? T.first : '', usesEven && hasZero ? T.zeroEven : ''].filter(Boolean).join('<br>');
   return `<main class="play"><header><button class="back" data-a="home">‹ ${T.home}</button><div class="where">${where}</div><button class="hintb${hintOk(c) ? '' : ' spent'}" data-a="hint"${c.won || c.over || c.mode === 'rank' ? ' disabled' : ''}>${T.hint} ${c.mode === 'rank' ? '—' : P.premium ? '∞' : P.hints}</button></header>` +
     `<p class="ask">${ask}</p><section class="board"><div class="inner">${V.sheet === 'rankintro' ? '<p class="bigq">?</p>' : board + (note ? `<p class="note">${note}</p>` : '')}</div></section>` +
-    (V.sheet ? sheetView() : `<p class="msg${c.bad || c.err ? '' : ' info'}" role="status">${c.msg || '&nbsp;'}</p><section class="answer">${answer}</section>`) + `</main>`;
+    (V.sheet ? sheetView() : `<p class="msg${(c.bad || c.err) && !V.notice ? '' : ' info'}" role="status">${V.notice || c.msg || '&nbsp;'}</p><section class="answer">${answer}</section>`) + `</main>`;
 }
 function answerHtml(p) { return p.t === 'calc' ? `<p class="made num">${eqHtml(p.eq, p.ops)} = ${p.opts[p.ans]}</p>` : `<p class="made">${sentence(p.t === 'fill' ? p.ans : p.choices[p.ans])}</p>`; }
 function sheetView() { const h = sheetHtml(); return V.wait ? h.replace('<div class="sheet', '<div class="waiting sheet') : h; }
@@ -636,7 +636,7 @@ function rankWin() {
   V.sheet = 'rankres'; save(); tone([660, 880, 1320], 0.09); Native.post('cleared', { mode: 'rank', review: false }); render();
 }
 function miss(msg, bad) {
-  if (V.cur.mode === 'rank') { const c = V.cur; c.pen++; c.msg = (V.rk === 'blitz' ? t().penBlitz : t().penNote) + '。' + msg; if (V.rk === 'blitz' && blitzLeft() <= 0) { blitzEnd(); return; } c.bad = bad || null; c.err = true; c.tries++; tone([196], 0.16); Native.post('haptic', { kind: 'error' }); return; }
+  if (V.cur.mode === 'rank') { const c = V.cur; c.pen++; c.msg = (V.rk === 'blitz' ? t().penBlitz : t().penNote) + (/^(ja|zh)/.test(P.lang) ? '。' : '. ') + msg; if (V.rk === 'blitz' && blitzLeft() <= 0) { blitzEnd(); return; } c.bad = bad || null; c.err = true; c.tries++; tone([196], 0.16); Native.post('haptic', { kind: 'error' }); return; }
   const c = V.cur; c.tries++; c.msg = msg; c.bad = bad || null; c.err = true;
   if (c.mode === 'stage' && !P.stars[c.n]) P.tries[c.n] = Math.min(99, c.tries);
   if (c.mode === 'daily') P.dtry = { d: c.date, t: Math.min(99, c.tries), h: c.hinted };

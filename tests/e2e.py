@@ -30,7 +30,8 @@ for(const L of Object.keys(TXT))for(const lg of [false,true]){P.lang=L;P.large=l
  out.push('minScale '+L+(lg?'L':'')+' '+minS.toFixed(2));
 }P.large=false;P.lang='ja';return out})()"""
 with sync_playwright() as pw:
-    b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    CHROME = next((c for c in ['/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'] if pathlib.Path(c).exists()), None)   # Linux / Mac
+    b = pw.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
     def page(w=375, h=667, **kw):
         ctx = b.new_context(viewport={'width': w, 'height': h}, locale=kw.get('locale', 'ja-JP'), has_touch=True, offline=kw.get('offline', False), reduced_motion='reduce')
         pg = ctx.new_page(); pg.errs = []; pg.reqs = []
@@ -214,6 +215,10 @@ with sync_playwright() as pw:
     check('解いた前提がノートに入る', J(pg, "P.notes.length>0&&!!document.querySelector('.newnote')"))
     hb = J(pg, "P.hints"); J(pg, "window.onNative({type:'hints',n:10,tx:'t1'});window.onNative({type:'hints',n:10,tx:'t1'})")
     check('ヒント10個は同じ取引で1回だけ足す', J(pg, "P.hints") == hb + 10 and 'hintsDone' in sent())
+    J(pg, "window.__sent=[];window.onNative({type:'hints',n:10,tx:'t0'})"); st = sent(); J(pg, "P.hints-=10;save()")
+    check('控え(save)を送ってから hintsDone を返す', st[:2] == ['save', 'hintsDone'], st)
+    J(pg, "P.hints=0;start('stage',50);V.readyAt=0;V.sheet='nohint';render();window.onNative({type:'hints',n:10,tx:'t2'})")
+    check('買ったヒントの数がシートを閉じたあとも見える', J(pg, "V.sheet===null&&document.querySelector('.msg').textContent.includes('10')"))
     J(pg, "P.gift='';P.hints=2;P.daily={};start('daily',0);render()")
     check('今日の1問を開くとヒントを1つ贈る', J(pg, "P.hints") == 3 and J(pg, "P.gift===today()"))
     J(pg, "start('daily',0);render()"); check('ヒントの贈り物は1日1回', J(pg, "P.hints") == 3)
@@ -225,6 +230,7 @@ with sync_playwright() as pw:
     check('検定はヒントが使えない', J(pg, "document.querySelector('[data-a=hint]').disabled"))
     J(pg, "(()=>{const p=V.cur.p;V.readyAt=0;if(p.t==='fill'){const cs=p.hand.filter(h=>h[0]==='c').map(h=>h.slice(2));const a=cs.find(x=>x!==p.ans[0]);V.cur.sel={c:a,e:p.ans[1]};render();document.querySelector('[data-a=decide]').click()}else document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+((p.ans+1)%(p.t==='pick'?p.choices.length:4))+'\"]').click()})()")
     check('検定のまちがいは+10秒で続く', J(pg, "V.cur.pen") == 1 and not J(pg, "V.cur.over"))
+    check('検定のまちがいの文に日本語の句点が混ざらない(英語)', '。' not in J(pg, "(()=>{const l=P.lang;P.lang='en';const c=V.cur,m=c.msg,p=c.pen;miss('x',null);const r=c.msg;c.msg=m;c.pen=p;c.tries--;P.lang=l;return r})()"))
     for i in range(10):
         J(pg, "(()=>{const p=V.cur.p;V.readyAt=0;sheetAt=0;if(p.t==='fill'){V.cur.sel={c:p.ans[0],e:p.ans[1]};render();document.querySelector('[data-a=decide]').click()}else document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+p.ans+'\"]').click()})()")
         if i < 9: pg.wait_for_timeout(750)
@@ -243,6 +249,7 @@ with sync_playwright() as pw:
     check('ブラウザ版は61問目でアプリへ案内', J(pg, 'V.sheet') == 'getapp')
     J(pg, "P.hints=0;start('stage',30);render()"); tap(pg, '[data-a=hint]'); check('ブラウザ版はヒント補充なし', J(pg, 'V.sheet') == 'nohint' and J(pg, "!document.querySelector('[data-a=gethint]')"))
     J(pg, "V.cur.mode='endless';V.cur.over=true;V.sheet='over';render()"); check('ブラウザ版は続行なし', J(pg, "!document.querySelector('[data-a=continue]')"))
+    J(pg, "P.hints=0;P.gift='';start('daily',0);render()"); check('ブラウザ版は毎日のヒントを贈らない', J(pg, "P.hints") == 0)
     pg.close()
     # 言語: 端末の言語で切り替わる / 全言語で全キーが文字列を返す
     for loc, want in [('ja-JP', 'ja'), ('en-US', 'en'), ('zh-CN', 'zh-Hans'), ('zh-TW', 'zh-Hant'), ('zh-HK', 'zh-Hant'), ('zh-Hans-HK', 'zh-Hans'), ('zh-Hant-TW', 'zh-Hant'), ('ko-KR', 'ko'), ('es-MX', 'es'), ('pt-BR', 'pt'), ('th-TH', 'en')]:
