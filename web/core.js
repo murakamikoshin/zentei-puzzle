@@ -1,41 +1,53 @@
 // ---- 前提パズル コア: 計算エンジンと問題生成 (ブラウザ / Node 共通) ----
 const sum = w => w.reduce((a, b) => a + b, 0);
+// 演算子: 足し算・かけ算・ひき算(ひき算は答えがマイナスにならない式だけ)
+const OPS = { '+': (a, b) => a + b, '×': (a, b) => a * b, '−': (a, b) => a - b };
+const opsOf = (o, n) => Array.from({ length: n }, (_, i) => (o && o[i]) || '+');
+// ふつうに計算した答え(左から順に)
+const plainOf = (w, o) => { let v = w[0]; for (let i = 1; i < w.length; i++) v = OPS[(o && o[i - 1]) || '+'](v, w[i]); return v; };
+// 条件 c(w, o) / 効果 e(w, o)。w は数、o はその間の演算子。効果は「ふつうの答え」をもとに変える
 const WORDS = {
   '4': { c: w => w[0] === 4 || w[1] === 4, e: () => 4 },
   '0': { c: w => w[0] === 0 || w[1] === 0, e: () => 0 },
   same: { c: w => w[0] === w[1], e: w => w[0] },
-  even: { c: w => w[0] % 2 === 0 && w[1] % 2 === 0, e: w => { const s = sum(w); return s % 2 ? s + 1 : s; } },
-  odd: { c: w => w[0] % 2 === 1 && w[1] % 2 === 1, e: w => { const s = sum(w); return s % 2 ? s : s + 1; } },
+  even: { c: w => w[0] % 2 === 0 && w[1] % 2 === 0, e: (w, o) => { const s = plainOf(w, o); return Math.abs(s % 2) === 1 ? s + 1 : s; } },
+  odd: { c: w => w[0] % 2 === 1 && w[1] % 2 === 1, e: (w, o) => { const s = plainOf(w, o); return Math.abs(s % 2) === 1 ? s : s + 1; } },
   big: { c: w => w[0] > w[1], e: w => Math.max(...w) },
-  dbl: { c: w => w[0] !== w[1] && (w[0] === 2 * w[1] || w[1] === 2 * w[0]), e: w => sum(w) * 2 },
+  dbl: { c: w => w[0] !== w[1] && (w[0] === 2 * w[1] || w[1] === 2 * w[0]), e: (w, o) => plainOf(w, o) * 2 },
   near: { c: w => Math.abs(w[0] - w[1]) === 1 },
   sum10: { c: w => w[0] + w[1] === 10 },
   same3: { n: 3, c: w => w[0] === w[1] && w[1] === w[2] },
   any: { c: () => true },
+  add: { c: (w, o) => o[0] === '+' },
+  times: { c: (w, o) => o[0] === '×' },
+  minus: { c: (w, o) => o[0] === '−' },
   mul: { e: w => w.reduce((a, b) => a * b, 1) },
   x5: { e: w => w[0] * 5 },
-  plus1: { e: w => sum(w) + 1 },
+  plus1: { e: (w, o) => plainOf(w, o) + 1 },
   ten: { e: () => 10 },
   right: { e: w => w[w.length - 1] },
 };
 
-// 左から2つずつ計算する。先頭の2つ(「同じ数字3つ」は3つ)が条件に当てはまれば効果、なければ普通に足す。
-// 途中の答えにも前提をもう一度当てはめる。前提が2個あるときは上が優先。
-function calc(nums, rules) {
-  let a = nums.slice(); const fired = [], steps = [];
+// 左から2つずつ計算する。先頭の2つ(「同じ数字3つ」は3つ)が条件に当てはまれば効果、なければふつうに計算。
+// 途中の答えにも前提をもう一度当てはめる。前提が2個あるときは上が優先。ops は数の間の演算子('+×' など。省略は全部 +)
+function calc(nums, rules, ops) {
+  let a = nums.slice(), o = opsOf(ops, nums.length - 1); const fired = [], steps = [];
   while (a.length > 1) {
     let done = false;
     for (let i = 0; i < rules.length && !done; i++) {
       const c = WORDS[rules[i][0]], n = c.n || 2;
-      if (a.length >= n && c.c(a.slice(0, n))) {
-        a = [WORDS[rules[i][1]].e(a.slice(0, n))].concat(a.slice(n)); fired.push(i); steps.push({ a: a.slice(), by: i }); done = true;
+      if (a.length >= n && c.c(a.slice(0, n), o.slice(0, n - 1))) {
+        a = [WORDS[rules[i][1]].e(a.slice(0, n), o.slice(0, n - 1))].concat(a.slice(n)); o = o.slice(n - 1); fired.push(i); steps.push({ a: a.slice(), o: o.slice(), by: i }); done = true;
       }
     }
-    if (!done) { a = [a[0] + a[1]].concat(a.slice(2)); fired.push(-1); steps.push({ a: a.slice(), by: -1 }); }
+    if (!done) { a = [OPS[o[0]](a[0], a[1])].concat(a.slice(2)); o = o.slice(1); fired.push(-1); steps.push({ a: a.slice(), o: o.slice(), by: -1 }); }
     if (a[0] > 999) return { v: Infinity, fired, steps };
+    if (a[0] < 0) return { v: NaN, fired, steps };                                            // マイナスは出さない
   }
   return { v: a[0], fired, steps };
 }
+// 式の文字列(表示・重複の判定用)
+const eqStr = (nums, ops) => nums.map((x, i) => (i ? opsOf(ops, nums.length - 1)[i - 1] : '') + x).join('');
 
 function rngFrom(str) {
   let h = 1779033703 ^ str.length;
@@ -51,11 +63,14 @@ const shuffle = (r, a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--
 const NOOP = {};
 function badRule(c, e) {
   const k = c + '>' + e; if (k in NOOP) return NOOP[k];
-  let bad = ((c === 'same' || c === 'same3' || c === 'big') && e === 'big') || (c === 'same3' && (e === 'right' || e === 'same')) || (c === 'same' && e === 'right');
+  let bad = (c === 'times' && e === 'mul') || ((c === 'same' || c === 'same3' || c === 'big') && e === 'big') || (c === 'same3' && (e === 'right' || e === 'same')) || (c === 'same' && e === 'right');
   if (!bad) {
     const n = WORDS[c].n || 2; let changes = false;
-    const rec = w => { if (changes) return; if (w.length === n) { if (WORDS[c].c(w) && WORDS[e].e(w) !== sum(w)) changes = true; return; } for (let d = 0; d < 10; d++) rec(w.concat([d])); };
-    rec([]); bad = !changes;
+    for (const o of n === 3 ? ['++', '××'] : ['+', '×', '−']) {
+      const rec = w => { if (changes) return; if (w.length === n) { if (WORDS[c].c(w, o) && WORDS[e].e(w, o) !== plainOf(w, o)) changes = true; return; } for (let d = 0; d < 10; d++) rec(w.concat([d])); };
+      rec([]);
+    }
+    bad = !changes;
   }
   return (NOOP[k] = bad);
 }
@@ -65,37 +80,44 @@ const lenCap = conds => conds.some(c => c === '4' || c === '0') ? 2 : 3;
 const C1 = ['same', 'any', 'even', 'odd'], E1 = ['4', '0', 'dbl', 'same', 'plus1'];
 const C2 = C1.concat(['big', '4']), E2 = E1.concat(['mul', 'big']);
 const C3 = C2.concat(['dbl']), E3 = E2.concat(['x5', 'even', 'odd']);
-const C4 = C3.concat(['0']), C5 = C4.concat(['same3']), C6 = C5.concat(['near']), C8 = C6.concat(['sum10']);
+const C4 = C3.concat(['0', 'times']), C5 = C4.concat(['same3', 'add']), C6 = C5.concat(['near', 'minus']), C8 = C6.concat(['sum10']);
 const E7 = E3.concat(['ten']), E9 = E7.concat(['right']);
 // types: 章の中での型の並び。hand: 手札の枚数。tricky: 式1本では決まらない問題だけにする。nozero: 0を出さない。
 const CH = [null,
   { types: ['fill'], len: [2, 2], eqs: 2, hand: 4, conds: C1, effs: E1, nozero: true },
   { types: ['fill'], len: [2, 2], eqs: 3, hand: 4, conds: C2, effs: E2, nozero: true, tricky: true },
-  { types: ['fill'], len: [2, 2], eqs: 3, hand: 5, conds: C3, effs: E3, nozero: true, tricky: true },
-  { types: ['calc', 'fill', 'fill'], len: [2, 2], eqs: 3, hand: 5, nch: 4, conds: C4, effs: E3, tricky: true, nrules: 1, clen: 2 },
-  { types: ['calc', 'fill'], len: [2, 3], eqs: 3, hand: 5, nch: 4, conds: C5, effs: E3, tricky: true, nrules: 1, clen: 3 },
-  { types: ['fill', 'calc'], len: [2, 3], eqs: 3, hand: 6, nch: 4, conds: C6, effs: E3, tricky: true, nrules: 2, clen: 3 },
-  { types: ['fill', 'fill', 'calc'], len: [2, 3], eqs: 3, hand: 6, nch: 4, conds: C6, effs: E7, tricky: true, nrules: 2, clen: 3 },
-  { types: ['pick', 'fill', 'calc'], len: [2, 3], eqs: 3, hand: 6, nch: 4, conds: C8, effs: E7, tricky: true, nrules: 2, clen: 3 },
-  { types: ['fill', 'pick', 'calc'], len: [3, 3], eqs: 4, inter: true, hand: 6, nch: 4, conds: C8, effs: E9, tricky: true, nrules: 2, clen: 3 },
-  { types: ['fill', 'pick', 'fill', 'calc'], len: [3, 3], eqs: 4, inter: true, hand: 6, nch: 4, conds: C8, effs: E9, tricky: true, nrules: 2, clen: 4 },
+  { types: ['fill'], len: [2, 2], eqs: 3, hand: 5, conds: C3, effs: E3, nozero: true, tricky: true, ops: '+×' },
+  { types: ['calc', 'fill', 'fill'], len: [2, 2], eqs: 3, hand: 5, nch: 4, conds: C4, effs: E3, tricky: true, nrules: 1, clen: 2, ops: '+×' },
+  { types: ['calc', 'fill'], len: [2, 3], eqs: 3, hand: 5, nch: 4, conds: C5, effs: E3, tricky: true, nrules: 1, clen: 3, ops: '+×−' },
+  { types: ['fill', 'calc'], len: [2, 3], eqs: 3, hand: 6, nch: 4, conds: C6, effs: E3, tricky: true, nrules: 2, clen: 3, ops: '+×−' },
+  { types: ['fill', 'fill', 'calc'], len: [2, 3], eqs: 3, hand: 6, nch: 4, conds: C6, effs: E7, tricky: true, nrules: 2, clen: 3, ops: '+×−' },
+  { types: ['pick', 'fill', 'calc'], len: [2, 3], eqs: 3, hand: 6, nch: 4, conds: C8, effs: E7, tricky: true, nrules: 2, clen: 3, ops: '+×−' },
+  { types: ['fill', 'pick', 'calc'], len: [3, 3], eqs: 4, inter: true, hand: 6, nch: 4, conds: C8, effs: E9, tricky: true, nrules: 2, clen: 3, ops: '+×' },
+  { types: ['fill', 'pick', 'fill', 'calc'], len: [3, 3], eqs: 4, inter: true, hand: 6, nch: 4, conds: C8, effs: E9, tricky: true, nrules: 2, clen: 4, ops: '+×' },
 ];
-const DAILY = { types: ['fill'], len: [2, 2], eqs: 3, hand: 5, conds: C3.concat(['near']), effs: E7, nozero: true, tricky: true };
+const DAILY = { types: ['fill'], len: [2, 2], eqs: 3, hand: 5, conds: C3.concat(['near', 'times']), effs: E7, nozero: true, tricky: true, ops: '+×' };
 
 // 正解の前提 R が効く式(aff)と、効かない式(pla)を集める
 function makeEqs(r, R, cfg, k, cap) {
-  const n = WORDS[R[0]].n || 2, aff = [], pla = [], seen = new Set();
+  const n = WORDS[R[0]].n || 2, aff = [], pla = [], seen = new Set(), OP = cfg.ops || '+';
   const lo = Math.min(cfg.len[0], cap), hi = Math.min(cfg.len[1], cap), d0 = cfg.nozero ? 1 : 0;
   const np = R[0] === 'any' ? 0 : k >= 4 ? 1 + ri(r, 2) : k >= 3 ? 1 : 0, na = k - np;
-  for (let t = 0; t < 1500 && (aff.length < na + 2 || pla.length < np + 1); t++) {
+  for (let t = 0; t < 2000 && (aff.length < na + 2 || pla.length < np + 1); t++) {
+    if (t === 400 && aff.length === 0) return null;                                           // 効く式が見つからない前提は早めにあきらめる
     let len = lo + ri(r, hi - lo + 1); if (len < n) len = n;
     const e = Array.from({ length: len }, () => d0 + ri(r, 10 - d0));
-    const key = len === 2 ? e.slice().sort().join('+') : e.join('+');
-    if (seen.has(key) || sum(e) === 0) continue;
-    const res = calc(e, [R]); if (!(res.v <= 99)) continue;
-    const hit = res.fired.some(f => f >= 0);
-    if (hit && res.v !== sum(e)) { if (aff.length < na + 2) { aff.push([e, res.v]); seen.add(key); } }
-    else if (!hit && pla.length < np + 1) { pla.push([e, res.v]); seen.add(key); }
+    // 演算子: ひき算は2つの式で、左が大きいときだけ。かけ算は数を小さめに
+    let o = Array.from({ length: len - 1 }, () => pick(r, OP.split(''))).filter((x, i, a) => true);
+    if (o.includes('−') && (len > 2 || e[0] < e[1])) o = o.map(x => (x === '−' ? '+' : x));
+    if (n === 3) o = o.map(() => o[0] === '×' ? '×' : '+');                                     // 3つならぶ条件は同じ演算子どうし
+    const os = o.join('') === '+'.repeat(len - 1) ? '' : o.join('');
+    const key = (len === 2 && o[0] !== '−') ? [e.slice().sort().join(','), o[0]].join(o[0]) : eqStr(e, os);
+    const plain = calc(e, [], os).v;
+    if (seen.has(key) || plain === 0 || !(plain >= 0)) continue;
+    const res = calc(e, [R], os); if (!(res.v <= 99 && res.v >= 0)) continue;
+    const hit = res.fired.some(f => f >= 0), q = os ? [e, res.v, os] : [e, res.v];
+    if (hit && res.v !== plain) { if (aff.length < na + 2) { aff.push(q); seen.add(key); } }
+    else if (!hit && pla.length < np + 1) { pla.push(q); seen.add(key); }
   }
   if (aff.length < na || pla.length < np) return null;
   const eqs = aff.slice(0, na).concat(pla.slice(0, np));
@@ -103,10 +125,10 @@ function makeEqs(r, R, cfg, k, cap) {
   return [eqs[0]].concat(shuffle(r, eqs.slice(1)));
 }
 // 先頭の組だけに前提を使い、あとは普通に足すと合わない式 = 途中の答えを読まないと解けない式
-const interEq = (e, v, R) => { if (e.length < 3) return false; const w = WORDS[R[0]], n0 = w.n || 2, a = e.slice(0, n0); return (w.c(a) ? WORDS[R[1]].e(a) : sum(a)) + sum(e.slice(n0)) !== v; };
-const passes = (eqs, rules) => eqs.every(([e, v]) => calc(e, rules).v === v);
-const passCount = (eqs, rules) => eqs.filter(([e, v]) => calc(e, rules).v === v).length;
-const firesOn = (c, eqs) => eqs.some(([e]) => calc(e, [[c, 'ten']]).fired.some(f => f >= 0));
+const interEq = (e, v, R, os) => { if (e.length < 3) return false; const w = WORDS[R[0]], n0 = w.n || 2, a = e.slice(0, n0), o = opsOf(os, e.length - 1); const first = w.c(a, o.slice(0, n0 - 1)) ? WORDS[R[1]].e(a, o.slice(0, n0 - 1)) : plainOf(a, o); return plainOf([first].concat(e.slice(n0)), o.slice(n0 - 1)) !== v; };
+const passes = (eqs, rules) => eqs.every(([e, v, o]) => calc(e, rules, o).v === v);
+const passCount = (eqs, rules) => eqs.filter(([e, v, o]) => calc(e, rules, o).v === v).length;
+const firesOn = (c, eqs) => eqs.some(([e, , o]) => calc(e, [[c, 'ten']], o).fired.some(f => f >= 0));
 const placements = hand => { const out = []; for (const c of hand) for (const e of hand) if (c[0] === 'c' && e[0] === 'e') out.push([c.slice(2), e.slice(2)]); return out; };
 
 // カードを入れる型。手札は 'c:same'(条件) / 'e:4'(効果)。
@@ -122,8 +144,8 @@ function genFill(r, cfg) {
     const eqs = makeEqs(r, R, cfg, cfg.eqs, lenCap(cs)); if (!eqs) continue;
     const maxLen = Math.max(...eqs.map(q => q[0].length));
     if (cs.some(c => (WORDS[c].n || 2) > maxLen || !firesOn(c, eqs))) continue;
-    if (cfg.inter && t < 3000 && !eqs.some(([e, v]) => interEq(e, v, R))) continue;
-    if (cfg.varied && new Set(eqs.filter(([e]) => calc(e, [R]).fired.some(f => f >= 0)).map(q => q[1])).size < 2) continue;   // 効く式の答えが全部同じ数だと簡単すぎる             // 一度も当てはまらない条件カードは出さない
+    if (cfg.inter && t < 3000 && !eqs.some(([e, v, o]) => interEq(e, v, R, o))) continue;
+    if (cfg.varied && new Set(eqs.filter(([e, , o]) => calc(e, [R], o).fired.some(f => f >= 0)).map(q => q[1])).size < 2) continue;   // 効く式の答えが全部同じ数だと簡単すぎる             // 一度も当てはまらない条件カードは出さない
     const pl = []; for (const c of cs) for (const e of es) pl.push([c, e]);
     if (pl.filter(p => passes(eqs, [p])).length !== 1) continue;
     if (cfg.tricky) {
@@ -147,7 +169,7 @@ function genPick(r, cfg) {
       if (maxLen > 2 && (c === '4' || c === '0')) continue;
       if (!firesOn(c, eqs)) continue;
       const pc = passCount(eqs, [[c, e]]); if (pc === eqs.length) continue;
-      const first = calc(eqs[0][0], [[c, e]]).v === eqs[0][1] ? 3 : 0;
+      const first = calc(eqs[0][0], [[c, e]], eqs[0][2]).v === eqs[0][1] ? 3 : 0;
       ds.push({ rule: [c, e], score: pc * 2 + first + r() });
     }
     if (ds.length < cfg.nch - 1) continue;
@@ -160,23 +182,28 @@ function genPick(r, cfg) {
 }
 // 前提が与えられて、答えを選ぶ型
 function genCalc(r, cfg) {
-  const len = cfg.clen || 2;
+  const len = cfg.clen || 2, OP = (cfg.ops || '+').split('');
   const conds = cfg.conds.filter(c => (len === 2 || (c !== '4' && c !== '0')) && (c !== 'same3' || len === 3));
   for (let t = 0; t < 4000; t++) {
     const rules = [[pick(r, conds), pick(r, cfg.effs)]];
     if (cfg.nrules === 2 && len > 2) { rules.push([pick(r, conds), pick(r, cfg.effs)]); if (rules[1][0] === rules[0][0] || rules[1][1] === rules[0][1] || rules[0][0] === 'any') continue; }
     if (rules.some(x => badRule(x[0], x[1]))) continue;
     if (rules[0][0] === 'any' && ['4', '0', 'ten', 'same', 'right', 'big'].includes(rules[0][1])) continue;
-    const e = Array.from({ length: len }, () => ri(r, 10)), res = calc(e, rules);
-    if (!(res.v <= 99) || res.v === sum(e)) continue;
+    const e = Array.from({ length: len }, () => ri(r, 10));
+    let o = Array.from({ length: len - 1 }, () => pick(r, OP)); if (o.includes('−') && (len > 2 || e[0] < e[1])) o = o.map(x => (x === '−' ? '+' : x));
+    if (rules.some(x => x[0] === 'same3')) o = o.map(() => '+');
+    const os = o.join('') === '+'.repeat(len - 1) ? '' : o.join(''), plain = calc(e, [], os).v, res = calc(e, rules, os);
+    if (!(res.v <= 99 && res.v >= 0) || !(plain >= 0) || res.v === plain) continue;
     if (new Set(res.fired.filter(f => f >= 0)).size < rules.length) continue;               // 前提は全部どこかで使われる
-    const alt = rules.flatMap((x, i) => (CONFUSE[x[1]] || []).filter(y => !badRule(x[0], y)).map(y => calc(e, rules.map((z, j) => j === i ? [z[0], y] : z)).v));
-    const cand = [sum(e), calc(e, [rules[0]]).v, rules[1] ? calc(e, [rules[1]]).v : NaN, calc(e.slice(0, 2), rules).v + sum(e.slice(2))].concat(shuffle(r, alt), [res.v + 1, res.v - 1, res.v + 2, sum(e) + 1, res.v + 10]);
+    const alt = rules.flatMap((x, i) => (CONFUSE[x[1]] || []).filter(y => !badRule(x[0], y)).map(y => calc(e, rules.map((z, j) => j === i ? [z[0], y] : z), os).v));
+    const once = (() => { const s0 = calc(e.slice(0, 2), rules, o[0]).v; return len > 2 ? calc([s0].concat(e.slice(2)), [], o.slice(1).join('')).v : NaN; })();   // 先頭だけ前提を使った答え
+    const cand = [plain, calc(e, [rules[0]], os).v, rules[1] ? calc(e, [rules[1]], os).v : NaN, once].concat(shuffle(r, alt), [res.v + 1, res.v - 1, res.v + 2, plain + 1, res.v + 10]);
     const opts = [res.v];
     for (const c of cand) if (c >= 0 && c <= 99 && !opts.includes(c) && opts.length < 4) opts.push(c);
     if (opts.length < 4) continue;
-    const o = shuffle(r, opts);
-    return { t: 'calc', rules, eq: e, opts: o, ans: o.indexOf(res.v) };
+    const q = shuffle(r, opts), p = { t: 'calc', rules, eq: e, opts: q, ans: q.indexOf(res.v) };
+    if (os) p.ops = os;
+    return p;
   }
   return null;
 }
@@ -186,14 +213,14 @@ const CONFUSE = { dbl: ['mul', 'plus1'], mul: ['dbl', 'x5'], plus1: ['even', 'od
 const GEN = { pick: genPick, calc: genCalc, fill: genFill };
 const genOne = (r, cfg, type) => GEN[type](r, cfg) || genFill(r, Object.assign({}, cfg, { tricky: false })) || genFill(r, CH[2]);
 function hardness(p) {
-  if (p.t === 'calc') { const res = calc(p.eq, p.rules); return res.fired.filter(f => f >= 0).length * 2 + p.rules.length * 3 + p.eq.length; }
+  if (p.t === 'calc') { const res = calc(p.eq, p.rules, p.ops); return res.fired.filter(f => f >= 0).length * 2 + p.rules.length * 3 + p.eq.length; }
   const rules = p.t === 'fill' ? placements(p.hand) : p.choices, R = p.t === 'fill' ? p.ans : p.choices[p.ans];
-  return rules.filter(x => passes([p.eqs[0]], [x])).length * 2 + p.eqs.filter(([e, v]) => interEq(e, v, R)).length * 3 + rules.length * 0.3;
+  return rules.filter(x => passes([p.eqs[0]], [x])).length * 2 + p.eqs.filter(([e, v, o]) => interEq(e, v, R, o)).length * 3 + rules.length * 0.3 + p.eqs.filter(q => q[2]).length * 0.5;
 }
 // 前提の「意味」: 0〜12の2数(と同じ数3つ)に使ったときの結果の並び。言い方が違っても結果が同じなら同じ前提
 const semRules = p => p.t === 'pick' ? [p.choices[p.ans]] : p.t === 'fill' ? [p.ans] : p.rules;
-const semKey = p => { const R = semRules(p), out = []; for (let a = 0; a <= 12; a++) { for (let b = 0; b <= 12; b++) out.push(calc([a, b], R).v); out.push(calc([a, a, a], R).v); } return out.join(','); };
-const eqKey = p => (p.eqs ? p.eqs.map(q => q[0].join('+')) : [p.eq.join('+')]).join('|');
+const semKey = p => { const R = semRules(p), out = []; for (let a = 0; a <= 12; a++) { for (let b = 0; b <= 12; b++) for (const o of ['', '×', '−']) out.push(calc([a, b], R, o).v); out.push(calc([a, a, a], R).v); } return out.join(','); };
+const eqKey = p => (p.eqs ? p.eqs.map(q => eqStr(q[0], q[2])) : [eqStr(p.eq, p.ops)]).join('|');
 const eqOverlap = (a, b) => { const A = eqKey(a).split('|'); return eqKey(b).split('|').some(x => A.includes(x)); };
 const answerKey = p => p.t === 'pick' ? p.choices[p.ans].join('>') : p.t === 'fill' ? p.ans.join('>') : p.rules.map(x => x.join('>')).join('|');
 
@@ -210,7 +237,7 @@ const FIXED = {
 const chapterCache = {};
 // 飽きさせないための偏り止め。章の中と、前の章までの全体で数える
 const ruleList = p => (p.t === 'fill' ? [p.ans] : p.t === 'pick' ? [p.choices[p.ans]] : p.rules);
-const eqList = p => (p.eqs ? p.eqs.map(q => q[0].join('+')) : [p.eq.join('+')]);
+const eqList = p => (p.eqs ? p.eqs.map(q => eqStr(q[0], q[2])) : [eqStr(p.eq, p.ops)]);
 const usedEqMemo = {};
 function usedEqs(ch) {                                                                        // 前の章までに出た式の回数
   if (usedEqMemo[ch]) return usedEqMemo[ch];
@@ -230,7 +257,7 @@ function boring(p, out, ch) {
   const fours = q => (q.eqs ? q.eqs.filter(e => e[1] === 4).length : 0);
   if (fours(p) && all.reduce((s, q) => s + fours(q), 0) + fours(p) > 6) return true;
   // 同じ式は全体で2回まで(同じ数字どうしの式は数が限られるので3回まで)。章の中では1回
-  for (const e of eqList(p)) { const n = e.split('+'), dbl = n.every(x => x === n[0]); if ((used[e] || 0) >= (dbl ? 3 : 2)) return true; if (out.some(q => eqList(q).includes(e))) return true; }
+  for (const e of eqList(p)) { const n = e.split(/[+×−]/), dbl = n.every(x => x === n[0]); if ((used[e] || 0) >= (dbl ? 3 : 2)) return true; if (out.some(q => eqList(q).includes(e))) return true; }
   return false;
 }
 function chapter(ch) {
@@ -320,4 +347,4 @@ function endless(k, cap = 10, avoid = []) {
   return p;
 }
 
-if (typeof module !== 'undefined') module.exports = { WORDS, calc, passes, placements, stage, daily, endless, CH, sum, badRule, interEq, hardness, answerKey, FIXED, semKey, eqOverlap };
+if (typeof module !== 'undefined') module.exports = { WORDS, calc, passes, placements, stage, daily, endless, CH, sum, badRule, interEq, hardness, answerKey, FIXED, semKey, eqOverlap, eqStr, plainOf, OPS };

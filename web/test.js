@@ -12,19 +12,19 @@ function check(p, id, count) {
     if (count) { st.fillN++; st.combos[pl.length] = (st.combos[pl.length] || 0) + 1;
       if (p.eqs.some(q => pl.filter(x => passes([q], [x])).length === 1)) st.oneEq++;
       if (pl.filter(x => passes([p.eqs[0]], [x])).length === 1) st.firstEq++; }
-    for (const x of pl) for (const [e] of p.eqs) if (!Number.isFinite(calc(e, [x]).v)) st.nan++;
+    for (const x of pl) for (const [e, , o] of p.eqs) if (!Number.isFinite(calc(e, [x], o).v)) st.nan++;
   } else if (p.t === 'pick') {
     const ok = p.choices.map(c => passes(p.eqs, [c])); if (ok.filter(Boolean).length !== 1 || !ok[p.ans]) fail('pick unique', id);
     if (p.choices.some(c => badRule(c[0], c[1]))) fail('pick noop', id);
   } else {
-    const res = calc(p.eq, p.rules); if (p.opts[p.ans] !== res.v || new Set(p.opts).size !== 4 || res.v === sum(p.eq)) fail('calc', id);
+    const res = calc(p.eq, p.rules, p.ops); if (p.opts[p.ans] !== res.v || new Set(p.opts).size !== 4 || res.v === calc(p.eq, [], p.ops).v) fail('calc', id);
     if (p.rules.some(x => badRule(x[0], x[1]))) fail('calc noop', id);
     if (new Set(res.fired.filter(f => f >= 0)).size < p.rules.length) fail('calc unused rule', id);
   }
   const eqs = p.eqs || [[p.eq]], conds = p.t === 'fill' ? p.hand.filter(h => h[0] === 'c').map(h => h.slice(2)) : p.t === 'pick' ? p.choices.map(c => c[0]) : p.rules.map(x => x[0]);
   if (conds.some(c => c === '4' || c === '0') && eqs.some(q => q[0].length > 2)) fail('4/0 with long eq', id);
   if (conds.includes('same3') && eqs.some(q => q[0].length > 3)) fail('same3 with 4 terms', id);
-  if (p.eqs && calc(p.eqs[0][0], []).v === p.eqs[0][1]) fail('first eq plain', id);
+  if (p.eqs && calc(p.eqs[0][0], [], p.eqs[0][2]).v === p.eqs[0][1]) fail('first eq plain', id);
 }
 let t0 = Date.now(); for (let n = 1; n <= 300; n++) check(stage(n), 's' + n, true);
 console.log('stages', Date.now() - t0, 'ms', JSON.stringify(st));
@@ -37,13 +37,14 @@ if (mx > 300) fail('endless too slow ' + mx + 'ms', 'perf');
 
 // 計算のきまりを、手で書いた答えと照らす(calc が自分で自分を検算しないように)
 const HAND = [
+  [[3, 4], [['times', 'same']], 3, '×'], [[3, 4], [['times', 'same']], 7], [[3, 3], [['same', 'plus1']], 10, '×'], [[9, 4], [['big', 'dbl']], 10, '−'], [[2, 3, 4], [['add', 'mul']], 24, '+×'], [[2, 2, 2], [['same3', 'x5']], 10, '××'], [[5, 2], [], 3, '−'], [[3, 4, 2], [], 14, '×+'],
   [[1, 1], [['same', '4']], 4], [[2, 3], [['same', '4']], 5], [[1, 3, 2], [['4', 'big']], 4], [[2, 2, 2], [['same3', 'x5']], 10],
   [[3, 3, 4], [['same', 'mul']], 13], [[5, 3, 4], [['dbl', 'plus1']], 13], [[8, 8, 8], [['dbl', 'plus1']], 25], [[3, 5], [['odd', 'even']], 8],
   [[1, 2], [['odd', 'even']], 3], [[2, 4], [['even', 'odd']], 7], [[6, 4], [['sum10', 'ten']], 10], [[4, 5], [['near', 'right']], 5],
   [[7, 3], [['big', 'same']], 7], [[1, 1, 4], [['same', '4']], 4], [[1, 2, 3], [['any', 'plus1']], 8], [[0, 5], [['0', 'x5']], 0],
   [[3, 6, 2], [['any', 'mul'], ['dbl', 'ten']], 36], [[3, 6, 2], [['dbl', 'ten'], ['any', 'mul']], 20],
 ];
-for (const [e, r, want] of HAND) { const got = calc(e, r).v; if (got !== want) fail(`hand ${e.join('+')} ${JSON.stringify(r)} = ${got}, want ${want}`, 'hand'); }
+for (const [e, r, want, o] of HAND) { const got = calc(e, r, o).v; if (got !== want) fail(`hand ${e.join('+')} ${JSON.stringify(r)} = ${got}, want ${want}`, 'hand'); }
 
 // 近い重複: 5問以内の同じ式・4問以内の同じ意味の答え・章の中で同じ意味が3回以上(導入の固定問題どうしは除く)
 { const S = C.stage, near = [];

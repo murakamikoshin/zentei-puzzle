@@ -5,10 +5,10 @@ const TXT = {
     begin: 'はじめる', notyet: 'まだ解いていない', done: '解いた', streak: n => `連続 ${n}日`, best: n => `ベスト ${n}問`, lockE: '1章をクリアすると遊べる', lockD: 'ステージ3をクリアすると遊べる',
     stage: n => `ステージ ${n}`, run: n => `エンドレス ${n}問目`, hint: 'ヒント',
     askPick: 'ぜんぶの式が正しくなる前提は？', askCalc: 'この前提だと、答えは？', askFill: 'カードを入れて、ぜんぶの式を正しくしよう',
-    coach: { 1: '1+1=4 が正しくなる前提を作ろう。青と朱色のカードをタップ', 2: '使わないカードもある。1+3=4 はこわさないように', 3: '入れたカードは、タップすると戻せる', 121: '3つの足し算は、左から2つずつ。途中の答えにも前提を使う', 122: 'まず 1+2 を計算。その答えと 3 で、もう一度' },
+    coach: { 1: '1+1=4 が正しくなる前提を作ろう。青と朱色のカードをタップ', 2: '使わないカードもある。1+3=4 はこわさないように', 3: '入れたカードは、タップすると戻せる', 121: '3つ並ぶ式は、左から2つずつ。途中の答えにも前提を使う', 122: 'まず 1+2 を計算。その答えと 3 で、もう一度' },
     l2r: '左から2つずつ計算する。途中の答えにも前提を使う', first: '両方当てはまるときは、上の前提を使う', rule: n => `前提${n}`, ruleOne: '前提', cond: 'どんなとき？', eff: 'どうなる？', decide: 'これで決定',
-    wrong: (e, v) => `この前提だと ${e} は ${v} になる`, whyNot: (e, c, v) => `${e} は「${c}」ではないので、ふつうに足して ${v}`, tooBig: e => `この前提だと ${e} は 999 より大きくなる`,
-    wrongCalc: 'ちがう。前提をもう一度読んでみよう', firstStep: (s, by) => `まず ${s}（${by}）。つづきは？`, plain: 'ふつうの足し算',
+    wrong: (e, v) => `この前提だと ${e} は ${v} になる`, whyNot: (e, c, v) => `${e} は「${c}」ではないので、ふつうに計算して ${v}`, tooBig: e => `この前提だと ${e} は 999 より大きくなる`,
+    wrongCalc: 'ちがう。前提をもう一度読んでみよう', firstStep: (s, by) => `まず ${s}（${by}）。つづきは？`, plain: 'ふつうの計算',
     right: '正解', next: 'つぎへ', again: 'もう一度', over: 'おしまい', ran: n => `${n}問 連続で正解`, answerWas: '正解は', cont: '動画を見て続ける', contFree: '1回だけ続ける',
     share: '結果をシェア', copied: 'コピーした', allDone: '全300ステージをクリア', try: n => `${n}回目で正解`,
     noHint: 'ヒントがない', getHint: '動画を見てヒントを3個もらう', getHintFree: 'ヒントを3個もらう', close: 'とじる', ch: n => `${n}章`,
@@ -24,8 +24,8 @@ const TXT = {
     askPick: 'Which rule makes every equation true?', askCalc: "Using this rule, what's the answer?", askFill: 'Place cards to make every equation true',
     coach: { 1: 'Make a rule where 1+1=4 is true. Tap the blue card, then the orange one', 2: "You won't need every card. Don't break 1+3=4", 3: 'Tap a placed card to take it back', 121: 'With three numbers, go two at a time from the left. The rule also applies to the running answer', 122: 'Do 1+2 first. Then use that answer with 3' },
     l2r: 'Go left to right, two numbers at a time. Rules also apply to the running answer', first: 'If both rules apply, use Rule 1', rule: n => `Rule ${n}`, ruleOne: 'Rule', cond: 'When?', eff: 'Then what?', decide: 'Check',
-    wrong: (e, v) => `With this rule, ${e} = ${v}`, whyNot: (e, c, v) => `${e} isn't "${c}", so it's regular addition: ${v}`, tooBig: e => `With this rule, ${e} goes over 999`,
-    wrongCalc: 'Not quite. Read the rule again', firstStep: (s, by) => `First, ${s} (${by}). What comes next?`, plain: 'regular addition',
+    wrong: (e, v) => `With this rule, ${e} = ${v}`, whyNot: (e, c, v) => `${e} isn't "${c}", so calculate normally: ${v}`, tooBig: e => `With this rule, ${e} goes over 999`,
+    wrongCalc: 'Not quite. Read the rule again', firstStep: (s, by) => `First, ${s} (${by}). What comes next?`, plain: 'normal calculation',
     right: 'Correct', next: 'Next', again: 'Play again', over: 'Game over', ran: n => `Streak: ${n}`, answerWas: 'The answer was', cont: 'Watch a video to continue', contFree: 'Continue once',
     share: 'Share result', copied: 'Copied', allDone: 'All 300 stages cleared', try: n => n === 1 ? 'Solved first try' : `Solved in ${n} tries`,
     noHint: 'No hints left', getHint: 'Watch a video for 3 hints', getHintFree: 'Get 3 hints', close: 'Close', ch: n => `Chapter ${n}`,
@@ -38,13 +38,13 @@ const TXT = {
 // 前提の文は「条件カード + は、 + 効果カード」。カードの文字は置く前も後も変わらない。「|」は改行してよい位置。
 const PH = {
   ja: {
-    c: { '4': '4が入った|足し算', '0': '0が入った|足し算', same: '同じ数字|どうし', even: '偶数|どうし', odd: '奇数|どうし', big: '左のほうが|大きい足し算', dbl: '片方がもう片方の|2倍の足し算', near: '1ちがいの|数字どうし', sum10: '足して10になる|数字どうし', same3: '同じ数字が3つ|ならぶ足し算', any: 'すべての|足し算' },
-    e: { '4': '足すと|4になる', '0': '足すと|0になる', same: '足すと|左の数になる', even: '足して奇数なら|1ふやす', odd: '足して偶数なら|1ふやす', big: '足すと|大きい方になる', dbl: '足した答えを|2倍にする', mul: '足さずに|かける', x5: '足すと左の数の|5倍になる', plus1: '足した答えを|1ふやす', ten: '足すと|10になる', right: '足すと|右の数になる' },
+    c: { '4': '4が入った|計算', '0': '0が入った|計算', same: '同じ数字|どうし', even: '偶数|どうし', odd: '奇数|どうし', big: '左のほうが|大きいとき', dbl: '片方がもう片方の|2倍のとき', near: '1ちがいの|数字どうし', sum10: '足して10になる|数字どうし', same3: '同じ数字が|3つならぶとき', any: 'すべての|計算', add: '足し算の|とき', times: 'かけ算の|とき', minus: 'ひき算の|とき' },
+    e: { '4': '答えが|4になる', '0': '答えが|0になる', same: '答えが|左の数になる', even: '答えが奇数なら|1ふやす', odd: '答えが偶数なら|1ふやす', big: '答えが|大きい方になる', dbl: '答えを|2倍にする', mul: 'かけ算の|答えにする', x5: '左の数を|5倍にする', plus1: '答えを|1ふやす', ten: '答えが|10になる', right: '答えが|右の数になる' },
     sep: 'は、',
   },
   en: {
-    c: { '4': 'Either number is 4', '0': 'Either number is 0', same: 'Both numbers match', even: 'Both numbers are even', odd: 'Both numbers are odd', big: 'Left number is bigger', dbl: 'One is double the other', near: 'Numbers are 1 apart', sum10: 'Numbers add up to 10', same3: 'Three matching numbers in a row', any: 'Any two numbers' },
-    e: { '4': 'the answer is 4', '0': 'the answer is 0', same: 'the answer is the left number', even: 'add, then round up to even', odd: 'add, then round up to odd', big: 'the answer is the bigger number', dbl: 'add, then double', mul: 'multiply instead', x5: 'the answer is 5 × the left number', plus1: 'add, then add 1', ten: 'the answer is 10', right: 'the answer is the right number' },
+    c: { '4': 'Either number is 4', '0': 'Either number is 0', same: 'Both numbers match', even: 'Both numbers are even', odd: 'Both numbers are odd', big: 'Left number is bigger', dbl: 'One is double the other', near: 'Numbers are 1 apart', sum10: 'Numbers add up to 10', same3: 'Three matching numbers in a row', any: 'Any calculation', add: 'It is addition', times: 'It is multiplication', minus: 'It is subtraction' },
+    e: { '4': 'the answer is 4', '0': 'the answer is 0', same: 'the answer is the left number', even: 'if the answer is odd, add 1', odd: 'if the answer is even, add 1', big: 'the answer is the bigger number', dbl: 'double the answer', mul: 'multiply instead', x5: 'the answer is 5 × the left number', plus1: 'add 1 to the answer', ten: 'the answer is 10', right: 'the answer is the right number' },
     sep: ' → ',
   },
 };
@@ -58,8 +58,8 @@ const L10N = {
       askPick: '哪条规则能让所有算式都成立？', askCalc: '按照规则，答案是多少？', askFill: '放入卡片，让所有算式都成立',
       coach: { 1: '定一条规则，让“1+1=4”成立。先点蓝色卡片，再点橙色卡片', 2: '有些卡片用不上。注意别让 1+3=4 不成立', 3: '点一下已放入的卡片就能拿回来', 121: '三个数相加时，从左边起每次算两个。中间的结果也要套用规则', 122: '先算 1+2，再用得到的结果和 3 计算' },
       l2r: '从左到右，每次算两个数。中间的结果也要套用规则', first: '两条都符合时，用规则1', rule: n => `规则${n}`, ruleOne: '规则', cond: '什么时候？', eff: '会怎样？', decide: '确定',
-      wrong: (e, v) => `按这条规则，${e} = ${v}`, whyNot: (e, c, v) => `${e} 不符合“${c}”，所以照常相加得 ${v}`, tooBig: e => `按这条规则，${e} 会超过 999`,
-      wrongCalc: '不对哦，再读一遍规则吧', firstStep: (s, by) => `先算 ${s}（${by}）。接下来呢？`, plain: '普通加法',
+      wrong: (e, v) => `按这条规则，${e} = ${v}`, whyNot: (e, c, v) => `${e} 不符合“${c}”，所以照常计算得 ${v}`, tooBig: e => `按这条规则，${e} 会超过 999`,
+      wrongCalc: '不对哦，再读一遍规则吧', firstStep: (s, by) => `先算 ${s}（${by}）。接下来呢？`, plain: '普通计算',
       right: '答对了！', next: '下一题', again: '再来一次', over: '游戏结束', ran: n => `连续答对${n}题`, answerWas: '正确答案是', cont: '看视频继续', contFree: '继续挑战（限1次）',
       share: '分享结果', copied: '已复制', allDone: '300关全部通关', try: n => n === 1 ? '一次就答对' : `第${n}次答对`,
       noHint: '提示用完了', getHint: '看视频获得3个提示', getHintFree: '获得3个提示', close: '关闭', ch: n => `第${n}章`,
@@ -68,8 +68,8 @@ const L10N = {
       shareText: (n, eq, sq, t, h, s) => `1+1=4：规则你来定 #${n}\n${eq}\n${sq} 第${t}次答对${h ? ' 💡' : ''} · 🔥${s}天`, week: ['日', '一', '二', '三', '四', '五', '六'], q: '？', paren: s => `（${s}）`, loc: 'zh-CN',
     },
     p: {
-      c: { '4': '其中一个数是4', '0': '其中一个数是0', same: '两个数相同', even: '两个数都是偶数', odd: '两个数都是奇数', big: '左边的数更大', dbl: '一个数是|另一个的2倍', near: '两个数相差1', sum10: '两个数相加得10', same3: '连续三个相同的数', any: '任意两个数' },
-      e: { '4': '答案是4', '0': '答案是0', same: '答案是左边的数', even: '相加得奇数，|就再加1', odd: '相加得偶数，|就再加1', big: '答案是较大的数', dbl: '相加后再乘以2', mul: '不相加，改为相乘', x5: '答案是|左边数的5倍', plus1: '相加后再加1', ten: '答案是10', right: '答案是右边的数' },
+      c: { '4': '其中一个数是4', '0': '其中一个数是0', same: '两个数相同', even: '两个数都是偶数', odd: '两个数都是奇数', big: '左边的数更大', dbl: '一个数是|另一个的2倍', near: '两个数相差1', sum10: '两个数加起来是10', same3: '连续三个相同的数', any: '任意计算', add: '是加法时', times: '是乘法时', minus: '是减法时' },
+      e: { '4': '答案是4', '0': '答案是0', same: '答案是左边的数', even: '答案是奇数，|就再加1', odd: '答案是偶数，|就再加1', big: '答案是较大的数', dbl: '答案乘以2', mul: '改为相乘', x5: '答案是|左边数的5倍', plus1: '答案再加1', ten: '答案是10', right: '答案是右边的数' },
       sep: ' → ',
     },
   },
@@ -81,8 +81,8 @@ const L10N = {
       askPick: '哪條規則能讓所有算式都成立？', askCalc: '照規則來算，答案是多少？', askFill: '放入卡片，讓所有算式都成立',
       coach: { 1: '訂一條規則，讓「1+1=4」成立。先點藍色卡片，再點橘色卡片', 2: '有些卡片用不到。注意別讓 1+3=4 不成立', 3: '點一下已放入的卡片就能拿回來', 121: '三個數相加時，從左邊起每次算兩個。中間的結果也要套用規則', 122: '先算 1+2，再用得到的結果和 3 計算' },
       l2r: '從左到右，每次算兩個數。中間的結果也要套用規則', first: '兩條都符合時，用規則1', rule: n => `規則${n}`, ruleOne: '規則', cond: '什麼時候？', eff: '會怎樣？', decide: '確定',
-      wrong: (e, v) => `照這條規則，${e} = ${v}`, whyNot: (e, c, v) => `${e} 不符合「${c}」，所以照常相加得 ${v}`, tooBig: e => `照這條規則，${e} 會超過 999`,
-      wrongCalc: '不對喔，再讀一遍規則吧', firstStep: (s, by) => `先算 ${s}（${by}）。接下來呢？`, plain: '普通加法',
+      wrong: (e, v) => `照這條規則，${e} = ${v}`, whyNot: (e, c, v) => `${e} 不符合「${c}」，所以照常計算得 ${v}`, tooBig: e => `照這條規則，${e} 會超過 999`,
+      wrongCalc: '不對喔，再讀一遍規則吧', firstStep: (s, by) => `先算 ${s}（${by}）。接下來呢？`, plain: '普通計算',
       right: '答對了！', next: '下一題', again: '再玩一次', over: '遊戲結束', ran: n => `連續答對${n}題`, answerWas: '正確答案是', cont: '看影片繼續', contFree: '繼續挑戰（限1次）',
       share: '分享結果', copied: '已複製', allDone: '300關全部通關', try: n => n === 1 ? '一次就答對' : `第${n}次答對`,
       noHint: '提示用完了', getHint: '看影片獲得3個提示', getHintFree: '獲得3個提示', close: '關閉', ch: n => `第${n}章`,
@@ -91,8 +91,8 @@ const L10N = {
       shareText: (n, eq, sq, t, h, s) => `1+1=4：規則你來定 #${n}\n${eq}\n${sq} 第${t}次答對${h ? ' 💡' : ''} · 🔥${s}天`, week: ['日', '一', '二', '三', '四', '五', '六'], q: '？', paren: s => `（${s}）`, loc: 'zh-TW',
     },
     p: {
-      c: { '4': '其中一個數是4', '0': '其中一個數是0', same: '兩個數相同', even: '兩個數都是偶數', odd: '兩個數都是奇數', big: '左邊的數較大', dbl: '一個數是|另一個的2倍', near: '兩個數相差1', sum10: '兩個數相加得10', same3: '連續三個相同的數', any: '任意兩個數' },
-      e: { '4': '答案是4', '0': '答案是0', same: '答案是左邊的數', even: '相加得奇數，|就再加1', odd: '相加得偶數，|就再加1', big: '答案是較大的數', dbl: '相加後再乘以2', mul: '不相加，改為相乘', x5: '答案是|左邊數的5倍', plus1: '相加後再加1', ten: '答案是10', right: '答案是右邊的數' },
+      c: { '4': '其中一個數是4', '0': '其中一個數是0', same: '兩個數相同', even: '兩個數都是偶數', odd: '兩個數都是奇數', big: '左邊的數較大', dbl: '一個數是|另一個的2倍', near: '兩個數相差1', sum10: '兩個數加起來是10', same3: '連續三個相同的數', any: '任意計算', add: '是加法時', times: '是乘法時', minus: '是減法時' },
+      e: { '4': '答案是4', '0': '答案是0', same: '答案是左邊的數', even: '答案是奇數，|就再加1', odd: '答案是偶數，|就再加1', big: '答案是較大的數', dbl: '答案乘以2', mul: '改為相乘', x5: '答案是|左邊數的5倍', plus1: '答案再加1', ten: '答案是10', right: '答案是右邊的數' },
       sep: ' → ',
     },
   },
@@ -104,8 +104,8 @@ const L10N = {
       askPick: '모든 식이 성립하는 규칙은?', askCalc: '이 규칙대로 하면 답은?', askFill: '카드를 넣어 모든 식이 성립하게 만드세요',
       coach: { 1: '"1+1=4"가 성립하는 규칙을 만들어 보세요. 파란 카드와 주황 카드를 차례로 누르세요', 2: '안 쓰는 카드도 있어요. 1+3=4는 그대로 맞아야 해요', 3: '넣은 카드는 누르면 되돌릴 수 있어요', 121: '수가 세 개면 왼쪽부터 두 수씩 계산해요. 중간에 나온 답에도 규칙을 적용해요', 122: '먼저 1+2를 계산해요. 그 답과 3으로 한 번 더 계산해요' },
       l2r: '왼쪽부터 두 수씩 계산해요. 중간에 나온 답에도 규칙을 적용해요', first: '두 규칙에 모두 해당하면 규칙 1을 적용해요', rule: n => `규칙 ${n}`, ruleOne: '규칙', cond: '어떤 경우에?', eff: '어떻게 될까요?', decide: '확인',
-      wrong: (e, v) => `이 규칙대로 하면 ${e} = ${v}`, whyNot: (e, c, v) => `${e}: "${c}"에 해당하지 않아서 그냥 더하면 ${v}`, tooBig: e => `이 규칙대로 하면 ${e}의 답이 999를 넘어요`,
-      wrongCalc: '틀렸어요. 규칙을 다시 읽어 보세요', firstStep: (s, by) => `먼저 ${s}(${by}). 다음은?`, plain: '그냥 덧셈',
+      wrong: (e, v) => `이 규칙대로 하면 ${e} = ${v}`, whyNot: (e, c, v) => `${e}: "${c}"에 해당하지 않아서 그냥 계산하면 ${v}`, tooBig: e => `이 규칙대로 하면 ${e}의 답이 999를 넘어요`,
+      wrongCalc: '틀렸어요. 규칙을 다시 읽어 보세요', firstStep: (s, by) => `먼저 ${s}(${by}). 다음은?`, plain: '그냥 계산',
       right: '정답', next: '다음', again: '다시 하기', over: '게임 오버', ran: n => `${n}문제 연속 정답`, answerWas: '정답은', cont: '광고 보고 이어하기', contFree: '한 번만 이어하기',
       share: '결과 공유', copied: '복사했어요', allDone: '스테이지 300개 모두 클리어!', try: n => n === 1 ? '한 번에 정답' : `${n}번 만에 정답`,
       noHint: '힌트를 다 썼어요', getHint: '광고 보고 힌트 3개 받기', getHintFree: '힌트 3개 받기', close: '닫기', ch: n => `${n}장`,
@@ -114,8 +114,8 @@ const L10N = {
       shareText: (n, eq, sq, t, h, s) => `1+1=4 규칙을 만드는 퍼즐 #${n}\n${eq}\n${sq} ${t}번 만에 정답${h ? ' 💡' : ''} · 🔥${s}일`, week: ['일', '월', '화', '수', '목', '금', '토'], loc: 'ko-KR',
     },
     p: {
-      c: { '4': '두 수 중에 4가 있음', '0': '두 수 중에 0이 있음', same: '두 수가 같음', even: '두 수가 모두 짝수', odd: '두 수가 모두 홀수', big: '왼쪽 수가 더 큼', dbl: '한쪽이 다른 쪽의 2배', near: '두 수의 차가 1', sum10: '두 수의 합이 10', same3: '같은 수가 3개 연속', any: '어떤 두 수든' },
-      e: { '4': '답은 4', '0': '답은 0', same: '답은 왼쪽 수', even: '합이 홀수면 1을 더함', odd: '합이 짝수면 1을 더함', big: '답은 둘 중 큰 수', dbl: '합의 2배', mul: '더하지 않고 곱함', x5: '답은 왼쪽 수의 5배', plus1: '합에 1을 더함', ten: '답은 10', right: '답은 오른쪽 수' },
+      c: { '4': '두 수 중에 4가 있음', '0': '두 수 중에 0이 있음', same: '두 수가 같음', even: '두 수가 모두 짝수', odd: '두 수가 모두 홀수', big: '왼쪽 수가 더 큼', dbl: '한쪽이 다른 쪽의 2배', near: '두 수의 차가 1', sum10: '두 수의 합이 10', same3: '같은 수가 3개 연속', any: '어떤 계산이든', add: '덧셈일 때', times: '곱셈일 때', minus: '뺄셈일 때' },
+      e: { '4': '답은 4', '0': '답은 0', same: '답은 왼쪽 수', even: '답이 홀수면 1을 더함', odd: '답이 짝수면 1을 더함', big: '답은 둘 중 큰 수', dbl: '답의 2배', mul: '곱셈으로 바꿈', x5: '답은 왼쪽 수의 5배', plus1: '답에 1을 더함', ten: '답은 10', right: '답은 오른쪽 수' },
       sep: ' → ',
     },
   },
@@ -127,8 +127,8 @@ const L10N = {
       askPick: '¿Con qué regla se cumplen todas las sumas?', askCalc: 'Con esta regla, ¿cuál es el resultado?', askFill: 'Coloca cartas para que se cumplan todas las sumas',
       coach: { 1: 'Crea una regla para que 1+1=4 sea verdad. Toca la carta azul y luego la naranja', 2: 'No se usan todas las cartas. 1+3=4 debe seguir siendo verdad', 3: 'Toca una carta ya colocada para quitarla', 121: 'Con tres números, ve de dos en dos desde la izquierda. La regla también se aplica al resultado parcial', 122: 'Primero haz 1+2. Luego usa ese resultado con 3' },
       l2r: 'De izquierda a derecha, de dos en dos. Las reglas también se aplican al resultado parcial', first: 'Si se cumplen las dos, usa la regla 1', rule: n => `Regla ${n}`, ruleOne: 'Regla', cond: '¿Cuándo?', eff: '¿Qué pasa?', decide: 'Verificar',
-      wrong: (e, v) => `Con esta regla, ${e} = ${v}`, whyNot: (e, c, v) => `${e} no cumple "${c}": suma normal, ${v}`, tooBig: e => `Con esta regla, ${e} supera 999`,
-      wrongCalc: 'Incorrecto. Vuelve a leer la regla', firstStep: (s, by) => `Primero, ${s} (${by}). ¿Y después?`, plain: 'suma normal',
+      wrong: (e, v) => `Con esta regla, ${e} = ${v}`, whyNot: (e, c, v) => `${e} no cumple "${c}": cuenta normal, ${v}`, tooBig: e => `Con esta regla, ${e} supera 999`,
+      wrongCalc: 'Incorrecto. Vuelve a leer la regla', firstStep: (s, by) => `Primero, ${s} (${by}). ¿Y después?`, plain: 'cuenta normal',
       right: 'Correcto', next: 'Siguiente', again: 'Jugar otra vez', over: 'Fin', ran: n => `Aciertos seguidos: ${n}`, answerWas: 'La respuesta era', cont: 'Ver un video para continuar', contFree: 'Continuar una vez',
       share: 'Compartir', copied: 'Copiado', allDone: '¡Completaste los 300 niveles!', try: n => n === 1 ? 'Resuelto a la primera' : `Resuelto en ${n} intentos`,
       noHint: 'No quedan pistas', getHint: 'Ver un video y recibir 3 pistas', getHintFree: 'Obtener 3 pistas', close: 'Cerrar', ch: n => `Capítulo ${n}`,
@@ -136,8 +136,8 @@ const L10N = {
       repair: 'Ver un video para salvar la racha de ayer', repairFree: 'Salvar la racha de ayer', week: ['D', 'L', 'M', 'M', 'J', 'V', 'S'], loc: 'es-419',
     },
     p: {
-      c: { '4': 'Uno de los dos es\u00a04', '0': 'Uno de los dos es\u00a00', same: 'Dos números iguales', even: 'Dos números pares', odd: 'Dos números impares', big: 'El de la izquierda es mayor', dbl: 'Uno es el doble del otro', near: 'La diferencia es\u00a01', sum10: 'Los dos suman\u00a010', same3: 'Tres iguales seguidos', any: 'Cualquier suma' },
-      e: { '4': 'el resultado es\u00a04', '0': 'el resultado es\u00a00', same: 'el resultado es el de la izquierda', even: 'suma; si sale impar, súmale\u00a01', odd: 'suma; si sale par, súmale\u00a01', big: 'el resultado es el mayor', dbl: 'suma y luego duplica', mul: 'multiplica en vez de sumar', x5: 'el resultado es el de la izquierda ×\u00a05', plus1: 'suma y luego súmale\u00a01', ten: 'el resultado es\u00a010', right: 'el resultado es el de la derecha' },
+      c: { '4': 'Uno de los dos es\u00a04', '0': 'Uno de los dos es\u00a00', same: 'Dos números iguales', even: 'Dos números pares', odd: 'Dos números impares', big: 'El de la izquierda es mayor', dbl: 'Uno es el doble del otro', near: 'La diferencia es\u00a01', sum10: 'Los dos suman\u00a010', same3: 'Tres iguales seguidos', any: 'Cualquier cuenta', add: 'Es una suma', times: 'Es una multiplicación', minus: 'Es una resta' },
+      e: { '4': 'el resultado es\u00a04', '0': 'el resultado es\u00a00', same: 'el resultado es el de la izquierda', even: 'si el resultado es impar, súmale\u00a01', odd: 'si el resultado es par, súmale\u00a01', big: 'el resultado es el mayor', dbl: 'duplica el resultado', mul: 'multiplica en vez de eso', x5: 'el resultado es el de la izquierda ×\u00a05', plus1: 'súmale\u00a01 al resultado', ten: 'el resultado es\u00a010', right: 'el resultado es el de la derecha' },
       sep: ' → ',
     },
   },
@@ -149,8 +149,8 @@ const L10N = {
       askPick: 'Qual regra deixa todas as contas certas?', askCalc: 'Com esta regra, qual é o resultado?', askFill: 'Coloque cartas para deixar todas as contas certas',
       coach: { 1: 'Crie uma regra que faça 1+1=4 ser verdade. Toque na carta azul e depois na laranja', 2: 'Você não vai usar todas as cartas. Não estrague 1+3=4', 3: 'Toque em uma carta colocada para retirá-la', 121: 'Com três números, vá de dois em dois a partir da esquerda. A regra também vale para o resultado parcial', 122: 'Primeiro faça 1+2. Depois use esse resultado com 3' },
       l2r: 'Da esquerda para a direita, de dois em dois. As regras também valem para o resultado parcial', first: 'Se as duas valerem, use a regra 1', rule: n => `Regra ${n}`, ruleOne: 'Regra', cond: 'Quando?', eff: 'O que acontece?', decide: 'Conferir',
-      wrong: (e, v) => `Com esta regra, ${e} = ${v}`, whyNot: (e, c, v) => `${e} não se encaixa em "${c}": soma normal, ${v}`, tooBig: e => `Com esta regra, ${e} passa de 999`,
-      wrongCalc: 'Não é isso. Leia a regra de novo', firstStep: (s, by) => `Primeiro, ${s} (${by}). E depois?`, plain: 'soma normal',
+      wrong: (e, v) => `Com esta regra, ${e} = ${v}`, whyNot: (e, c, v) => `${e} não se encaixa em "${c}": conta normal, ${v}`, tooBig: e => `Com esta regra, ${e} passa de 999`,
+      wrongCalc: 'Não é isso. Leia a regra de novo', firstStep: (s, by) => `Primeiro, ${s} (${by}). E depois?`, plain: 'conta normal',
       right: 'Correto', next: 'Próxima', again: 'Jogar de novo', over: 'Fim', ran: n => `Acertos seguidos: ${n}`, answerWas: 'A resposta era', cont: 'Ver um vídeo para continuar', contFree: 'Continuar uma vez',
       share: 'Compartilhar', copied: 'Copiado', allDone: 'Você concluiu as 300 fases!', try: n => n === 1 ? 'Resolvido de primeira' : `Resolvido em ${n} tentativas`,
       noHint: 'Acabaram as dicas', getHint: 'Ver um vídeo e ganhar 3 dicas', getHintFree: 'Ganhar 3 dicas', close: 'Fechar', ch: n => `Capítulo ${n}`,
@@ -158,8 +158,8 @@ const L10N = {
       repair: 'Ver um vídeo para salvar a sequência de ontem', repairFree: 'Salvar a sequência de ontem', week: ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'], loc: 'pt-BR',
     },
     p: {
-      c: { '4': 'Um dos dois é\u00a04', '0': 'Um dos dois é\u00a00', same: 'Dois números iguais', even: 'Dois números pares', odd: 'Dois números ímpares', big: 'O da esquerda é maior', dbl: 'Um é o dobro do outro', near: 'A diferença é\u00a01', sum10: 'Os dois somam\u00a010', same3: 'Três iguais seguidos', any: 'Qualquer soma' },
-      e: { '4': 'o resultado é\u00a04', '0': 'o resultado é\u00a00', same: 'o resultado é o da esquerda', even: 'some; se der ímpar, adicione\u00a01', odd: 'some; se der par, adicione\u00a01', big: 'o resultado é o maior', dbl: 'some e depois dobre', mul: 'multiplique em vez de somar', x5: 'o resultado é o da esquerda ×\u00a05', plus1: 'some e depois adicione\u00a01', ten: 'o resultado é\u00a010', right: 'o resultado é o da direita' },
+      c: { '4': 'Um dos dois é\u00a04', '0': 'Um dos dois é\u00a00', same: 'Dois números iguais', even: 'Dois números pares', odd: 'Dois números ímpares', big: 'O da esquerda é maior', dbl: 'Um é o dobro do outro', near: 'A diferença é\u00a01', sum10: 'Os dois somam\u00a010', same3: 'Três iguais seguidos', any: 'Qualquer conta', add: 'É uma soma', times: 'É uma multiplicação', minus: 'É uma subtração' },
+      e: { '4': 'o resultado é\u00a04', '0': 'o resultado é\u00a00', same: 'o resultado é o da esquerda', even: 'se o resultado for ímpar, adicione\u00a01', odd: 'se o resultado for par, adicione\u00a01', big: 'o resultado é o maior', dbl: 'dobre o resultado', mul: 'multiplique em vez disso', x5: 'o resultado é o da esquerda ×\u00a05', plus1: 'adicione\u00a01 ao resultado', ten: 'o resultado é\u00a010', right: 'o resultado é o da direita' },
       sep: ' → ',
     },
   },
@@ -209,6 +209,13 @@ Object.assign(TXT['zh-Hant'], { rank: '前提檢定', rankSub: '10題計時挑�
 Object.assign(TXT['ko'], { rank: '전제 검정', rankSub: '10문제 타임어택', rankLock: '2장을 클리어하면 열려요', rankRes: '검정 결과', newBest: '자기 최고 기록 갱신', grades: ['명인','8단','6단','4단','2단','초단','1급','3급','5급','7급','10급'], pen: n => `틀린 횟수 ${n}번 (+${n * 10}초)`, bestG: g => `최고 기록 ${g}`, rankQ: i => `검정 ${i} / 10`, rankShare: (g, tm) => `1+1=4 규칙을 만드는 퍼즐\n전제 검정 ${g} (${tm})`, penNote: '틀리면 +10초', rankIntro: '힌트 없이 10문제. 빠르고 정확할수록 높은 단', go: '시작' });
 Object.assign(TXT['es'], { rank: 'Examen de reglas', rankSub: 'Contrarreloj de 10 retos', rankLock: 'Completa el capítulo 2 para jugar', rankRes: 'Tu resultado', newBest: 'Nuevo récord personal', grades: ['S+','S','A+','A','B+','B','C+','C','D+','D','E'], pen: n => `Errores: ${n} (+${n * 10} s)`, bestG: g => `Récord: ${g}`, rankQ: i => `Examen ${i} / 10`, rankShare: (g, tm) => `1+1=4: Tú pones las reglas\nExamen: ${g} (${tm})`, penNote: 'Cada error suma 10 segundos', rankIntro: '10 retos sin pistas. Cuanto más rápido y preciso, mejor nota', go: 'Empezar' });
 Object.assign(TXT['pt'], { rank: 'Prova de regras', rankSub: 'Contra o relógio: 10 desafios', rankLock: 'Conclua o capítulo 2 para jogar', rankRes: 'Seu resultado', newBest: 'Novo recorde pessoal', grades: ['S+','S','A+','A','B+','B','C+','C','D+','D','E'], pen: n => `Erros: ${n} (+${n * 10} s)`, bestG: g => `Recorde: ${g}`, rankQ: i => `Prova ${i} / 10`, rankShare: (g, tm) => `1+1=4: Você faz as regras\nProva: ${g} (${tm})`, penNote: 'Cada erro soma 10 segundos', rankIntro: '10 desafios sem dicas. Quanto mais rápido e certo, maior a nota', go: 'Começar' });
+TXT['ja'].opsNote = '× はかけ算、− はひき算。前提はどの式にも使う';
+TXT['en'].opsNote = '× is multiply, − is subtract. The rule applies to every equation';
+TXT['zh-Hans'].opsNote = '× 是乘法，− 是减法。规则对每个算式都适用';
+TXT['zh-Hant'].opsNote = '× 是乘法，− 是減法。規則對每個算式都適用';
+TXT['ko'].opsNote = '×는 곱셈, −는 뺄셈. 규칙은 모든 식에 적용돼요';
+TXT['es'].opsNote = '× es multiplicar y − es restar. La regla vale para todas las cuentas';
+TXT['pt'].opsNote = '× é multiplicar e − é subtrair. A regra vale para todas as contas';
 const LANGS = [['ja', '日本語'], ['en', 'English'], ['zh-Hans', '简体中文'], ['zh-Hant', '繁體中文'], ['ko', '한국어'], ['es', 'Español'], ['pt', 'Português']];
 function detectLang() {
   const l = String(window.__appLang || navigator.language || 'en').toLowerCase();   // __appLang はiOSの外枠が入れる(アプリの言語)
@@ -228,8 +235,8 @@ const CONFIG = {
 };
 const WEB = () => !Native.has() && location.hash !== '#all';                 // #all を付けると、ブラウザ版でも制限なしで確認できる
 const P = {};
-// 前提ノート: 意味のある「条件→効果」の組(119個)。並びは固定(番号になる)
-const NOTE_KEYS = (() => { const cs = ['same', 'any', 'even', 'odd', '4', '0', 'big', 'near', 'dbl', 'sum10', 'same3'], es = ['4', '0', 'same', 'even', 'odd', 'big', 'dbl', 'mul', 'x5', 'plus1', 'ten', 'right'], out = []; for (const c of cs) for (const e of es) if (!badRule(c, e)) out.push(c + '>' + e); return out; })();
+// 前提ノート: 意味のある「条件→効果」の組。並びは固定(番号になる)
+const NOTE_KEYS = (() => { const cs = ['same', 'any', 'even', 'odd', '4', '0', 'big', 'near', 'dbl', 'sum10', 'same3', 'add', 'times', 'minus'], es = ['4', '0', 'same', 'even', 'odd', 'big', 'dbl', 'mul', 'x5', 'plus1', 'ten', 'right'], out = []; for (const c of cs) for (const e of es) if (!badRule(c, e)) out.push(c + '>' + e); return out; })();
 const rulesOf = p => (p.t === 'fill' ? [p.ans] : p.t === 'pick' ? [p.choices[p.ans]] : p.rules).map(r => r.join('>'));
 function addNotes(keys) { let added = 0; for (const k of keys) if (NOTE_KEYS.includes(k) && !P.notes.includes(k)) { P.notes.push(k); added = NOTE_KEYS.indexOf(k) + 1; } return added; }
 (function load() {
@@ -397,31 +404,31 @@ function start(mode, n) {
 }
 const hsKey = c => c.mode === 'stage' ? 's' + c.n : c.mode === 'daily' ? 'd' + c.date : null;
 function keepHint(c) { const k = hsKey(c); if (k) P.hs[k] = { lock: c.lock, gone: c.gone.slice(), out: c.out.slice(), e: c.lock && c.sel.e === c.p.ans[1] ? c.sel.e : null }; }
-const eqText = e => e.join(' + '), eqShort = e => e.join('+');
+// 式の表示。o は数の間の演算子('×+' など。省略は全部 +)
+const eqHtml = (e, o) => e.map((x, i) => { if (!i) return x; const op = opsOf(o, e.length - 1)[i - 1]; return (op === '+' ? ' + ' : ` <span class="op">${op}</span> `) + x; }).join('');   // 画面用(記号は読みやすい字で)
+const eqText = (e, o) => e.map((x, i) => (i ? ` ${opsOf(o, e.length - 1)[i - 1]} ` : '') + x).join(''), eqShort = (e, o) => e.map((x, i) => (i ? opsOf(o, e.length - 1)[i - 1] : '') + x).join('');
 function eqRows(eqs) {
   const c = V.cur, size = Math.max(eqs.length, ...eqs.map(q => q[0].length));
-  return `<div class="eqs n${size}">` + eqs.map(([e, v], i) => {
+  return `<div class="eqs n${size}">` + eqs.map(([e, v, o], i) => {
     const st = c.won ? 'ok' : c.bad && c.bad.i === i ? 'ng' : '';
     const got = st === 'ng' ? `<small class="got">→${Number.isFinite(c.bad.v) ? c.bad.v : '999+'}</small>` : '';
-    return `<div class="eq ${st}"><span class="ex">${eqText(e)} = ${v}</span><span class="mk">${st === 'ok' ? t().ok : st === 'ng' ? t().ng + got : ''}</span></div>`;
+    return `<div class="eq ${st}"><span class="ex">${eqHtml(e, o)} = ${v}</span><span class="mk">${st === 'ok' ? t().ok : st === 'ng' ? t().ng + got : ''}</span></div>`;
   }).join('') + `</div>`;
 }
 const byLabel = (p, by) => by < 0 ? t().plain : p.rules.length > 1 ? t().rule(by + 1) : t().ruleOne;
 function traceLines(p) {
-  const res = calc(p.eq, p.rules); let prev = p.eq;
-  return res.steps.map(s => { const head = prev.slice(0, prev.length - s.a.length + 1); const txt = `${eqShort(head)} → ${s.a[0]}${t().paren(byLabel(p, s.by))}`; prev = s.a; return txt; });
+  const res = calc(p.eq, p.rules, p.ops); let prev = p.eq, po = opsOf(p.ops, p.eq.length - 1);
+  return res.steps.map(s => { const k = prev.length - s.a.length + 1, txt = `${eqShort(prev.slice(0, k), po.slice(0, k - 1))} → ${s.a[0]}${t().paren(byLabel(p, s.by))}`; prev = s.a; po = s.o; return txt; });
 }
 // なぜその式が成り立たないかを言葉にする
-function explain(e, rule) {
-  const res = calc(e, [rule]);
-  if (!Number.isFinite(res.v)) return t().tooBig(eqShort(e));
-  if (!res.fired.some(f => f >= 0)) { if (e.length === 2) return t().whyNot(eqShort(e), flat(ph().c[rule[0]]), res.v); let prev = e; const parts = [eqShort(e)]; for (const s of res.steps) { prev = s.a; parts.push(eqShort(s.a)); } return parts.join(' → ') + t().paren(t().plain); }
-  if (e.length === 2) return t().wrong(eqShort(e), res.v);
-  let prev = e; const parts = [eqShort(e)];
-  for (const s of res.steps) { prev = s.a; parts.push(eqShort(s.a)); }
-  return parts.join(' → ');
+function explain(e, rule, o) {
+  const res = calc(e, [rule], o), chain = () => { const parts = [eqShort(e, o)]; for (const s of res.steps) parts.push(eqShort(s.a, s.o)); return parts.join(' → '); };
+  if (!Number.isFinite(res.v)) return t().tooBig(eqShort(e, o));
+  if (!res.fired.some(f => f >= 0)) { if (e.length === 2) return t().whyNot(eqShort(e, o), flat(ph().c[rule[0]]), res.v); return chain() + t().paren(t().plain); }
+  if (e.length === 2) return t().wrong(eqShort(e, o), res.v);
+  return chain();
 }
-function failing(eqs, rule) { for (let i = 0; i < eqs.length; i++) { const v = calc(eqs[i][0], [rule]).v; if (v !== eqs[i][1]) return { i, v }; } return null; }
+function failing(eqs, rule) { for (let i = 0; i < eqs.length; i++) { const v = calc(eqs[i][0], [rule], eqs[i][2]).v; if (v !== eqs[i][1]) return { i, v }; } return null; }
 // 次のヒントで何をするか。null = もう出せるヒントがない
 function nextHint(c) {
   const p = c.p; if (c.won || c.over) return null;
@@ -450,7 +457,7 @@ function playView() {
     answer = `<div class="choices">` + p.choices.map((r, i) => `<button class="choice${c.out.includes(i) ? ' out' : ''}${c.won && i === p.ans ? ' hit' : ''}" data-a="pick" data-v="${i}"${c.out.includes(i) || dead ? ' disabled' : ''}>${sentence(r)}</button>`).join('') + `</div>`;
   } else if (p.t === 'calc') {
     board = `<div class="rules">` + p.rules.map((r, i) => `<div class="rule"><small>${p.rules.length > 1 ? T.rule(i + 1) : T.ruleOne}</small>${sentence(r)}</div>`).join('') + `</div>` +
-      `<div class="eqs n${Math.max(2, p.eq.length)}"><div class="eq ${c.won ? 'ok' : ''}"><span class="ex">${eqText(p.eq)} = ${c.won ? p.opts[p.ans] : T.q}</span><span class="mk">${c.won ? T.ok : ''}</span></div></div>`;
+      `<div class="eqs n${Math.max(2, p.eq.length)}"><div class="eq ${c.won ? 'ok' : ''}"><span class="ex">${eqHtml(p.eq, p.ops)} = ${c.won ? p.opts[p.ans] : T.q}</span><span class="mk">${c.won ? T.ok : ''}</span></div></div>`;
     answer = `<div class="opts">` + p.opts.map((o, i) => `<button class="opt${c.out.includes(i) ? ' out' : ''}" data-a="opt" data-v="${i}"${c.out.includes(i) || dead ? ' disabled' : ''}>${o}</button>`).join('') + `</div>`;
   } else {
     board = eqRows(p.eqs);
@@ -464,15 +471,15 @@ function playView() {
   const coached = c.mode === 'stage' && !!T.coach[c.n];
   const usesEven = (p.t === 'fill' ? p.hand.includes('c:even') : p.t === 'pick' ? p.choices.some(x => x[0] === 'even') : p.rules.some(x => x[0] === 'even'));
   const ansRules = p.t === 'fill' ? [p.ans] : p.t === 'pick' ? [p.choices[p.ans]] : p.rules;
-  const hasZero = (p.eqs ? p.eqs.map(q => q[0]) : [p.eq]).some(e => e.includes(0) || calc(e, ansRules).steps.slice(0, -1).some(s => s.a[0] === 0));   // 途中の答えが0になる式も含める
+  const hasZero = (p.eqs ? p.eqs.map(q => [q[0], q[2]]) : [[p.eq, p.ops]]).some(([e, o]) => e.includes(0) || calc(e, ansRules, o).steps.slice(0, -1).some(s => s.a[0] === 0));   // 途中の答えが0になる式も含める
   const four = p.eqs ? p.eqs.some(q => q[0].length > 3) : p.eq.length > 3;
   const learned = (c.mode === 'stage' ? c.n : nextStage()) > 180 && !four;                // 7章からは、計算のきまりの注記を出さない(もう覚えている)。4つ並ぶ式があるときは出す
-  const note = c.won ? '' : [long && !coached && !learned && !c.bad ? T.l2r : '', p.t === 'calc' && p.rules.length > 1 ? T.first : '', usesEven && hasZero ? T.zeroEven : ''].filter(Boolean).join('<br>');
+  const note = c.won ? '' : [(p.eqs ? p.eqs.some(q => q[2]) : !!p.ops) && c.mode === 'stage' && c.n <= 75 && !c.bad ? T.opsNote : '', long && !coached && !learned && !c.bad ? T.l2r : '', p.t === 'calc' && p.rules.length > 1 ? T.first : '', usesEven && hasZero ? T.zeroEven : ''].filter(Boolean).join('<br>');
   return `<main class="play"><header><button class="back" data-a="home">‹ ${T.home}</button><div class="where">${where}</div><button class="hintb${hintOk(c) ? '' : ' spent'}" data-a="hint"${c.won || c.over || c.mode === 'rank' ? ' disabled' : ''}>${T.hint} ${c.mode === 'rank' ? '—' : P.premium ? '∞' : P.hints}</button></header>` +
     `<p class="ask">${ask}</p><section class="board"><div class="inner">${V.sheet === 'rankintro' ? '<p class="bigq">?</p>' : board + (note ? `<p class="note">${note}</p>` : '')}</div></section>` +
     (V.sheet ? sheetView() : `<p class="msg${c.bad || c.err ? '' : ' info'}" role="status">${c.msg || '&nbsp;'}</p><section class="answer">${answer}</section>`) + `</main>`;
 }
-function answerHtml(p) { return p.t === 'calc' ? `<p class="made num">${eqText(p.eq)} = ${p.opts[p.ans]}</p>` : `<p class="made">${sentence(p.t === 'fill' ? p.ans : p.choices[p.ans])}</p>`; }
+function answerHtml(p) { return p.t === 'calc' ? `<p class="made num">${eqHtml(p.eq, p.ops)} = ${p.opts[p.ans]}</p>` : `<p class="made">${sentence(p.t === 'fill' ? p.ans : p.choices[p.ans])}</p>`; }
 function sheetView() { const h = sheetHtml(); return V.wait ? h.replace('<div class="sheet', '<div class="waiting sheet') : h; }
 function sheetHtml() {
   const s = V.sheet, T = t(), c = V.cur; if (!s) return '';
@@ -605,7 +612,7 @@ function win() {
   save(); bgmDuck(); tone([660, 880, 1320], 0.09); Native.post('haptic', { kind: 'success' }); const asked = Native.has() ? maybeAskReview(c) : false; Native.post('cleared', { mode: c.mode, review: asked });   // 評価を頼んだクリアでは全画面広告を出さない
 }
 // 惜しいときは「3つ中2つは合ってる」と先に言う(ニアミスはやる気になる)
-function nearMsg(eqs, r) { const ok = eqs.filter(q => calc(q[0], [r]).v === q[1]).length; return ok > 0 && ok < eqs.length ? t().near(ok, eqs.length) : ''; }
+function nearMsg(eqs, r) { const ok = eqs.filter(q => calc(q[0], [r], q[2]).v === q[1]).length; return ok > 0 && ok < eqs.length ? t().near(ok, eqs.length) : ''; }
 function rankWin() {
   const c = V.cur; c.won = true; c.msg = ''; c.bad = null; addNotes(rulesOf(c.p)); tone([660, 880], 0.07); Native.post('haptic', { kind: 'success' });
   if (c.n < 9) { render(); setTimeout(() => { if (V.cur === c && V.view === 'play') { start('rank', c.n + 1); render(); } }, 650); return; }   // つぎの問題へ自動で
@@ -668,7 +675,7 @@ document.getElementById('app').addEventListener('click', ev => {
   else if (a === 'next') { V.promo = false; Native.post('breakpoint'); if (c.mode === 'stage') { const n = Math.min(300, c.n + 1); if (WEB() && n > CONFIG.webStageLimit) V.sheet = 'getapp'; else start('stage', n); } else { const n = c.n, used = c.contUsed; start('endless', n); V.cur.contUsed = used; } }
   else if (a === 'share') {
     const p = c.p, eq = p.eqs[0], n = c.tries + 1, sq = '🟥'.repeat(Math.min(4, n - 1)) + '🟩';
-    const text = t().shareText(dailyNo(c.date), `${eqText(eq[0])} = ${eq[1]}`, sq, n, c.hinted, streak());
+    const text = t().shareText(dailyNo(c.date), `${eqText(eq[0], eq[2])} = ${eq[1]}`, sq, n, c.hinted, streak());
     const full = CONFIG.shareUrl ? text + '\n' + CONFIG.shareUrl : text;
     if (!Native.post('share', { text: full })) {
       if (navigator.share) navigator.share({ text: full }).catch(() => {});
@@ -676,18 +683,18 @@ document.getElementById('app').addEventListener('click', ev => {
     }
   }
   else if (!playing) return;
-  else if (a === 'pick') { const i = Number(v), p = c.p; if (i === p.ans) win(); else { c.out.push(i); const f = failing(p.eqs, p.choices[i]); miss(nearMsg(p.eqs, p.choices[i]) + explain(p.eqs[f.i][0], p.choices[i]), f); } }
+  else if (a === 'pick') { const i = Number(v), p = c.p; if (i === p.ans) win(); else { c.out.push(i); const f = failing(p.eqs, p.choices[i]); miss(nearMsg(p.eqs, p.choices[i]) + explain(p.eqs[f.i][0], p.choices[i], p.eqs[f.i][2]), f); } }
   else if (a === 'opt') {
     const i = Number(v), p = c.p;
     if (i === p.ans) win();
-    else { c.out.push(i); const s0 = calc(p.eq, p.rules).steps[0], n0 = p.eq.length - s0.a.length + 1; miss(p.eq.length > 2 ? t().firstStep(`${eqShort(p.eq.slice(0, n0))} → ${s0.a[0]}`, byLabel(p, s0.by)) : t().wrongCalc); }
+    else { c.out.push(i); const s0 = calc(p.eq, p.rules, p.ops).steps[0], n0 = p.eq.length - s0.a.length + 1; miss(p.eq.length > 2 ? t().firstStep(`${eqShort(p.eq.slice(0, n0), p.ops)} → ${s0.a[0]}`, byLabel(p, s0.by)) : t().wrongCalc); }
   }
   else if (a === 'word') { const k = v[0]; if (!(c.lock && k === 'c')) { c.sel[k] = v.slice(2); c.msg = ''; c.bad = null; } }
   else if (a === 'unslot') { if (c.lock && v === 'c') c.err = false, c.msg = t().lockedByHint; else { c.sel[v] = null; c.msg = ''; c.bad = null; } }
   else if (a === 'emptyslot') c.err = false, c.msg = v === 'c' ? t().tapBlue : t().tapOrange;
   else if (a === 'decide') {
     const r = [c.sel.c, c.sel.e]; if (!r[0] || !r[1]) return; const f = failing(c.p.eqs, r);
-    if (!f) win(); else if (c.lastWrong === r.join('>')) { c.msg = explain(c.p.eqs[f.i][0], r); c.bad = f; } else { c.lastWrong = r.join('>'); miss(nearMsg(c.p.eqs, r) + explain(c.p.eqs[f.i][0], r), f); }
+    if (!f) win(); else if (c.lastWrong === r.join('>')) { c.msg = explain(c.p.eqs[f.i][0], r, c.p.eqs[f.i][2]); c.bad = f; } else { c.lastWrong = r.join('>'); miss(nearMsg(c.p.eqs, r) + explain(c.p.eqs[f.i][0], r, c.p.eqs[f.i][2]), f); }
   }
   else if (a === 'hint') {
     if (Date.now() - (V.hintAt || 0) < 500) return; V.hintAt = Date.now();               // 二度押しで2個減らない
