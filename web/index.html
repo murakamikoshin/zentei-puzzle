@@ -904,7 +904,7 @@ const audio = () => (AC = AC || new (window.AudioContext || window.webkitAudioCo
 // 読めないとき(ファイルの直接読み込みが許されていない等)は audio タグにもどる。
 // 音量は効果音より 8〜10dB 小さく。入るときは2秒かけて、正解の音の間は少し下げる(ダッキング)。
 const BGM = { el: null, ok: false, buf: null, src: null, gain: null, on: false, mode: '' };
-const BGM_VOL = 0.32;
+const BGM_VOL = 0.2;   // 曲(ひなげし)は平均 -14dBFS。効果音より 8〜10dB 小さく聞こえる大きさ
 function bgmLoad() {
   if (!(Native.has() || location.hash === '#all')) return;                                 // ブラウザ版はBGMなし(読みにも行かない)
   const fallback = () => { try { const el = new Audio(); el.loop = true; el.volume = BGM_VOL; el.preload = 'auto';
@@ -913,18 +913,28 @@ function bgmLoad() {
   try {
     const x = new XMLHttpRequest(); x.open('GET', 'bgm.mp3'); x.responseType = 'arraybuffer';
     x.onload = () => { if (!x.response || !x.response.byteLength) return fallback();
-      try { audio().decodeAudioData(x.response, b => { BGM.buf = b; BGM.ok = true; BGM.mode = 'wa'; bgmStart(); if (V.view === 'set') render(); }, fallback); } catch (e) { fallback(); } };
+      try { audio().decodeAudioData(x.response, b => { BGM.buf = b; BGM.loop = loopPoints(b); BGM.ok = true; BGM.mode = 'wa'; bgmStart(); if (V.view === 'set') render(); }, fallback); } catch (e) { fallback(); } };
     x.onerror = fallback; x.send();
   } catch (e) { fallback(); }
 }
 bgmLoad();
+// MP3 の頭と終わりに入る無音(エンコーダの余白)を飛ばしてループする。そのままだとつなぎ目で一瞬途切れる
+function loopPoints(buf) {
+  try {
+    const d = buf.getChannelData(0), e = buf.numberOfChannels > 1 ? buf.getChannelData(1) : d, th = 1e-4, n = d.length;
+    let a = 0; while (a < n && Math.abs(d[a]) < th && Math.abs(e[a]) < th) a++;
+    let z = n - 1; while (z > a && Math.abs(d[z]) < th && Math.abs(e[z]) < th) z--;
+    if (z - a < buf.sampleRate) return [0, buf.duration];                                    // 1秒未満なら触らない
+    return [a / buf.sampleRate, (z + 1) / buf.sampleRate];
+  } catch (err) { return [0, buf.duration]; }
+}
 function bgmStart() {
   if (V.adOn || !P.bgm || !BGM.ok || document.hidden || BGM.on) return;
   try {
     if (BGM.mode === 'wa') {
       const ctx = audio(); if (ctx.state === 'suspended') ctx.resume();
       BGM.gain = ctx.createGain(); BGM.gain.gain.setValueAtTime(0.0001, ctx.currentTime); BGM.gain.gain.exponentialRampToValueAtTime(BGM_VOL, ctx.currentTime + 2);
-      BGM.src = ctx.createBufferSource(); BGM.src.buffer = BGM.buf; BGM.src.loop = true; BGM.src.connect(BGM.gain).connect(ctx.destination); BGM.src.start();
+      BGM.src = ctx.createBufferSource(); BGM.src.buffer = BGM.buf; BGM.src.loop = true; const lp = BGM.loop || [0, BGM.buf.duration]; BGM.src.loopStart = lp[0]; BGM.src.loopEnd = lp[1]; BGM.src.connect(BGM.gain).connect(ctx.destination); BGM.src.start(0, lp[0]);
     } else if (BGM.el) { const p = BGM.el.play(); if (p && p.catch) p.catch(() => { BGM.on = false; }); }
     BGM.on = true;
   } catch (e) { BGM.on = false; }
@@ -953,6 +963,19 @@ function tone(freqs, dur) {
   try {
     audio(); const t0 = AC.currentTime;
     freqs.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(), a = t0 + i * dur; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, a); g.gain.exponentialRampToValueAtTime(0.14, a + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, a + dur + 0.08); o.connect(g); g.connect(AC.destination); o.start(a); o.stop(a + dur + 0.1); });
+  } catch (e) {}
+}
+
+// 操作の効果音(控えめ。正解・まちがいより小さく短く)。kind: place=カードを置く / lift=外す / hint=ヒント / next=つぎへ
+function sfx(kind) {
+  if (!P.sound) return;
+  try {
+    audio(); const t0 = AC.currentTime;
+    const blip = (f0, f1, dur, vol, type, at) => { const o = AC.createOscillator(), g = AC.createGain(), a = t0 + (at || 0); o.type = type || 'triangle'; o.frequency.setValueAtTime(f0, a); o.frequency.exponentialRampToValueAtTime(f1, a + dur); g.gain.setValueAtTime(0.0001, a); g.gain.exponentialRampToValueAtTime(vol, a + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, a + dur); o.connect(g); g.connect(AC.destination); o.start(a); o.stop(a + dur + 0.02); };
+    if (kind === 'place') blip(520, 300, 0.09, 0.11);                          // コトッ(下がる短い音)
+    else if (kind === 'lift') blip(380, 520, 0.06, 0.05);                      // 外す(上がる小さな音)
+    else if (kind === 'hint') { blip(784, 784, 0.12, 0.06, 'sine'); blip(988, 988, 0.16, 0.06, 'sine', 0.09); }
+    else if (kind === 'next') blip(660, 600, 0.07, 0.05, 'sine');
   } catch (e) {}
 }
 
@@ -1058,7 +1081,7 @@ function sheetHtml() {
   const s = V.sheet, T = t(), c = V.cur; if (!s) return '';
   const free = P.premium || !Native.has();
   const waiting = V.wait ? ' disabled' : '', note = V.notice ? `<p class="notice">${V.notice}</p>` : '';
-  if (s === 'license') return `<div class="sheet"><strong class="plainh">${T.license}</strong><p class="small">${T.licenseText}</p><button class="ghost2" data-a="closesheet">${T.close}</button></div>`;
+  if (s === 'license') return `<div class="sheet"><strong class="plainh">${T.license}</strong><p class="small">${T.licenseText}${BGM.ok ? '<br>BGM: “Hinageshi” by Wataru Yuki (OpenTracks, formerly DOVA-SYNDROME)' : ''}</p><button class="ghost2" data-a="closesheet">${T.close}</button></div>`;
   if (s === 'getapp') return `<div class="sheet"><strong class="plainh">${T.webEnd}</strong><p>${T.webEndNote}</p>` + (CONFIG.appStoreUrl ? `<button class="go" data-a="getapp">${T.getApp}</button>` : '') + `<button class="ghost2" data-a="home">${T.home}</button></div>`;
   if (s === 'nohint') {
     if (WEB()) return `<div class="sheet"><strong class="plainh">${T.noHint}</strong><p>${T.webHint}</p>` + (CONFIG.appStoreUrl ? `<button class="go" data-a="getapp">${T.getApp}</button>` : '') + `<button class="ghost2" data-a="closesheet">${T.close}</button></div>`;
@@ -1251,7 +1274,7 @@ document.getElementById('app').addEventListener('click', ev => {
   else if (a === 'repair') askReward('streak');
   else if (a === 'closesheet') V.sheet = null;
   else if (a === 'gethint') askReward('hint');
-  else if (a === 'next') { V.promo = false; Native.post('breakpoint'); if (c.mode === 'stage') { const n = Math.min(300, c.n + 1); if (WEB() && n > CONFIG.webStageLimit) V.sheet = 'getapp'; else start('stage', n); } else { const n = c.n, used = c.contUsed; start('endless', n); V.cur.contUsed = used; } }
+  else if (a === 'next') { V.promo = false; sfx('next'); Native.post('breakpoint'); if (c.mode === 'stage') { const n = Math.min(300, c.n + 1); if (WEB() && n > CONFIG.webStageLimit) V.sheet = 'getapp'; else start('stage', n); } else { const n = c.n, used = c.contUsed; start('endless', n); V.cur.contUsed = used; } }
   else if (a === 'share') {
     const p = c.p, eq = p.eqs[0], n = c.tries + 1, sq = '🟥'.repeat(Math.min(4, n - 1)) + '🟩';
     const text = t().shareText(dailyNo(c.date), `${eqText(eq[0], eq[2])} = ${eq[1]}`, sq, n, c.hinted, streak());
@@ -1268,8 +1291,8 @@ document.getElementById('app').addEventListener('click', ev => {
     if (i === p.ans) win();
     else { c.out.push(i); const s0 = calc(p.eq, p.rules, p.ops).steps[0], n0 = p.eq.length - s0.a.length + 1; miss(p.eq.length > 2 ? t().firstStep(`${eqShort(p.eq.slice(0, n0), p.ops)} → ${s0.a[0]}`, byLabel(p, s0.by)) : t().wrongCalc); }
   }
-  else if (a === 'word') { const k = v[0]; if (!(c.lock && k === 'c')) { c.sel[k] = v.slice(2); c.msg = ''; c.bad = null; } }
-  else if (a === 'unslot') { if (c.lock && v === 'c') c.err = false, c.msg = t().lockedByHint; else { c.sel[v] = null; c.msg = ''; c.bad = null; } }
+  else if (a === 'word') { const k = v[0]; if (!(c.lock && k === 'c')) { c.sel[k] = v.slice(2); c.msg = ''; c.bad = null; sfx('place'); } }
+  else if (a === 'unslot') { if (c.lock && v === 'c') c.err = false, c.msg = t().lockedByHint; else { sfx('lift'); c.sel[v] = null; c.msg = ''; c.bad = null; } }
   else if (a === 'emptyslot') c.err = false, c.msg = v === 'c' ? t().tapBlue : t().tapOrange;
   else if (a === 'decide') {
     const r = [c.sel.c, c.sel.e]; if (!r[0] || !r[1]) return; const f = failing(c.p.eqs, r);
@@ -1279,14 +1302,14 @@ document.getElementById('app').addEventListener('click', ev => {
     if (Date.now() - (V.hintAt || 0) < 500) return; V.hintAt = Date.now();               // 二度押しで2個減らない
     const kind = nextHint(c), T = t(), p = c.p;
     if (!kind) { c.err = false; c.msg = T.noMoreHint; render(); return; }
-    if (kind === 'condFree') { c.sel.c = p.ans[0]; c.lock = true; c.err = false, c.msg = T.hintCond(flat(ph().c[p.ans[0]])); c.bad = null; render(); return; }
+    if (kind === 'condFree') { sfx('hint'); c.sel.c = p.ans[0]; c.lock = true; c.err = false, c.msg = T.hintCond(flat(ph().c[p.ans[0]])); c.bad = null; render(); return; }
     if (!P.premium && P.hints <= 0) V.sheet = 'nohint';
     else {
       if (kind === 'cond') { c.sel.c = p.ans[0]; c.lock = true; c.err = false, c.msg = T.hintCond(flat(ph().c[p.ans[0]])); }                 // 正しい条件カードを入れる
       else if (kind === 'dropE') { c.sel.c = p.ans[0]; c.lock = true; const h = p.hand.find(x => x[0] === 'e' && x.slice(2) !== p.ans[1] && !c.gone.includes(x)); c.gone.push(h); if (c.sel.e === h.slice(2)) c.sel.e = null; c.err = false, c.msg = T.hintDrop; }   // ちがう効果カードを1枚消す
       else if (kind === 'eff') { c.sel.c = p.ans[0]; c.sel.e = p.ans[1]; c.lock = true; c.err = false, c.msg = T.hintEff(flat(ph().e[p.ans[1]])); }   // 最後のヒント: 正しい効果カードも入れる
       else { const n = (p.choices || p.opts).length; for (let i = 0; i < n; i++) if (i !== p.ans && !c.out.includes(i)) { c.out.push(i); break; } c.err = false, c.msg = T.hintDrop; }
-      c.hinted = true; c.bad = null; if (!P.premium) P.hints--; keepHint(c);
+      c.hinted = true; c.bad = null; if (!P.premium) P.hints--; keepHint(c); sfx('hint');
       if (c.mode === 'daily') P.dtry = { d: c.date, t: c.tries, h: true };
       save();
     }
@@ -1323,8 +1346,8 @@ window.addEventListener('pointerup', ev => {
   const s = slotAt(ev.clientX, ev.clientY), d = drag, c = V.cur; endDrag(); swallow = true; setTimeout(() => { swallow = false; }, 0);
   if (c && !c.won && !c.over) {
     const k = s ? s.dataset.k : null;
-    if (!d.from && k === d.k && !(c.lock && k === 'c')) { c.sel[k] = d.w; c.msg = ''; c.bad = null; }      // 手札から自分の枠へ
-    else if (d.from && k !== d.from && !(c.lock && d.from === 'c')) { c.sel[d.from] = null; c.msg = ''; c.bad = null; }                   // 枠の外へ出したら手札に戻る
+    if (!d.from && k === d.k && !(c.lock && k === 'c')) { c.sel[k] = d.w; c.msg = ''; c.bad = null; sfx('place'); }      // 手札から自分の枠へ
+    else if (d.from && k !== d.from && !(c.lock && d.from === 'c')) { c.sel[d.from] = null; c.msg = ''; c.bad = null; sfx('lift'); }                   // 枠の外へ出したら手札に戻る
   }
   render();
 });

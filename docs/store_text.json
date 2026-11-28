@@ -1,0 +1,43 @@
+{
+  "_note": "App Store のバージョン情報(1.0)。キーワードは100文字以内、アプリ名・サブタイトルと重ねない。効能(脳が若返る・認知症予防・脳年齢など)はうたわない。広告と購入があることを書く。tools/asc_fill_version.mjs が流し込む",
+  "common": {
+    "supportUrl": "https://koshinstudio.com/zentei/contact/",
+    "marketingUrl": "https://koshinstudio.com/",
+    "copyright": "2026 Koshin Studio"
+  },
+  "ja": {
+    "promotionalText": "1+1=4 が正しくなるルールって？ カードを2枚選ぶだけの、ひらめき系パズル。毎日の1問と、10問で段位がわかる「前提検定」も。",
+    "keywords": "計算,論理,頭の体操,ロジック,算数,数字,ひらめき,謎解き,数学,クイズ,大人,暇つぶし,数式,シニア,思考力",
+    "description": "1+1=4？ まちがった式を、正しくする「前提」を作るパズルです。\n\n青い「条件」カードと、朱色の「効果」カードを1枚ずつ選んで、前提を作ります。\nたとえば「同じ数字どうしは → 答えが4になる」。この前提なら、1+1=4 も 2+2=4 も正しくなります。\n並んだ式がぜんぶ正しくなる前提は、どれでしょう？\n\n■ 遊び方\n・カードを枠に入れて「これで決定」\n・式は左から2つずつ計算。途中の答えにも前提が使われます\n・まちがえると、合わない式に赤ペンで印がつきます\n\n■ 300ステージ\n・最初は誰でも解ける導入から。中盤からは、式1本では決まらない歯ごたえのある問題に\n・足し算に加えて、かけ算・ひき算の式も登場します\n\n■ 毎日・腕だめし\n・今日の1問：毎日1問。今週の丸と連続日数がたまります\n・エンドレス：まちがえるまで何問続けられるか\n・前提検定：ヒントなしの10問タイムアタックで段位を判定。3分で何問解けるかのモードも\n・前提ノート：解いた前提が、番号つきでノートに集まります\n\n■ やさしい作り\n・文字の大きさを「大きい」にできます\n・ライフ制・待ち時間なし。好きなだけ遊べます\n・7言語に対応（日本語・英語・中国語 簡体字／繁体字・韓国語・スペイン語・ポルトガル語）\n\n■ 広告と購入について\n・無料で遊べます。広告が表示されます（ヒントの補充などの動画は、見るかどうかを選べます）\n・アプリ内で「広告なし＋ヒント使い放題」（買い切り）と「ヒント10個」を購入できます\n\n頭の体操に、すきま時間の1問にどうぞ。"
+  },
+  "en": {
+    "promotionalText": "What rule makes 1+1=4 true? Pick two cards and make every equation right. Plus a daily puzzle and a 10-puzzle Rule Test that gives you a grade.",
+    "keywords": "brain teaser,math,riddle,numbers,equation,arithmetic,mind game,daily,think,calculation,clever",
+    "description": "1+1=4? Make it true.\n\nIn this logic puzzle you write the rule. Pick one blue \"condition\" card and one orange \"effect\" card to make a rule, like \"If both numbers are the same → the answer is 4\". With that rule, 1+1=4 and 2+2=4 are both true.\nWhich rule makes every equation on the page true?\n\nHOW TO PLAY\n• Put the cards in the slots and tap Check\n• Equations are worked out two numbers at a time, left to right, and your rule applies to the running result too\n• If you're wrong, a red pen marks the equations that don't work\n\n300 STAGES\n• Starts gently, then gets tricky: later puzzles can't be solved from a single equation\n• Addition, multiplication and subtraction\n\nDAILY AND CHALLENGES\n• Daily puzzle: one a day, with this week's checkmarks and your streak\n• Endless: how far can you go without a mistake?\n• Rule Test: 10 puzzles, no hints, against the clock, for a grade from E to S+. Plus a 3-minute mode\n• Rule Notebook: every rule you discover is collected and numbered\n\nEASY ON THE EYES\n• Large text option\n• No lives, no waiting\n• 7 languages\n\nADS AND PURCHASES\n• Free to play with ads (videos for extra hints are optional)\n• In-app purchases: \"No Ads + Unlimited Hints\" (one-time) and \"10 Hints\""
+  },
+  "zh-Hans": {
+    "promotionalText": "什么样的规则能让 1+1=4 成立？只要选两张卡，让所有算式都成立。每天一题，还有10题定段位的「前提检定」。",
+    "keywords": "脑力,数学,逻辑,谜题,益智,算术,数字,计算,思维,烧脑,每日一题,算式,动脑",
+    "description": "1+1=4？让错误的算式成立的「前提」，由你来定。\n\n从蓝色的「条件」卡和橙色的「效果」卡中各选一张，组成一个前提。\n例如「两个数字相同时 → 答案是4」。有了这个前提，1+1=4 和 2+2=4 都成立。\n什么样的前提能让所有算式都成立呢？\n\n■ 玩法\n・把卡片放进格子，点「确定」\n・算式从左到右两个两个地计算，中间的结果也会用到前提\n・答错时，红笔会标出不成立的算式\n\n■ 300关\n・从人人都会的入门开始，中段起是只看一个算式解不出来的难题\n・除了加法，还有乘法和减法\n\n■ 每日与挑战\n・每日一题：每天一题，记录本周的圆圈和连续天数\n・无尽模式：看你能连续答对多少题\n・前提检定：不用提示，10题计时，评定段位。还有3分钟挑战\n・前提笔记：解开的前提会编号收集在笔记里\n\n■ 贴心设计\n・可以把文字调大\n・没有体力限制，不用等待\n・支持7种语言\n\n■ 关于广告和购买\n・免费游玩，会显示广告（补充提示等视频广告可自愿观看）\n・可在应用内购买「去广告＋无限提示」（一次性）和「提示10个」"
+  },
+  "zh-Hant": {
+    "promotionalText": "什麼樣的規則能讓 1+1=4 成立？只要選兩張卡，讓所有算式都成立。每天一題，還有10題定段位的「前提檢定」。",
+    "keywords": "腦力,數學,邏輯,謎題,益智,算術,數字,計算,思維,燒腦,每日一題,動腦",
+    "description": "1+1=4？讓錯誤的算式成立的「前提」，由你來定。\n\n從藍色的「條件」卡和橘色的「效果」卡中各選一張，組成一個前提。\n例如「兩個數字相同時 → 答案是4」。有了這個前提，1+1=4 和 2+2=4 都成立。\n什麼樣的前提能讓所有算式都成立呢？\n\n■ 玩法\n・把卡片放進格子，點「確定」\n・算式從左到右兩個兩個地計算，中間的結果也會用到前提\n・答錯時，紅筆會標出不成立的算式\n\n■ 300關\n・從人人都會的入門開始，中段起是只看一個算式解不出來的難題\n・除了加法，還有乘法和減法\n\n■ 每日與挑戰\n・每日一題：每天一題，記錄本週的圓圈和連續天數\n・無盡模式：看你能連續答對多少題\n・前提檢定：不用提示，10題計時，評定段位。還有3分鐘挑戰\n・前提筆記：解開的前提會編號收集在筆記裡\n\n■ 貼心設計\n・可以把文字調大\n・沒有體力限制，不用等待\n・支援7種語言\n\n■ 關於廣告和購買\n・免費遊玩，會顯示廣告（補充提示等影片廣告可自願觀看）\n・可在應用程式內購買「移除廣告＋無限提示」（一次性）和「提示10個」"
+  },
+  "ko": {
+    "promotionalText": "1+1=4가 맞으려면 어떤 규칙이 필요할까요? 카드 두 장으로 모든 식을 맞추는 퍼즐. 매일 한 문제와, 10문제로 단을 알아보는 '전제 검정'도.",
+    "keywords": "수학,논리,퀴즈,계산,숫자,산수,수식,추리,두뇌게임,매일,생각,머리쓰기",
+    "description": "1+1=4? 틀린 식을 맞게 만드는 '전제'를 만드는 퍼즐입니다.\n\n파란 '조건' 카드와 주황 '효과' 카드를 한 장씩 골라 전제를 만듭니다.\n예를 들어 '같은 숫자끼리는 → 답이 4가 된다'. 이 전제라면 1+1=4도 2+2=4도 맞습니다.\n모든 식이 맞게 되는 전제는 무엇일까요?\n\n■ 하는 법\n・카드를 칸에 넣고 '확인'\n・식은 왼쪽부터 두 개씩 계산하고, 중간 답에도 전제가 적용됩니다\n・틀리면 맞지 않는 식에 빨간 펜으로 표시해 줍니다\n\n■ 300스테이지\n・누구나 풀 수 있는 도입부터. 중반부터는 식 하나로는 풀리지 않는 문제가\n・덧셈에 더해 곱셈・뺄셈도 나옵니다\n\n■ 매일・도전\n・오늘의 문제: 하루 한 문제. 이번 주 동그라미와 연속 일수가 쌓입니다\n・엔드리스: 틀릴 때까지 몇 문제를 풀 수 있을까\n・전제 검정: 힌트 없이 10문제 타임어택으로 단을 판정. 3분 모드도\n・전제 노트: 푼 전제가 번호와 함께 노트에 모입니다\n\n■ 편한 화면\n・글자를 크게 할 수 있어요\n・하트 제한・대기 시간 없음\n・7개 언어 지원\n\n■ 광고와 구매\n・무료로 즐길 수 있으며 광고가 표시됩니다(힌트 충전 등 동영상은 선택해서 볼 수 있어요)\n・앱 안에서 '광고 제거 + 힌트 무제한'(1회 구매)과 '힌트 10개'를 구매할 수 있습니다"
+  },
+  "es": {
+    "promotionalText": "¿Qué regla hace que 1+1=4 sea verdad? Elige dos cartas y haz que todas las cuentas cuadren. Con reto diario y un examen de 10 retos que te da una nota.",
+    "keywords": "acertijo,matemáticas,mental,números,cálculo,ecuación,aritmética,ingenio,reto diario,pensar,cerebro",
+    "description": "¿1+1=4? Hazlo verdad.\n\nEn este juego de lógica, tú creas la regla. Elige una carta azul de \"condición\" y una carta naranja de \"efecto\", por ejemplo: \"Si los dos números son iguales → el resultado es 4\". Con esa regla, 1+1=4 y 2+2=4 son verdad.\n¿Qué regla hace que todas las cuentas sean correctas?\n\nCÓMO SE JUEGA\n• Pon las cartas en las casillas y toca Verificar\n• Las cuentas se resuelven de izquierda a derecha, de dos en dos, y la regla se aplica también al resultado parcial\n• Si fallas, un bolígrafo rojo marca las cuentas que no cuadran\n\n300 NIVELES\n• Empieza fácil y luego se complica: con una sola cuenta no basta\n• Sumas, multiplicaciones y restas\n\nRETO DIARIO Y DESAFÍOS\n• Reto del día: uno al día, con tu racha\n• Sin fin: ¿cuántos seguidos sin fallar?\n• Examen de reglas: 10 retos sin pistas contra el reloj, con nota de E a S+. También un modo de 3 minutos\n• Cuaderno de reglas: cada regla que descubres queda guardada y numerada\n\nCÓMODO\n• Opción de texto grande\n• Sin vidas ni esperas\n• 7 idiomas\n\nANUNCIOS Y COMPRAS\n• Gratis con anuncios (los videos para conseguir pistas son opcionales)\n• Compras dentro de la app: \"Sin anuncios + pistas sin fin\" (pago único) y \"10 pistas\""
+  },
+  "pt": {
+    "promotionalText": "Que regra faz 1+1=4 ser verdade? Escolha duas cartas e deixe todas as contas certas. Com desafio diário e uma prova de 10 desafios que dá uma nota.",
+    "keywords": "enigma,matemática,mental,números,cálculo,equação,aritmética,raciocínio,desafio diário,cérebro",
+    "description": "1+1=4? Faça ser verdade.\n\nNeste jogo de lógica, você cria a regra. Escolha uma carta azul de \"condição\" e uma carta laranja de \"efeito\", por exemplo: \"Se os dois números forem iguais → o resultado é 4\". Com essa regra, 1+1=4 e 2+2=4 ficam certas.\nQue regra deixa todas as contas certas?\n\nCOMO JOGAR\n• Coloque as cartas nos espaços e toque em Conferir\n• As contas são feitas da esquerda para a direita, de duas em duas, e a regra vale também para o resultado parcial\n• Se errar, uma caneta vermelha marca as contas que não batem\n\n300 FASES\n• Começa fácil e depois complica: uma conta sozinha não basta\n• Soma, multiplicação e subtração\n\nDESAFIO DIÁRIO E MAIS\n• Desafio do dia: um por dia, com sua sequência\n• Infinito: quantos seguidos sem errar?\n• Prova de regras: 10 desafios sem dicas contra o relógio, com nota de E a S+. Também um modo de 3 minutos\n• Caderno de regras: cada regra que você descobre fica guardada e numerada\n\nCONFORTÁVEL\n• Opção de texto grande\n• Sem vidas nem espera\n• 7 idiomas\n\nANÚNCIOS E COMPRAS\n• Grátis com anúncios (os vídeos para ganhar dicas são opcionais)\n• Compras no app: \"Sem anúncios + dicas sem fim\" (compra única) e \"10 dicas\""
+  }
+}

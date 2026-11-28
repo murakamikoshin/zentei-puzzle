@@ -20,6 +20,15 @@ jobs:
           ./tools/build.sh
           git diff --exit-code web/index.html || { echo "index.html が古い。./tools/build.sh してからコミットする"; exit 1; }
           node web/test.js
+      # BGM(OpenTracks の曲)は、公開リポジトリで配布しないよう暗号化して置いている。ビルドのときだけ戻す
+      - name: Restore BGM
+        env:
+          BGM_KEY: ${{ secrets.BGM_KEY }}
+        run: |
+          if [ -z "$BGM_KEY" ]; then echo "::error::BGM_KEY がない(BGM なしのビルドになるので止める)"; exit 1; fi
+          printf '%s' "$BGM_KEY" > "$RUNNER_TEMP/bgm_key"
+          openssl enc -d -aes-256-cbc -pbkdf2 -in ios/bgm.mp3.enc -out ios/ZenteiPuzzle/bgm.mp3 -pass file:"$RUNNER_TEMP/bgm_key"
+          rm -f "$RUNNER_TEMP/bgm_key"; ls -la ios/ZenteiPuzzle/bgm.mp3
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Generate project

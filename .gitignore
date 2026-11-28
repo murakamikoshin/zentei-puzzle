@@ -15,3 +15,4 @@ serviceAccount*.json
 ZenteiPuzzle.xcodeproj/xcuserdata/
 ZenteiPuzzle.xcodeproj/project.xcworkspace/xcuserdata/
 ZenteiPuzzle.xcodeproj/
+ios/ZenteiPuzzle/bgm.mp3
