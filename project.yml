@@ -1,5 +1,5 @@
-# Xcode プロジェクトの元。.xcodeproj は `xcodegen generate` で作る(手で直さない)。
-# Xcode Cloud がプロジェクトを見つけられるように .xcodeproj もコミットするが、ci_scripts/ci_post_clone.sh で毎回作り直す(こちらが正)。
+# Xcode プロジェクトの元。.xcodeproj は `xcodegen generate` で作る(手で直さない・コミットしない)。
+# 提出用のビルドは GitHub Actions(.github/workflows/testflight.yml)で Xcode 26 を使って作り、TestFlight へ送る。
 name: ZenteiPuzzle
 options:
   bundleIdPrefix: com.koshin
@@ -226,7 +226,7 @@ targets:
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"          # iPhone のみ(iPad を含めると全向き対応を求められる)
         MARKETING_VERSION: "1.0.0"
-        CURRENT_PROJECT_VERSION: "1"         # Xcode Cloud がビルド番号を自動で振る
+        CURRENT_PROJECT_VERSION: "1"         # Actions のビルドでは実行番号で上書きする
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
         INFOPLIST_KEY_UIRequiresFullScreen: YES

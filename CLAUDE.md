@@ -6,4 +6,4 @@
   - web/ を直したら `./tools/build.sh` → `node web/test.js` → `python3 tests/e2e.py`（両方OKになるまで）
   - `web/stages.js`・乱数の種・保存キー `zentei-v2` は変えない
 - オーナー本人にしかできない手続き（HANDOFF §0.5: 有料App契約・税務・口座、AdMobアカウント、ドメインへのファイル設置など）は、手順を短く書いて頼む。代わりにやったことにしない
-- オーナーのMacは2017年製・Xcode 15.2。提出用ビルドは Xcode Cloud で。GitHub Actions の無料枠は使い切っている
+- オーナーのMacは2017年製・Xcode 15.2。提出用ビルドは GitHub Actions（公開リポジトリなので無料。`.github/workflows/testflight.yml`）で TestFlight へ。確認は TestFlight の実機だけ

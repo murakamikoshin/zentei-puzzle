@@ -7,7 +7,7 @@
 
 ## 0. 前提
 - オーナーの Mac は 2017年製・Xcode 15.2。App Store 提出には Xcode 26（iOS 26 SDK）が必要なので、手元ではビルドできない
-- GitHub Actions の無料枠は使い切っている。選択肢: (a) Xcode Cloud（Apple Developer Program に月25時間込み）(b) 有料の macOS ランナー (c) 新しい Mac を借りる。**おすすめは Xcode Cloud**（追加費用なし、TestFlight まで一本）
+- 提出用のビルドは GitHub Actions（`.github/workflows/testflight.yml`、Xcode 26）で作って TestFlight に送る。リポジトリが公開なので Actions は無料（2026-11 にオーナーが決定。Xcode Cloud は使わない）
 - 確認は TestFlight の実機で行う
 - web/ を直したら必ず `./tools/build.sh` → `node web/test.js` → `python3 tests/e2e.py`（両方「全部OK」）。`web/stages.js`・乱数の種・保存キーは変えない
 
@@ -28,7 +28,7 @@
    - `CFBundleDisplayName`（ホーム画面の名前）は全言語「1+1=4」（短く、どの言語でも通じる）
    - `ITSAppUsesNonExemptEncryption` = NO
    - `GADApplicationIdentifier`、`SKAdNetworkItems`（Google の最新リスト）、`NSUserTrackingUsageDescription`（7言語。例 ja「広告を最適化するために使います。許可しなくても遊べます」）
-- 完了の条件: Xcode Cloud で Archive が通り、TestFlight で起動してステージ1が遊べる。Swift の警告・エラーなし（Swift 6 の並行性チェックで怒られたら Coordinator の @MainActor まわりを直す。`decidePolicyFor` が iOS 26 SDK で「ほぼ一致」の警告になったら、SDK のシグネチャに合わせる）
+- 完了の条件: GitHub Actions で Archive が通り、TestFlight で起動してステージ1が遊べる。Swift の警告・エラーなし（Swift 6 の並行性チェックで怒られたら Coordinator の @MainActor まわりを直す。`decidePolicyFor` が iOS 26 SDK で「ほぼ一致」の警告になったら、SDK のシグネチャに合わせる）
 
 ## 2. AdMob / UMP / ATT（Swift の `TODO(AdMob)` を埋める）
 - SDK: Google Mobile Ads（SPM）。UMP は同梱

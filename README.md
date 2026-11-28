@@ -23,11 +23,11 @@ e2e はURLに `#all` を付けてブラウザ版の制限を外して検査し�
 
 ## iOSアプリにする手順
 - Xcode プロジェクトは `project.yml`（XcodeGen）が正。`.xcodeproj` は手で直さない。作り直し: `~/.local/xcodegen-dl/xcodegen/bin/xcodegen generate`
-- `.xcodeproj` もコミットしてある（Xcode Cloud がプロジェクトを見つけるため）。Xcode Cloud では `ci_scripts/ci_post_clone.sh` が毎回作り直す
+- `.xcodeproj` はコミットしない。提出用のビルドは GitHub Actions（`.github/workflows/testflight.yml`、Xcode 26）で作って TestFlight に送る。公開リポジトリなので無料。実行: `gh workflow run testflight.yml`（ほかのアプリのビルドと同時に走らせない）
 - 同梱されるもの: `ios/ZenteiPuzzle/` の中身（Swift・PrivacyInfo・アイコン・InfoPlist の7言語の翻訳）と `web/index.html`。BGM は `ios/ZenteiPuzzle/bgm.mp3` に置けば入る（Web 版には入らない）
 - iPhone のみ・縦固定・最低 iOS 15。Bundle ID `com.koshin.zentei`
 - アイコンは `tools/icon.html` から `node tools/make_icon.mjs` で作る
-- 手元（Xcode 15.2）の確認: `xcodebuild -project ZenteiPuzzle.xcodeproj -scheme ZenteiPuzzle -sdk iphoneos CODE_SIGNING_ALLOWED=NO build`。提出用は Xcode Cloud（Xcode 26）
+- 手元（Xcode 15.2）の確認: `xcodebuild -project ZenteiPuzzle.xcodeproj -scheme ZenteiPuzzle -sdk iphoneos CODE_SIGNING_ALLOWED=NO build`。提出用は GitHub Actions（Xcode 26）
 - 実機で確かめること: 進行がアプリ再起動後も残るか / ノッチまわりの余白 / ドラッグの感触 / 音と振動
 
 ## まだ入っていないもの

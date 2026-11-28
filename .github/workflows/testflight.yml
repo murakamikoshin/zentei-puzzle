@@ -1,0 +1,60 @@
+# GitHub Actions(Xcode 26 の macOS ランナー)でビルドして TestFlight へ送る。弾幕メーカーと同じ形。
+# 公開リポジトリなので Actions は無料。手動実行: Actions タブ → TestFlight → Run workflow(または gh workflow run testflight.yml)
+# ビルドのたびに開発用の証明書が1枚作られるので、ほかのアプリのビルドと同時に走らせない(1本ずつ)。
+# 必要な Secrets: ASC_KEY_ID / ASC_ISSUER_ID / ASC_KEY_P8_BASE64(App Store Connect API キー)
+name: TestFlight
+on: workflow_dispatch
+concurrency: testflight
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 26
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.6.app
+          xcodebuild -version
+      # ゲーム本体の検算。コミットされた index.html が web/ の元ファイルから作り直したものと同じかも確かめる
+      - name: Web tests
+        run: |
+          ./tools/build.sh
+          git diff --exit-code web/index.html || { echo "index.html が古い。./tools/build.sh してからコミットする"; exit 1; }
+          node web/test.js
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: App Store Connect API key
+        env:
+          KEY: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+        run: |
+          mkdir -p ~/private_keys
+          echo "$KEY" | base64 --decode > ~/private_keys/AuthKey_${KEY_ID}.p8
+      - name: Revoke certificates made by earlier CI runs
+        continue-on-error: true
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: ASC_KEY_PATH=~/private_keys/AuthKey_${ASC_KEY_ID}.p8 node tools/asc_revoke_ci_certs.mjs
+      - name: Archive
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcodebuild archive -project ZenteiPuzzle.xcodeproj -scheme ZenteiPuzzle -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/app.xcarchive" \
+            -allowProvisioningUpdates -authenticationKeyPath ~/private_keys/AuthKey_${KEY_ID}.p8 \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} 2>&1 | tee "$RUNNER_TEMP/archive.log" | grep -E "error:|warning:.*ZenteiPuzzle/|ARCHIVE" ; test ${PIPESTATUS[0]} -eq 0
+      - name: Export and upload to TestFlight
+        env:
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportOptionsPlist ci/ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" -allowProvisioningUpdates \
+            -authenticationKeyPath ~/private_keys/AuthKey_${KEY_ID}.p8 -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+      - name: Archive log
+        if: failure()
+        run: tail -200 "$RUNNER_TEMP/archive.log" || true

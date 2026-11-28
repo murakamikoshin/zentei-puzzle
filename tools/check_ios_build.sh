@@ -1,6 +1,6 @@
 #!/bin/bash
 # この Mac(Xcode 15.2)で iOS の外枠がビルドできるか確かめる。広告 SDK だけ 11.2.0 に差し替える(13 は Xcode 26 が要る)。
-# 提出用のビルドは Xcode Cloud。 使い方: tools/check_ios_build.sh
+# 提出用のビルドは GitHub Actions(.github/workflows/testflight.yml)。 使い方: tools/check_ios_build.sh
 set -e
 cd "$(dirname "$0")/.."
 python3 - <<'PY'
