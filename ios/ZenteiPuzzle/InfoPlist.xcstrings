@@ -1,5 +1,5 @@
 {
-  "sourceLanguage": "ja",
+  "sourceLanguage": "en",
   "version": "1.0",
   "strings": {
     "CFBundleDisplayName": {
@@ -8,7 +8,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "1+1=4"
+            "value": "前提パズル"
           }
         },
         "en": {

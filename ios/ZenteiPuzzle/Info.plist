@@ -39,7 +39,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>広告を最適化するために使います。許可しなくても遊べます。</string>
+	<string>Used to show more relevant ads. You can play without allowing it.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>
