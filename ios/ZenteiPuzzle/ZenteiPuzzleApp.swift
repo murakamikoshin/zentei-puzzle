@@ -20,7 +20,7 @@ import AVFoundation
 enum Config {
     static let premiumProductID = "com.koshin.zentei.premium"   // TODO: App Store Connect の App内課金ID に合わせる
     static let hintsProductID = "com.koshin.zentei.hints10"      // 消耗型「ヒント10個」(¥160)
-    static let appStoreID = "0000000000"                        // TODO: アプリIDが決まったら差し替える
+    static let appStoreID = "6840276053"                        // App Store Connect のアプリ ID(「1+1=4 前提パズル」)
     static let privacyURL = "https://koshinstudio.com/zentei/privacy"   // TODO: 公開したURLに差し替える(web/app.js の CONFIG と同じもの)
     static let contactURL = "https://koshinstudio.com/zentei/contact"   // TODO
 }

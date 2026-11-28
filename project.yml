@@ -206,7 +206,10 @@ targets:
     settings:
       configs:
         # いまは両方とも Google のテスト用 ID。AdMob でアプリと広告ユニットを作ったら、Release を本番 ID に替える(提出直前)
-        # TODO(AdMob): Release を本番の ID に
+        # TODO(AdMob): 提出直前に Release を下の本番 ID に替える(TestFlight の間に本物の広告を自分で押すと不正クリック扱いになるため)
+        #   アプリ ID:              ca-app-pub-3863314847163872~4632638209
+        #   リワード(zentei_rewarded):        ca-app-pub-3863314847163872/4220081371
+        #   インタースティシャル(zentei_interstitial): ca-app-pub-3863314847163872/2906999701
         Debug:
           ADMOB_APP_ID: ca-app-pub-3940256099942544~1458002511
           ADMOB_REWARDED_UNIT_ID: ca-app-pub-3940256099942544/1712485313
