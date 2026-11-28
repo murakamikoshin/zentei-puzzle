@@ -58,3 +58,8 @@ jobs:
       - name: Archive log
         if: failure()
         run: tail -200 "$RUNNER_TEMP/archive.log" || true
+      # 書き出し(署名・アップロード)で失敗したときの、Apple の詳しいログ
+      - name: Distribution logs
+        if: failure()
+        run: |
+          for f in $(find "${TMPDIR:-/tmp}" /var/folders -name 'IDEDistribution*.log' 2>/dev/null | head -5); do echo "== $f"; grep -iE "error|fail|denied|permission|forbidden|status|profile|certificate" "$f" | grep -v "^\s*$" | tail -60; done
