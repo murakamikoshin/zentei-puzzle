@@ -208,6 +208,31 @@ const FIXED = {
   300: { t: 'fill', eqs: [[[5, 3, 4], 13], [[8, 8, 8], 25], [[5, 9, 7], 22], [[8, 2, 5], 16]], hand: ['c:even', 'e:odd', 'c:dbl', 'e:plus1', 'c:sum10', 'e:even'], ans: ['dbl', 'plus1'] },
 };
 const chapterCache = {};
+// 飽きさせないための偏り止め。章の中と、前の章までの全体で数える
+const ruleList = p => (p.t === 'fill' ? [p.ans] : p.t === 'pick' ? [p.choices[p.ans]] : p.rules);
+const eqList = p => (p.eqs ? p.eqs.map(q => q[0].join('+')) : [p.eq.join('+')]);
+const usedEqMemo = {};
+function usedEqs(ch) {                                                                        // 前の章までに出た式の回数
+  if (usedEqMemo[ch]) return usedEqMemo[ch];
+  const m = ch > 1 ? Object.assign({}, usedEqs(ch - 1)) : {};
+  if (ch > 1) for (const q of chapter(ch - 1)) for (const e of eqList(q)) m[e] = (m[e] || 0) + 1;
+  return (usedEqMemo[ch] = m);
+}
+function boring(p, out, ch) {
+  const fx = []; for (let n = ch * 30 - 29; n <= ch * 30; n++) if (FIXED[n]) fx.push(FIXED[n]);   // 固定の導入問題も数える
+  const all = fx.concat(out), R = ruleList(p), cnt = f => all.filter(f).length, used = usedEqs(ch);
+  // 「足すと4になる」は看板だが、続くと飽きる。答えは章に2回まで(1章は3回)、手札のおとりは章に3回まで
+  if (R.some(r => r[1] === '4') && cnt(q => ruleList(q).some(r => r[1] === '4')) >= (ch === 1 ? 3 : 2)) return true;
+  if (p.hand && p.hand.includes('e:4') && !R.some(r => r[1] === '4') && cnt(q => q.hand && q.hand.includes('e:4') && !ruleList(q).some(r => r[1] === '4')) >= 3) return true;
+  // 同じ条件が答えになるのは章に5回まで、同じ効果は4回まで
+  for (const r of R) { if (cnt(q => ruleList(q).some(x => x[0] === r[0])) >= 5) return true; if (cnt(q => ruleList(q).some(x => x[1] === r[1])) >= 4) return true; }
+  // 「= 4」の式は章に6本まで
+  const fours = q => (q.eqs ? q.eqs.filter(e => e[1] === 4).length : 0);
+  if (fours(p) && all.reduce((s, q) => s + fours(q), 0) + fours(p) > 6) return true;
+  // 同じ式は全体で2回まで(同じ数字どうしの式は数が限られるので3回まで)。章の中では1回
+  for (const e of eqList(p)) { const n = e.split('+'), dbl = n.every(x => x === n[0]); if ((used[e] || 0) >= (dbl ? 3 : 2)) return true; if (out.some(q => eqList(q).includes(e))) return true; }
+  return false;
+}
 function chapter(ch) {
   if (chapterCache[ch]) return chapterCache[ch];
   const base = CH[ch], r = rngFrom('chapter-v2-' + ch), out = [], prevTail = ch > 1 ? Array.from({ length: 5 }, (_, k) => { const n = (ch - 1) * 30 - 4 + k; return FIXED[n] || chapter(ch - 1)[(n - 1) % 30]; }) : [];
@@ -215,9 +240,10 @@ function chapter(ch) {
     const cfg = ch === 1 && i < 10 ? Object.assign({}, base, { hand: 3 }) : ch === 2 && i < 8 ? Object.assign({}, base, { tricky: false }) : base;   // 2章の前半は1章からの橋渡し
     const type = cfg.types[i % cfg.types.length];
     let p = null;
-    for (let t = 0; t < 40; t++) {
+    for (let t = 0; t < 400; t++) {
       p = genOne(r, cfg, type); const k = answerKey(p);
       const s = semKey(p);
+      if (t < 360 && boring(p, out, ch)) { if (t === 359) boring.relaxed = (boring.relaxed || 0) + 1; continue; }                                             // 同じ条件・効果・式ばかりにしない(だめなら最後はゆるめる)
       if (prevTail.concat(out).slice(-4).some(q => answerKey(q) === k || semKey(q) === s)) continue;
       if (out.filter(q => semKey(q) === s).length >= 2) continue;                              // 意味が同じ前提も同じ答えとして数える
       if (out.slice(-5).some(q => eqOverlap(q, p))) continue;                                  // 同じ式が近くに出ない
@@ -245,7 +271,7 @@ function chapter(ch) {
     return all.filter(q => semKey(q) === s).length > 2;
   };
   const fixR = rngFrom('chapter-fix-v1-' + ch);
-  for (let pass = 0; pass < 3; pass++) for (let i = 0; i < 30; i++) {
+  for (let pass = 0; pass < 6; pass++) for (let i = 0; i < 30; i++) {
     if (fixedAt(i) || !clash(i, res[i])) continue;
     let done = false;
     for (let j = 0; j < 30 && !done; j++) {                                  // 同じ型のほかの位置と入れ替えて、両方ぶつからなければ採る
@@ -255,7 +281,7 @@ function chapter(ch) {
     }
     if (done) continue;
     const cfg = ch === 1 ? Object.assign({}, base, { hand: res[i].hand ? res[i].hand.length : base.hand }) : base;   // だめならその位置だけ作り直す
-    for (let t = 0; t < 40; t++) { const p = genOne(fixR, cfg, res[i].t); if (p.t === res[i].t && !clash(i, p)) { res[i] = p; break; } }
+    for (let t = 0; t < 300; t++) { const p = genOne(fixR, cfg, res[i].t); if (p.t === res[i].t && !clash(i, p) && (t > 240 || !boring(p, res.filter((_, k) => k !== i && !fixedAt(k)), ch))) { res[i] = p; break; } }
   }
   return (chapterCache[ch] = res);
 }
