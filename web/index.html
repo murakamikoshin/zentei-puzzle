@@ -801,8 +801,8 @@ const KEY = 'zentei-v2', EPOCH = new Date(2026, 10, 21);   // EPOCH: 今日の1�
 const CONFIG = {
   shareUrl: '',          // シェア文の最後に付けるURL(ブラウザ版の今日の1問のページ)。空なら付けない
   appStoreUrl: '',       // ブラウザ版から誘導するアプリのURL(https://apps.apple.com/app/idXXXX)。空ならリンクを出さない
-  privacyUrl: '',        // プライバシーポリシー。アプリ版では必須
-  contactUrl: '',        // 問い合わせ(不適切な広告の報告もここで受ける)
+  privacyUrl: 'https://koshinstudio.com/zentei/privacy/',   // プライバシーポリシー。アプリ版では必須(Swift の Config と同じ)
+  contactUrl: 'https://koshinstudio.com/zentei/contact/',   // 問い合わせ(不適切な広告の報告もここで受ける)
   webStageLimit: 60,     // ブラウザ版で遊べるステージ数。アプリ版は300問すべて
 };
 const WEB = () => !Native.has() && location.hash !== '#all';                 // #all を付けると、ブラウザ版でも制限なしで確認できる
