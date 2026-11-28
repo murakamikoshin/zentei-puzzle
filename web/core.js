@@ -2,7 +2,7 @@
 const sum = w => w.reduce((a, b) => a + b, 0);
 // 演算子: 足し算・かけ算・ひき算(ひき算は答えがマイナスにならない式だけ)
 const OPS = { '+': (a, b) => a + b, '×': (a, b) => a * b, '−': (a, b) => a - b };
-const opsOf = (o, n) => Array.from({ length: n }, (_, i) => (o && o[i]) || '+');
+const opsOf = (o, n) => { const out = new Array(n); for (let i = 0; i < n; i++) out[i] = (o && o[i]) || '+'; return out; };
 // ふつうに計算した答え(左から順に)
 const plainOf = (w, o) => { let v = w[0]; for (let i = 1; i < w.length; i++) v = OPS[(o && o[i - 1]) || '+'](v, w[i]); return v; };
 // 条件 c(w, o) / 効果 e(w, o)。w は数、o はその間の演算子。効果は「ふつうの答え」をもとに変える
@@ -33,11 +33,13 @@ const WORDS = {
 function calc(nums, rules, ops) {
   let a = nums.slice(), o = opsOf(ops, nums.length - 1); const fired = [], steps = [];
   while (a.length > 1) {
-    let done = false;
+    let done = false, w2 = null, o2 = null, w3 = null, o3 = null;
     for (let i = 0; i < rules.length && !done; i++) {
       const c = WORDS[rules[i][0]], n = c.n || 2;
-      if (a.length >= n && c.c(a.slice(0, n), o.slice(0, n - 1))) {
-        a = [WORDS[rules[i][1]].e(a.slice(0, n), o.slice(0, n - 1))].concat(a.slice(n)); o = o.slice(n - 1); fired.push(i); steps.push({ a: a.slice(), o: o.slice(), by: i }); done = true;
+      if (a.length < n) continue;
+      let w, wo; if (n === 2) { if (!w2) { w2 = [a[0], a[1]]; o2 = [o[0]]; } w = w2; wo = o2; } else { if (!w3) { w3 = a.slice(0, n); o3 = o.slice(0, n - 1); } w = w3; wo = o3; }
+      if (c.c(w, wo)) {
+        a = [WORDS[rules[i][1]].e(w, wo)].concat(a.slice(n)); o = o.slice(n - 1); fired.push(i); steps.push({ a: a.slice(), o: o.slice(), by: i }); done = true;
       }
     }
     if (!done) { a = [OPS[o[0]](a[0], a[1])].concat(a.slice(2)); o = o.slice(1); fired.push(-1); steps.push({ a: a.slice(), o: o.slice(), by: -1 }); }
@@ -46,6 +48,7 @@ function calc(nums, rules, ops) {
   }
   return { v: a[0], fired, steps };
 }
+const plainV = (e, os) => { let v = e[0]; for (let i = 1; i < e.length; i++) { v = OPS[(os && os[i - 1]) || '+'](v, e[i]); if (v > 999) return Infinity; if (v < 0) return NaN; } return v; };
 // 式の文字列(表示・重複の判定用)
 const eqStr = (nums, ops) => nums.map((x, i) => (i ? opsOf(ops, nums.length - 1)[i - 1] : '') + x).join('');
 
@@ -105,14 +108,15 @@ function makeEqs(r, R, cfg, k, cap) {
   for (let t = 0; t < 2000 && (aff.length < na + 2 || pla.length < np + 1); t++) {
     if (t === 400 && aff.length === 0) return null;                                           // 効く式が見つからない前提は早めにあきらめる
     let len = lo + ri(r, hi - lo + 1); if (len < n) len = n;
-    const e = Array.from({ length: len }, () => d0 + ri(r, 10 - d0));
+    const e = new Array(len); for (let i = 0; i < len; i++) e[i] = d0 + ri(r, 10 - d0);
     // 演算子: ひき算は2つの式で、左が大きいときだけ。かけ算は数を小さめに
-    let o = Array.from({ length: len - 1 }, () => pick(r, OP.split(''))).filter((x, i, a) => true);
+    const OPA = OP.split(''); let o = new Array(len - 1); for (let i = 0; i < len - 1; i++) o[i] = pick(r, OPA);
     if (o.includes('−') && (len > 2 || e[0] < e[1])) o = o.map(x => (x === '−' ? '+' : x));
     if (n === 3) o = o.map(() => o[0] === '×' ? '×' : '+');                                     // 3つならぶ条件は同じ演算子どうし
     const os = o.join('') === '+'.repeat(len - 1) ? '' : o.join('');
     const key = (len === 2 && o[0] !== '−') ? [e.slice().sort().join(','), o[0]].join(o[0]) : eqStr(e, os);
-    const plain = calc(e, [], os).v;
+    if (seen.has(key)) continue;
+    const plain = plainV(e, os);
     if (seen.has(key) || plain === 0 || !(plain >= 0)) continue;
     const res = calc(e, [R], os); if (!(res.v <= 99 && res.v >= 0)) continue;
     const hit = res.fired.some(f => f >= 0), q = os ? [e, res.v, os] : [e, res.v];
