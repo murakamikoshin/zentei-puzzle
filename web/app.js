@@ -223,6 +223,15 @@ Object.assign(TXT['zh-Hant'], { blitz: '3分鐘挑戰', blitzIntro: '3分鐘內�
 Object.assign(TXT['ko'], { blitz: '3분 도전', blitzIntro: '3분 동안 몇 문제를 풀 수 있을까요? 틀리면 5초 감소', goTen: '10문제로 단 판정', goBlitz: '3분 도전', blitzRes: n => `${n}문제`, blitzBest: n => `최고 기록 ${n}문제`, solvedN: n => `${n}문제 정답`, blitzShare: n => `1+1=4 규칙을 만드는 퍼즐\n3분 도전 ${n}문제`, penBlitz: '틀리면 5초 감소' });
 Object.assign(TXT['es'], { blitz: 'Reto de 3 minutos', blitzIntro: '¿Cuántos resuelves en 3 minutos? Cada error resta 5 segundos', goTen: '10 retos: nota', goBlitz: 'Reto de 3 minutos', blitzRes: n => `${n} resueltos`, blitzBest: n => `Récord: ${n}`, solvedN: n => `${n} resueltos`, blitzShare: n => `1+1=4: Tú pones las reglas\nReto de 3 minutos: ${n}`, penBlitz: 'Cada error resta 5 segundos' });
 Object.assign(TXT['pt'], { blitz: 'Desafio de 3 minutos', blitzIntro: 'Quantos você resolve em 3 minutos? Cada erro tira 5 segundos', goTen: '10 desafios: nota', goBlitz: 'Desafio de 3 minutos', blitzRes: n => `${n} resolvidos`, blitzBest: n => `Recorde: ${n}`, solvedN: n => `${n} resolvidos`, blitzShare: n => `1+1=4: Você faz as regras\nDesafio de 3 minutos: ${n}`, penBlitz: 'Cada erro tira 5 segundos' });
+for (const [k, v] of Object.entries({
+  ja: ['買い切り（1回払うだけ）', ['広告が出なくなる', 'ヒントが使い放題', '続行・連続記録の救済も動画なし']],
+  en: ['One-time purchase', ['No ads', 'Unlimited hints', 'Continues and streak saves without videos']],
+  'zh-Hans': ['一次性购买', ['不再显示广告', '提示无限使用', '续关、保住记录都不用看视频']],
+  'zh-Hant': ['一次性購買', ['不再顯示廣告', '提示無限使用', '續關、保住紀錄都不用看影片']],
+  ko: ['1회 구매', ['광고가 나오지 않아요', '힌트 무제한', '이어하기·연속 기록 구제도 동영상 없이']],
+  es: ['Pago único', ['Sin anuncios', 'Pistas sin límite', 'Continuar y salvar tu racha sin videos']],
+  pt: ['Compra única', ['Sem anúncios', 'Dicas sem limite', 'Continuar e salvar a sequência sem vídeos']],
+})) Object.assign(TXT[k], { oneTime: v[0], perks: v[1] });
 const LANGS = [['ja', '日本語'], ['en', 'English'], ['zh-Hans', '简体中文'], ['zh-Hant', '繁體中文'], ['ko', '한국어'], ['es', 'Español'], ['pt', 'Português']];
 function detectLang() {
   const l = String(window.__appLang || navigator.language || 'en').toLowerCase();   // __appLang はiOSの外枠が入れる(アプリの言語)
@@ -606,7 +615,8 @@ function calView() {
 function setView() {
   const T = t(), seg = (a, opts, cur) => `<div class="seg">` + opts.map(([v, l]) => `<button data-a="${a}" data-v="${v}" class="${String(cur) === v ? 'on' : ''}">${l}</button>`).join('') + `</div>`;
   const rate = '';
-  const shop = Native.has() ? `<label>${T.premium}</label>` + (P.premium ? `<div class="row"><span class="ghost2 wide center">${T.bought}</span></div>` : `<p class="small">${T.premiumNote}</p><div class="row"><button class="go" data-a="buy"${V.buying ? ' disabled' : ''}>${T.buy}${V.price ? ' ' + V.price : ''}</button><button class="ghost2" data-a="restore"${V.buying ? ' disabled' : ''}>${T.restore}</button></div>`) : '';
+  // 買い切りは枠で囲んだカードに(何が手に入るかを ✓ で3つ)
+  const shop = Native.has() ? `<div class="shopcard${P.premium ? ' owned' : ''}"><strong>${T.premium}</strong>` + (P.premium ? `<p class="bought">✓ ${T.bought}</p></div>` : `<span class="once">${T.oneTime}</span><ul class="perks">${T.perks.map(x => `<li>${x}</li>`).join('')}</ul><div class="row"><button class="go" data-a="buy"${V.buying ? ' disabled' : ''}>${T.buy}${V.price ? ' ' + V.price : ''}</button><button class="ghost2" data-a="restore"${V.buying ? ' disabled' : ''}>${T.restore}</button></div></div>`) : '';
   const links = [Native.has() ? `<button data-a="rate">${T.rate}</button>` : '', Native.has() && V.privOpt ? `<button data-a="privopts">${T.privOpt}</button>` : '', Native.has() || CONFIG.privacyUrl ? `<a href="${CONFIG.privacyUrl || '#'}" data-a="open" data-v="privacy" target="_blank" rel="noopener">${T.privacy}</a>` : '', Native.has() || CONFIG.contactUrl ? `<a href="${CONFIG.contactUrl || '#'}" data-a="open" data-v="contact" target="_blank" rel="noopener">${T.contact}</a>` : '', `<button data-a="license">${T.license}</button>`].filter(Boolean).join('');
   return `<main class="sub-view">${topBar(T.set)}<div class="settings"><label>${T.size}</label>${seg('size', [['false', T.normal], ['true', T.large]], P.large)}` + (BGM.ok ? `<div class="pair"><div><label>${T.bgm}</label>${seg('bgm', [['true', T.on], ['false', T.off]], P.bgm)}</div><div><label>${T.sound}</label>${seg('sound', [['true', T.on], ['false', T.off]], P.sound)}</div></div>` : `<label>${T.sound}</label>${seg('sound', [['true', T.on], ['false', T.off]], P.sound)}`) + `<label>${T.lang}</label><div class="langs">` + LANGS.map(([v, l]) => `<button data-a="lang" data-v="${v}" class="${P.lang === v ? 'on' : ''}">${l}</button>`).join('') + `</div>${shop}${rate}${V.notice ? `<p class="notice">${V.notice}</p>` : ''}<div class="links">${links}</div></div>${V.sheet === 'license' ? sheetView() : ''}</main>`;
 }
