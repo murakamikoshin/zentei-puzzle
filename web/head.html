@@ -224,6 +224,24 @@ html.ad main{padding-bottom:calc(12px + var(--ad,0px) + env(safe-area-inset-bott
 @media (max-height:700px){.archopen .cal,.archopen .streak{display:none}}   /* 低い画面では、シートの間だけ暦をしまう */
 @media (max-height:700px){.settings:not(.shop) .shopcard .perks,.settings:not(.shop) .shopcard .once{display:none}.settings:not(.shop) .shopcard{padding:8px 12px}.settings:not(.shop) .shopcard .row{margin-top:6px}.settings label{margin:4px 0 3px}}   /* 低い画面の設定は1画面に(中身の説明はプランの画面に) */
 @media (max-width:340px){.settings .shopcard .row .go,.settings .shopcard .row .ghost2{flex:1 1 0;min-width:0;padding:0 4px;font-size:.8rem;white-space:normal;line-height:1.1}}
+.pweek{margin:0 0 8px;flex:none} .pweek button{min-width:0;min-height:42px;padding:0 2px;font-size:.82rem;white-space:nowrap}
+.grid.wk10{flex:none;grid-auto-rows:72px;margin:0}
+.radar,.agel{display:block;width:100%;max-width:320px;margin:4px auto 0;height:auto} .radar text,.agel text{font-size:11px;fill:var(--ink);font-weight:700;font-family:inherit} .radar .sc{fill:var(--red);font-weight:800}
+.radar .gr{fill:none;stroke:var(--grid2);stroke-width:1} .radar .nw{fill:var(--red);fill-opacity:.18;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round} .radar .pv{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 4}
+.agel line{stroke:var(--grid2);stroke-width:1} .agel polyline{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round} .agel circle{fill:var(--red)} .agel text{fill:var(--soft);font-weight:600} .agel .lb{fill:var(--red);font-weight:800;font-size:13px}
+.veil{filter:blur(7px);pointer-events:none;user-select:none}
+.sy{font-style:normal;font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;font-size:.9em} .sy.sa{color:#c62d22} .sy.sb{color:#2458a6} .sy.sc{color:#1d7a4f} .sy.sd{color:#8a5a00} .st{color:#8a3fa0;font-weight:400}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sy.sa{color:#ff8a7a}:root:not([data-theme=light]) .sy.sb{color:#9cc4ff}:root:not([data-theme=light]) .sy.sc{color:#8fdcb2}:root:not([data-theme=light]) .sy.sd{color:#ffd27a}:root:not([data-theme=light]) .st{color:#d9a5ee}}
+.answer.ex{gap:6px} .exr{display:flex;flex-direction:column;gap:4px} .exr .choice{min-height:40px;padding:3px 10px;font-size:.86rem} .exr .choice.on{border-color:var(--ink);border-width:2.5px;background:var(--blue-bg)}
+.cells{display:flex;gap:6px;justify-content:center} .cellin{flex:1;max-width:150px;min-width:0;min-height:46px;display:flex;align-items:center;justify-content:center;gap:5px;border:2px dashed var(--line);border-radius:12px;background:transparent;font-size:1.15rem;padding:0 4px} .cellin b{font-family:var(--num);font-weight:400;font-size:1.5rem;min-width:.8em} .cellin.on{border-style:solid;border-color:var(--ink);background:var(--card)} .cellin.fix{border-style:solid;border-width:3px;border-color:var(--line);opacity:.85}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:5px} .pad button{min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);box-shadow:var(--lift);font-family:var(--num);font-size:1.4rem;padding:0} .pad button[data-v=del]{font-family:inherit;font-size:1.1rem} .pad .padgo{background:var(--ink);color:var(--paper);border:none;font-family:inherit;font-size:1.05rem;font-weight:800} .pad .padgo:disabled{opacity:.3}
+.exg{grid-template-columns:repeat(8,1fr);gap:5px;max-height:none;grid-auto-rows:minmax(0,62px)} .exg .cell small{font-size:.5rem;letter-spacing:-.5px} .exg .cell b{font-size:1rem} .exb{flex:none} .exb button{flex:1;padding:0 8px;font-size:.92rem}
+.three.six .mid{min-height:66px;padding:4px 3px} .three.six .mid span{font-size:.9rem} .three.six .mid small{font-size:.68rem}
+@media (max-height:700px){.three.six .mid{min-height:54px}.pad button{min-height:44px}.cellin{min-height:40px}.exr .choice{min-height:34px}}
+.stbig{margin:4px 0 0;font-size:1.15rem;font-weight:800} .stat{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.stat li{display:flex;align-items:center;gap:10px} .stat li b{font-family:var(--num);font-weight:400;min-width:3.2em} .stat li span:not(.bar){flex:1;font-weight:700;font-size:.92rem} .stat li small{min-width:5.2em;text-align:right;color:var(--soft);font-weight:700;font-variant-numeric:tabular-nums}
+.sheet.rki{gap:5px} .rki .go{flex:none;min-height:46px}
+@media (max-height:700px){.rki .go{min-height:42px}.rki .small{font-size:.74rem;line-height:1.2}.rki .ghost2{min-height:42px}}
 .packb{flex:none} .day.late{border:2px dashed var(--red);color:var(--red);font-weight:800}
 button.day{padding:0;background:var(--card);border:1.5px solid var(--line)}
 @media (prefers-reduced-motion:no-preference){.hintb.nudge{animation:nudge 1.2s ease-in-out 3}@keyframes nudge{50%{transform:scale(1.06)}}}

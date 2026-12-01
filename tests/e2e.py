@@ -226,7 +226,7 @@ with sync_playwright() as pw:
     check('惜しいときは何個合っているか言う', J(pg, "/[23]/.test(V.cur.msg)&&V.cur.err"), J(pg, "V.cur.msg"))
     # 前提検定: ヒントなし・まちがいは+10秒・10問で段位
     J(pg, "for(let n=1;n<=60;n++)P.stars[n]=3;V.view='home';render()"); tap(pg, '[data-a=rank]')
-    check('検定は説明から始まる', J(pg, "V.sheet==='rankintro'")); tap(pg, '[data-a=rankgo]')
+    check('検定は説明から始まる', J(pg, "V.sheet==='rankintro'")); tap(pg, '[data-a=rankgo][data-v=ten]')
     check('検定はヒントが使えない', J(pg, "document.querySelector('[data-a=hint]').disabled"))
     J(pg, "(()=>{const p=V.cur.p;V.readyAt=0;if(p.t==='fill'){const cs=p.hand.filter(h=>h[0]==='c').map(h=>h.slice(2));const a=cs.find(x=>x!==p.ans[0]);V.cur.sel={c:a,e:p.ans[1]};render();document.querySelector('[data-a=decide]').click()}else document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+((p.ans+1)%(p.t==='pick'?p.choices.length:4))+'\"]').click()})()")
     check('検定のまちがいは+10秒で続く', J(pg, "V.cur.pen") == 1 and not J(pg, "V.cur.over"))
@@ -282,6 +282,30 @@ with sync_playwright() as pw:
     J(pg, "V.rk='blitz';RK.bonus=0;start('rank',4);V.cur.pen=2;RK.acc=200;RK.from=0;blitzEnd()"); tap(pg, '[data-a=more30]'); reward()
     check('+30秒で続きから(まちがいの数も引き継ぐ)', J(pg, "V.cur.n===4&&V.cur.pen===2&&!V.sheet&&BLITZ+RK.bonus===210"))
     J(pg, "rkRun(false);RK.acc=999;blitzEnd()"); check('+30秒は1回だけ', J(pg, "!document.querySelector('[data-a=more30]')"))
+    # 脳年齢
+    J(pg, "rkRun(false);V.sheet=null;V.view='home';render()"); tap(pg, '[data-a=rank]'); tap(pg, '[data-a=rankgo][data-v=age]')
+    for i in range(6):
+        J(pg, "(()=>{const p=V.cur.p;V.readyAt=0;sheetAt=0;if(p.t==='fill'){V.cur.sel={c:p.ans[0],e:p.ans[1]};render();document.querySelector('[data-a=decide]').click()}else document.querySelector((p.t==='pick'?'.choice':'.opt')+'[data-v=\"'+p.ans+'\"]').click()})()")
+        if i < 5: pg.wait_for_timeout(750)
+    check('6問で脳年齢が出る・お楽しみだと書く', J(pg, "V.sheet==='ageres'&&P.ageBest===V.cur.result.age&&P.ages.length===1&&document.querySelector('.sheet').textContent.includes(t().ageNote)"), J(pg, "[V.sheet,V.cur.n]"))
+    check('脳年齢は18〜70歳で、遅いほど上がる', J(pg, "(()=>{let p=0;for(let x=0;x<2000;x++){const a=ageOf(x);if(!Number.isInteger(a)||a<p||a<18||a>70)return false;p=a}return ageOf(0)===18&&ageOf(9999)===70})()"))
+    J(pg, "V.cur.result={sec:90,age:35,best:false};window.__sent=[];render()"); tap(pg, '[data-a=rankshare]'); check('脳年齢をシェアできる(リンクつき)', J(pg, "(()=>{const m=window.__sent.find(x=>x.type==='share');return m.text.includes('35')&&m.text.includes('apps.apple.com')})()"))
+    check('60問までは段位と3分は選べない', J(pg, "(()=>{const o=P.stars;P.stars={};for(let n=1;n<=15;n++)P.stars[n]=3;V.sheet='rankintro';render();const x=[...document.querySelectorAll('[data-a=rankgo]')].map(e=>e.disabled).join();P.stars=o;return x})()") == 'false,true,true')
+    # EX
+    J(pg, "rkRun(false);V.sheet=null;V.view='home';render()"); tap(pg, '[data-a=ex]'); check('EX は最初の5問だけ開いている', J(pg, "document.querySelectorAll('.cell:not([disabled])').length") == 5)
+    n0 = len(sent()); tap(pg, '[data-a=exopen]'); check('EX のつづきは動画を頼む', 'rewarded:ex' in sent()[n0:] and J(pg, 'exOpen()') == 5); reward(); reward(); check('動画1本で1問開く', J(pg, 'exOpen()') == 6)
+    tap(pg, '[data-a=explay][data-v="1"]'); a = J(pg, 'V.cur.p.ans'); check('数字を入れるまで決定は押せない', J(pg, "document.querySelector('[data-a=exgo]').disabled"))
+    for x in a[:-1] + [next(d for d in range(10) if d not in a)]: tap(pg, f'[data-a=exkey][data-v="{x}"]')
+    tap(pg, '[data-a=exgo]'); check('まちがいは回数に数える', J(pg, 'V.cur.tries') == 1 and not J(pg, 'V.cur.won')); tap(pg, '[data-a=exgo]'); check('同じ答えをもう一度送っても数えない', J(pg, 'V.cur.tries') == 1)
+    tap(pg, f'[data-a=excell][data-v="{len(a)-1}"]'); tap(pg, f'[data-a=exkey][data-v="{a[-1]}"]'); tap(pg, '[data-a=exgo]'); check('EX を解くと星がつく', J(pg, 'V.cur.won') and J(pg, 'P.ex[1]') == 2)
+    tap(pg, '[data-a=next]'); check('つぎは謎の計算', J(pg, 'V.cur.n') == 2 and J(pg, 'V.cur.p.k') == 'op'); tap(pg, '[data-a=exkey][data-v="0"]'); tap(pg, '[data-a=exkey][data-v="7"]'); check('0 のあとに打っても、ふつうの数になる', J(pg, 'V.cur.in[0]') == '7'); tap(pg, '[data-a=exkey][data-v="del"]')
+    for x in str(J(pg, 'V.cur.p.ans[0]')): tap(pg, f'[data-a=exkey][data-v="{x}"]')
+    tap(pg, '[data-a=exgo]'); check('謎の計算の答えと、☆の正体が出る', J(pg, 'V.cur.won') and 'a ☆ b' in J(pg, "document.querySelector('.sheet').innerText"))
+    J(pg, "P.hints=9;start('ex',5);render()"); h0 = J(pg, 'P.hints')
+    while J(pg, 'hintOk(V.cur)'): tap(pg, '[data-a=hint]')
+    check('EX のヒントは前提→数字の順で、全部使えば答えになる', J(pg, "V.cur.pickR===V.cur.p.oi&&V.cur.in.map(Number).join()===V.cur.p.ans.join()") and h0 - J(pg, 'P.hints') == 3); tap(pg, '[data-a=exgo]'); check('合体問題が解ける', J(pg, 'V.cur.won'))
+    check('50問ぜんぶ、正解を入れれば解ける', J(pg, "(()=>{const b=[];for(let n=1;n<=50;n++){start('ex',n);const c=V.cur;c.in=c.p.ans.map(String);if(c.p.k==='both')c.pickR=c.p.oi;render();V.readyAt=0;document.querySelector('[data-a=exgo]').click();if(!V.cur.won)b.push(n)}return b})()") == [])
+    J(pg, "V.sheet=null;V.view='ex';render();window.onNative({type:'premium',on:false,ex:true})"); check('EX を買えば50問開く(広告なしにはならない)', J(pg, "exOpen()===50&&!P.premium")); J(pg, "window.onNative({type:'premium',on:false})"); check('返金されたら戻る', J(pg, 'exOpen()') == 6)
     # バナー
     J(pg, "V.sheet=null;V.view='home';render();window.onNative({type:'banner',h:60})")
     check('ホームではバナーの分だけ下があく', J(pg, "parseFloat(getComputedStyle(document.querySelector('main')).paddingBottom)>=80"))
@@ -294,8 +318,19 @@ with sync_playwright() as pw:
     J(pg, "window.onNative({type:'premium',on:true,pass:true,sub:true})")
     check('前提パスで全部開く・バナーなし・管理ボタン', J(pg, "packOpen('2026-12')===30&&!adView()&&!!document.querySelector('[data-a=manage]')"))
     J(pg, "P.daily={};V.view='cal';V.month=new Date(new Date().getFullYear(),new Date().getMonth()-1,1);render()"); tap(pg, 'button.day:not(.late)'); check('前提パスなら過去の日もすぐ解ける', J(pg, "V.cur.mode") == 'past')
-    J(pg, "window.onNative({type:'premium',on:true,pass:false,sub:false});P.pku={};P.tk={a:'',p:''};V.ym=ymNow();V.view='pack';render()")
-    n0 = len(sent()); tap(pg, '[data-a=packopen]'); check('買い切りの人は1日1回、動画なしで3問開く', J(pg, "packOpen(ymNow())") == 6 and 'rewarded:pack' not in sent()[n0:] and J(pg, "!document.querySelector('[data-a=packopen]')"))
+    J(pg, "V.view='pack';V.pw=1;V.ym=ymNow();render()"); check('パスなら届いた週の10問が開く', J(pg, "document.querySelectorAll('.cell:not([disabled])').length") == 10)
+    check('まだ届かない週・先の月・71番は開かない', J(pg, "[1,2,3,4].every(w=>packCan(ymNow()+'-'+(21+w*10))===(weekDay(ymNow(),w)<=today()))&&!packCan(ymShift(ymNow(),1)+'-31')&&!packCan(ymNow()+'-71')"))
+    J(pg, "start('pack',ymNow()+'-40');render()"); solve(pg); tap(pg, '[data-a=next]'); check('週の10問目のつぎは一覧へ', J(pg, 'V.view') == 'pack')
+    n1 = J(pg, "P.st.m[ymNow()][0]"); J(pg, "start('pack',ymNow()+'-40');render()"); solve(pg); check('同じ問題を解き直しても成績は増えない', J(pg, "P.st.m[ymNow()][0]") == n1 and n1 > 0)
+    check('解いた記録が能力の材料になる', J(pg, "P.st.r.length>0&&P.st.d.includes(today())"))
+    check('能力は0〜100。速いほど・一発正解が多いほど上がる', J(pg, "(()=>{const a=skills(Array(30).fill([10,7])),b=skills(Array(30).fill([300,4])),e=skills([]);return a.slice(0,4).join()==='100,100,100,100'&&b.slice(0,4).join()==='0,0,0,0'&&[a,b,e].flat().every(x=>Number.isInteger(x)&&x>=0&&x<=100)})()"))
+    J(pg, "P.st.r=Array(45).fill([30,7]);P.ages=[['2026-12-01',40]];V.view='stats';render()"); check('パスなら能力グラフと脳年齢の推移(1回分でも)が出る', J(pg, "!!document.querySelector('.radar .pv')&&!!document.querySelector('.agel')&&!document.querySelector('.veil')&&!/NaN|undefined/.test(document.querySelector('main').innerHTML)"))
+    J(pg, "P.pass=false;render()"); check('パスがなければ能力グラフはぼかす', J(pg, "!!document.querySelector('.veil')&&!document.querySelector('.agel')")); J(pg, "P.pass=true;P.ages=[]")
+    J(pg, "P.st.c={same:[4,1],any:[5,5],even:[3,2],odd:[6,6]};V.view='home';render()"); tap(pg, '[data-a=stats]'); check('パスの成績に苦手な条件が出る', J(pg, "document.querySelector('.stat.c li span').textContent===flat(PH.ja.c.same)"))
+    J(pg, "window.onNative({type:'premium',on:true,pass:false,sub:false});P.pku={};V.pw=0;V.ym=ymNow();V.view='stats';render()"); check('パスがなければ、くわしい成績は出ない', J(pg, "!document.querySelector('.stat')"))
+    check('パスがなければ、週の10問は開かない', not J(pg, "packCan(ymNow()+'-31')"))
+    J(pg, "V.view='pack';render()"); n0 = len(sent()); tap(pg, '[data-a=packopen]'); check('買い切りの人も、選べば動画で開ける(無料では開かない)', J(pg, "packOpen(ymNow())") == 3 and 'rewarded:pack' in sent()[n0:]); reward()
+    check('動画のあと3問開く', J(pg, "packOpen(ymNow())") == 6)
     J(pg, "window.onNative({type:'premium',on:false,pass:false})"); check('期限が切れたら戻る', not J(pg, 'P.pass||P.premium'))
     J(pg, "flushSave()"); sv = J(pg, "localStorage.getItem('zentei-v2')"); pg.evaluate("s=>localStorage.setItem('zentei-v2',s)", sv); pg.reload(); pg.wait_for_timeout(300)
     check('開けた数・過去の記録が保存される', J(pg, "P.pku[ymNow()]") == 3 and J(pg, f"P.past['{d0}']") == 1 and J(pg, "Object.keys(P.pk).length") >= 2)
@@ -336,16 +371,17 @@ with sync_playwright() as pw:
         J(pg, "window.webkit={messageHandlers:{native:{postMessage:()=>{}}}};V.price='US$2.99';V.hprice='US$0.99'")
         for L in ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'es', 'pt']:
             for lg in ['false', 'true']:
-                for sh in ["start('rank',0);V.sheet='rankintro'", "V.rk='blitz';start('rank',12);V.cur.result={n:12,best:false};P.blitzBest=15;V.cur.pen=3;V.sheet='blitzres'", "V.rk='ten';start('rank',9);V.cur.result={sec:245,g:4,best:false};P.rankBest=3;P.rankSec=200;V.cur.pen=2;V.sheet='rankres'", "P.premium=false;P.chAds={3:4};start('stage',90);V.cur.won=true;V.cur.chClear=true;V.cur.newNote=12;V.sheet='win'", "P.premium=false;start('stage',50);V.sheet='nohint'"]:
+                for sh in ["P.ageBest=35;start('rank',0);V.sheet='rankintro'", "V.rk='age';start('rank',5);V.cur.pen=2;V.cur.result={sec:95,age:38,best:false};V.sheet='ageres'", "V.rk='blitz';start('rank',12);V.cur.result={n:12,best:false};P.blitzBest=15;V.cur.pen=3;V.sheet='blitzres'", "V.rk='ten';start('rank',9);V.cur.result={sec:245,g:4,best:false};P.rankBest=3;P.rankSec=200;V.cur.pen=2;V.sheet='rankres'", "P.premium=false;P.chAds={3:4};start('stage',90);V.cur.won=true;V.cur.chClear=true;V.cur.newNote=12;V.sheet='win'", "P.premium=false;start('stage',50);V.sheet='nohint'"]:
                     o = J(pg, f"(()=>{{P.lang='{L}';P.large={lg};{sh};render();const m=document.querySelector('main');return m.scrollHeight>innerHeight+1||[...m.querySelectorAll('button,span,strong,p')].some(e=>{{const r=e.getBoundingClientRect();return r.right>innerWidth+0.5||r.bottom>innerHeight+0.5}})}})()")
                     if o: check(f'  シート {sh[:30]} {L} {"大" if lg=="true" else "標準"} {w}x{h}', False)
         # プラン・今月の30問・過去の1問のシート・★の取り返し・スキップ・バナーつきのホーム
         for L in ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'es', 'pt']:
             for lg in ['false', 'true']:
-                for sh in ["V.view='home'", "V.view='pack';V.ym=ymNow()", "V.view='cal';V.archDate='2026-11-03';V.sheet='arch'", "P.premium=true;P.tk={a:today(),p:today()};V.view='pack'", "P.stars[90]=1;start('stage',90);V.cur.won=true;V.cur.newNote=12;V.sheet='win'", "delete P.stars[170];start('stage',170);V.cur.tries=4;V.cur.msg=t().near(2,3)+explain([3,4],['same','dbl'])", "P.stars[170]=3;start('pack','2026-12-30');V.cur.won=true;V.sheet='win'", "V.view='set'"]:
-                    o = J(pg, f"(()=>{{P.lang='{L}';P.large={lg};P.premium=false;P.pass=false;V.sheet=null;V.month=null;V.plans={{y:'US$14.99',ym:'US$1.25',m:'US$2.99',life:'US$19.99',trial:7}};document.documentElement.style.setProperty('--ad','68px');{sh};render();const m=document.querySelector('main');return m.scrollHeight>innerHeight+1||[...m.querySelectorAll('button,span,strong,p,small')].some(e=>{{const r=e.getBoundingClientRect();return r.right>innerWidth+0.5||r.left<-0.5||r.bottom>innerHeight+0.5}})}})()")
+                for sh in ["V.view='home'", "V.view='pack';V.ym=ymNow()", "V.view='cal';V.archDate='2026-11-03';V.sheet='arch'", "P.premium=true;V.view='pack'", "V.view='pack';V.pw=4;V.ym=ymNow()", "V.pw=0;P.st.r=[];V.view='stats'", "V.plans.ex='US$2.99';P.exOwn=false;P.exu=0;V.view='ex'", "start('ex',5);V.cur.msg=t().exNg", "start('ex',49);V.cur.msg=t().exHint", "start('ex',48);V.cur.msg=t().exForm+': '+opHint(EX_DATA[47])", "start('ex',37);V.cur.won=true;V.sheet='win'", "start('ex',46)", "P.stars[90]=1;start('stage',90);V.cur.won=true;V.cur.newNote=12;V.sheet='win'", "delete P.stars[170];start('stage',170);V.cur.tries=4;V.cur.msg=t().near(2,3)+explain([3,4],['same','dbl'])", "P.stars[170]=3;start('pack','2026-12-30');V.cur.won=true;V.sheet='win'", "V.view='set'"]:
+                    o = J(pg, f"(()=>{{P.lang='{L}';P.large={lg};P.premium=false;P.pass=false;V.pw=0;V.sheet=null;V.month=null;V.plans={{y:'US$14.99',ym:'US$1.25',m:'US$2.99',life:'US$19.99',trial:7}};document.documentElement.style.setProperty('--ad','68px');{sh};render();const m=document.querySelector('main');return m.scrollHeight>innerHeight+1||[...m.querySelectorAll('button,span,strong,p,small')].some(e=>{{const r=e.getBoundingClientRect();return r.right>innerWidth+0.5||r.left<-0.5||r.bottom>innerHeight+0.5}})}})()")
                     if o: check(f'  新画面 {sh[:44]} {L} {"大" if lg=="true" else "標準"} {w}x{h}', False)
                 o = J(pg, f"(()=>{{P.lang='{L}';P.large={lg};P.premium=false;P.pass=false;V.view='shop';V.sheet=null;render();const m=document.querySelector('.shop');return m.scrollWidth>m.clientWidth+1||[...m.querySelectorAll('button,em,b,small,a')].some(e=>{{const r=e.getBoundingClientRect();return r.right>innerWidth+0.5||e.scrollWidth>e.clientWidth+1&&e.tagName==='BUTTON'}})}})()")
+                if not o: o = J(pg, "(()=>{P.pass=true;P.ages=[['2026-12-01',70],['2026-12-02',18]];P.st={r:Array(50).fill([30,7]),d:[today()],m:{[ymNow()]:[888,700]},c:{dbl:[9,1],sum10:[9,2],same3:[9,3],near:[9,7],big:[9,8],any:[9,9]}};V.view='stats';render();P.pass=false;const m=document.querySelector('.shop');return m.scrollWidth>m.clientWidth+1||[...m.querySelectorAll('small,span')].some(e=>e.getBoundingClientRect().right>innerWidth+.5)})()")
                 if o: check(f'  プラン {L} {"大" if lg=="true" else "標準"} {w}x{h}', False)
         pg.close()
     b.close()

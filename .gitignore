@@ -16,3 +16,6 @@ ZenteiPuzzle.xcodeproj/xcuserdata/
 ZenteiPuzzle.xcodeproj/project.xcworkspace/xcuserdata/
 ZenteiPuzzle.xcodeproj/
 ios/ZenteiPuzzle/bgm.mp3
+
+# 紹介動画(tools/make_app_preview.mjs で作り直せる。大きいので入れない)
+docs/store_preview/

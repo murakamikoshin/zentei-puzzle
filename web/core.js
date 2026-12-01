@@ -352,13 +352,13 @@ function endless(k, cap = 10, avoid = []) {
 }
 
 // 今月の30問(2026-12 追加): 年月と番号だけで決まる。だれの端末でも同じ問題。出荷後は中身を変えない(種 month-v1-)
-// 5〜10章の難しさを、少しずつ上げながら出す。前の6問と同じ答え・同じ式は避ける
+// 1〜30番: 5〜10章の難しさを、少しずつ上げながら出す。31〜70番: 前提パスの「毎週10問」(4週分、7〜10章の難しさ)。前の6問と同じ答え・同じ式は避ける
 const monthMemo = new Map();
 function monthly(ym, i) {
   if (!monthMemo.has(ym)) { if (monthMemo.size > 6) monthMemo.clear(); monthMemo.set(ym, []); }
   const L = monthMemo.get(ym);
   while (L.length <= i) {
-    const k = L.length, r = rngFrom('month-v1-' + ym + '-' + k), cfg = CH[5 + Math.floor(k / 5)], prev = L.slice(-6), keys = prev.map(semKey); let p = null;
+    const k = L.length, r = rngFrom('month-v1-' + ym + '-' + k), cfg = CH[k < 30 ? 5 + Math.floor(k / 5) : 7 + Math.floor(((k - 30) % 10) / 3)], prev = L.slice(-6), keys = prev.map(semKey); let p = null;
     for (let t = 0; t < 30; t++) { p = genOne(r, cfg, pick(r, cfg.types)); if (!keys.includes(semKey(p)) && !prev.some(q => eqOverlap(q, p))) break; }
     L.push(p);
   }

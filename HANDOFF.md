@@ -117,9 +117,9 @@
 
 ## 11. 1.1 を出すまで（2026-12）
 1. AdMob（オーナーがログイン）: アプリ「1+1=4」に **バナー** と **アプリ起動** の広告ユニットを作る → ID を `project.yml` の Release の `ADMOB_BANNER_UNIT_ID` / `ADMOB_APPOPEN_UNIT_ID` に入れる（空なら出ないだけで、壊れない）。公開アプリと App Store のリンクも済ませる
-2. ASC: サブスクリプショングループ「前提パス」と、`com.koshin.zentei.pass.monthly`（¥300）・`.pass.yearly`（¥1,800・7日間無料。グループ内の順位は同じ段）、非消耗型 `com.koshin.zentei.pass.lifetime`（¥2,400）を7言語で作る。配信地域はアプリと同じ
+2. ASC: サブスクリプショングループ「前提パス」と、`com.koshin.zentei.pass.monthly`（¥300）・`.pass.yearly`（¥1,800・7日間無料。グループ内の順位は同じ段）、非消耗型 `com.koshin.zentei.pass.lifetime`（¥2,400）と `com.koshin.zentei.ex1`（EX 50問 ¥320）を7言語で作る。配信地域はアプリと同じ
 3. ASC: バージョン 1.1 を作り、`docs/store_text.json` の名前・サブタイトル・キーワード・説明・新機能を入れる。審査メモに「ATT は3問解いたあと（または最初に動画を選んだとき）に出る」「プランはホームの『プラン』から」と書く
 4. サイト: koshin-studio のブランチ `zentei-seo` を main に入れて公開（オーナーの OK のあと）。公開したらマーケティング URL を `https://koshinstudio.com/works/zentei/` に
-5. Actions でビルド → TestFlight の実機で: バナーの位置（ホームの下のボタンと重ならない）・3問後の ATT・プランの購入/復元/管理（Sandbox）・今月の30問・過去の1問・戻ってきたときの広告
-6. 新しい課金3つは、1.1 のバージョンと一緒に審査へ出す
+5. Actions でビルド → TestFlight の実機で: バナーの位置（ホームの下のボタンと重ならない）・3問後の ATT・プランの購入/復元/管理（Sandbox）・今月の30問・毎週10問・成績・過去の1問・戻ってきたときの広告・買い切りの人が動画を選べること
+6. 新しい課金4つは、1.1 のバージョンと一緒に審査へ出す
 - `core.js` の `monthly()`（種 `month-v1-`）は公開後に変えない（指紋で検査している）
