@@ -351,4 +351,18 @@ function endless(k, cap = 10, avoid = []) {
   return p;
 }
 
-if (typeof module !== 'undefined') module.exports = { WORDS, calc, passes, placements, stage, daily, endless, CH, sum, badRule, interEq, hardness, answerKey, FIXED, semKey, eqOverlap, eqStr, plainOf, OPS };
+// 今月の30問(2026-12 追加): 年月と番号だけで決まる。だれの端末でも同じ問題。出荷後は中身を変えない(種 month-v1-)
+// 5〜10章の難しさを、少しずつ上げながら出す。前の6問と同じ答え・同じ式は避ける
+const monthMemo = new Map();
+function monthly(ym, i) {
+  if (!monthMemo.has(ym)) { if (monthMemo.size > 6) monthMemo.clear(); monthMemo.set(ym, []); }
+  const L = monthMemo.get(ym);
+  while (L.length <= i) {
+    const k = L.length, r = rngFrom('month-v1-' + ym + '-' + k), cfg = CH[5 + Math.floor(k / 5)], prev = L.slice(-6), keys = prev.map(semKey); let p = null;
+    for (let t = 0; t < 30; t++) { p = genOne(r, cfg, pick(r, cfg.types)); if (!keys.includes(semKey(p)) && !prev.some(q => eqOverlap(q, p))) break; }
+    L.push(p);
+  }
+  return clone(L[i]);
+}
+
+if (typeof module !== 'undefined') module.exports = { WORDS, calc, passes, placements, stage, daily, endless, monthly, CH, sum, badRule, interEq, hardness, answerKey, FIXED, semKey, eqOverlap, eqStr, plainOf, OPS };

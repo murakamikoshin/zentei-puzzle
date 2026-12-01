@@ -12,6 +12,9 @@ typealias RewardedAd = GADRewardedAd
 typealias InterstitialAd = GADInterstitialAd
 typealias FullScreenContentDelegate = GADFullScreenContentDelegate
 typealias FullScreenPresentingAd = GADFullScreenPresentingAd
+typealias AppOpenAd = GADAppOpenAd
+typealias BannerView = GADBannerView
+typealias BannerViewDelegate = GADBannerViewDelegate
 
 extension GADMobileAds {
     static var shared: GADMobileAds { sharedInstance() }
@@ -24,6 +27,19 @@ extension GADRewardedAd {
     func present(from viewController: UIViewController?, userDidEarnRewardHandler: @escaping () -> Void) {
         present(fromRootViewController: viewController, userDidEarnRewardHandler: userDidEarnRewardHandler)
     }
+}
+
+extension GADAppOpenAd {
+    static func load(with adUnitID: String, request: GADRequest?, completionHandler: @escaping (GADAppOpenAd?, Error?) -> Void) {
+        load(withAdUnitID: adUnitID, request: request, completionHandler: completionHandler)
+    }
+    func present(from viewController: UIViewController?) {
+        present(fromRootViewController: viewController)
+    }
+}
+
+func currentOrientationAnchoredAdaptiveBanner(width: CGFloat) -> GADAdSize {
+    GADCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(width)
 }
 
 extension GADInterstitialAd {

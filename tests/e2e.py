@@ -243,6 +243,63 @@ with sync_playwright() as pw:
     J(pg, "RK.acc=179.5"); pg.wait_for_timeout(1200)
     check('3分たつと何問解けたか出る', J(pg, "V.sheet==='blitzres'&&V.cur.result.n===2&&P.blitzBest>=2"), J(pg, "[V.sheet,V.cur.n]"))
     check('JSエラーなし(アプリ版)', not pg.errs, pg.errs); pg.close()
+    # 13b. 収益まわり(2026-12): 今月の30問・過去の1問・★の取り返し・スキップ・+30秒・前提パス・バナー
+    pg = page(390, 844)
+    J(pg, "window.__sent=[];window.webkit={messageHandlers:{native:{postMessage:m=>window.__sent.push(m)}}};for(let n=1;n<=60;n++)P.stars[n]=3;render()")
+    sent = lambda: J(pg, "window.__sent.map(m=>m.type+(m.for?':'+m.for:'')+(m.id?':'+m.id:''))")
+    reward = lambda: J(pg, "window.onNative({type:'rewarded',ok:true})")
+    tap(pg, '[data-a=pack]'); check('今月の30問は最初の3問だけ開いている', J(pg, "document.querySelectorAll('.cell:not([disabled])').length") == 3)
+    tap(pg, '[data-a=packopen]'); check('つづきは動画を頼む', 'rewarded:pack' in sent() and J(pg, "packOpen(ymNow())") == 3)
+    J(pg, "window.onNative({type:'rewarded',ok:false})"); check('動画を途中で閉じたら開かない', J(pg, "packOpen(ymNow())") == 3)
+    tap(pg, '[data-a=packopen]'); reward(); reward(); check('動画1本で3問だけ開く(二重の返事は無視)', J(pg, "packOpen(ymNow())") == 6)
+    tap(pg, '.cell:not([disabled])'); check('問題が始まる', J(pg, "V.cur.mode") == 'pack'); solve(pg)
+    check('星がつき、ステージの記録は変わらない', J(pg, "P.pk[ymNow()+'-1']") == 3 and J(pg, 'cleared()') == 60)
+    J(pg, "start('pack',ymNow()+'-6');render()"); solve(pg); tap(pg, '[data-a=next]'); check('開いた分を解き終えたら一覧に戻る', J(pg, 'V.view') == 'pack')
+    check('先の月・始まる前の月へは行けない', J(pg, "(()=>{const o=V.ym;document.querySelectorAll('[data-a=pmonth]').forEach(e=>{e.disabled=false;e.click()});return V.ym<=ymNow()&&V.ym>=PACK_FROM})()"))
+    # 過去の1問
+    J(pg, "P.daily={};P.daily[shift(today(),-1)]=1;V.view='cal';V.sheet=null;V.month=new Date(new Date().getFullYear(),new Date().getMonth()-1,1);render()")
+    d0 = J(pg, "document.querySelector('button.day').dataset.v"); st0 = J(pg, 'streak()')
+    tap(pg, 'button.day'); check('過去の日は確認のシートが出る', J(pg, 'V.sheet') == 'arch'); tap(pg, '[data-a=archgo]'); check('過去の日は動画を頼む', 'rewarded:arch' in sent()); reward()
+    check('見終わるとその日の問題が始まる', J(pg, "V.cur.mode") == 'past' and J(pg, 'V.cur.date') == d0); solve(pg)
+    check('過去の分は記録に残り、連続記録は増えない', J(pg, f"P.past['{d0}']") == 1 and J(pg, 'streak()') == st0 and J(pg, f"P.daily['{d0}']") is None)
+    tap(pg, '[data-a=tocal]'); check('カレンダーのその月に戻る', J(pg, 'V.view') == 'cal' and J(pg, "!!document.querySelector('.day.late')"))
+    check('今日・先の日・古すぎる日は選べない', not J(pg, "canPast(today())||canPast(shift(today(),1))||canPast('2025-12-31')"))
+    # 星・スキップ・ヒントのすすめ
+    J(pg, "delete P.stars[70];start('stage',70);V.cur.tries=1;render()"); solve(pg); check('★2 で正解', J(pg, 'P.stars[70]') == 2)
+    tap(pg, '[data-a=star3]'); reward(); check('動画で★3になる', J(pg, 'P.stars[70]') == 3 and J(pg, "!document.querySelector('[data-a=star3]')"))
+    J(pg, "start('stage',71);render()"); check('はじめはとばせない', J(pg, "!document.querySelector('[data-a=skip]')"))
+    J(pg, "V.cur.tries=1;miss('x',null);render()"); check('2回まちがえるとヒントをすすめる', J(pg, "!!document.querySelector('.hintb.nudge')&&V.cur.msg.includes(t().nudge)"))
+    J(pg, "V.cur.tries=3;miss('x',null);render()"); tap(pg, '[data-a=skip]'); reward()
+    check('とばすと次へ。星はつかない', J(pg, 'V.cur.n') == 72 and J(pg, 'P.skip[71]') == 1 and J(pg, 'P.stars[71]') is None)
+    J(pg, "for(let n=61;n<=70;n++)P.stars[n]=3;"); check('とばした次が「つづき」になる', J(pg, 'nextStage()') == 72)
+    J(pg, "start('stage',71);render()"); solve(pg); check('あとで解けば、とばした印が消える', J(pg, 'P.skip[71]') is None)
+    # エンドレスの続行は3回まで
+    J(pg, "start('endless',5);render()")
+    for k in range(3):
+        J(pg, "V.cur.over=true;V.sheet='over';render()"); tap(pg, '[data-a=continue]'); reward()
+    J(pg, "V.cur.over=true;V.sheet='over';render()"); check('続行は3回まで', J(pg, 'V.cur.contUsed') == 3 and J(pg, "!document.querySelector('[data-a=continue]')"))
+    # +30秒は1回
+    J(pg, "V.rk='blitz';RK.bonus=0;start('rank',4);V.cur.pen=2;RK.acc=200;RK.from=0;blitzEnd()"); tap(pg, '[data-a=more30]'); reward()
+    check('+30秒で続きから(まちがいの数も引き継ぐ)', J(pg, "V.cur.n===4&&V.cur.pen===2&&!V.sheet&&BLITZ+RK.bonus===210"))
+    J(pg, "rkRun(false);RK.acc=999;blitzEnd()"); check('+30秒は1回だけ', J(pg, "!document.querySelector('[data-a=more30]')"))
+    # バナー
+    J(pg, "V.sheet=null;V.view='home';render();window.onNative({type:'banner',h:60})")
+    check('ホームではバナーの分だけ下があく', J(pg, "parseFloat(getComputedStyle(document.querySelector('main')).paddingBottom)>=80"))
+    J(pg, "start('stage',5);render()"); check('問題の画面にバナーは出さない', J(pg, "window.__sent.filter(m=>m.type==='view').pop().banner===false&&parseFloat(getComputedStyle(document.querySelector('main')).paddingBottom)<40"))
+    # プラン
+    J(pg, "V.view='home';render()"); check('商品がないうちはプランを出さない', J(pg, "!document.querySelector('[data-a=shop]')"))
+    J(pg, "window.onNative({type:'product',price:'¥480',hintsPrice:'¥160',plans:{y:'¥1,800',ym:'¥150',m:'¥300',life:'¥2,400',trial:7}})"); tap(pg, '[data-a=shop]')
+    tx = J(pg, "document.querySelector('main').innerText"); check('プランに値段・月あたり・無料期間・自動更新・規約が出る', all(x in tx for x in ['¥1,800', '¥150', '7日間', '¥300', '¥2,400', '自動で更新', '利用規約', 'プライバシー', '復元']), tx)
+    tap(pg, '[data-a=plan][data-v=yearly]'); tap(pg, '[data-a=plan][data-v=monthly]', force=True); check('プランの購入は二度送らない', [x for x in sent() if x.startswith('purchase')] == ['purchase:yearly'])
+    J(pg, "window.onNative({type:'premium',on:true,pass:true,sub:true})")
+    check('前提パスで全部開く・バナーなし・管理ボタン', J(pg, "packOpen('2026-12')===30&&!adView()&&!!document.querySelector('[data-a=manage]')"))
+    J(pg, "P.daily={};V.view='cal';V.month=new Date(new Date().getFullYear(),new Date().getMonth()-1,1);render()"); tap(pg, 'button.day:not(.late)'); check('前提パスなら過去の日もすぐ解ける', J(pg, "V.cur.mode") == 'past')
+    J(pg, "window.onNative({type:'premium',on:true,pass:false,sub:false});P.pku={};P.tk={a:'',p:''};V.ym=ymNow();V.view='pack';render()")
+    n0 = len(sent()); tap(pg, '[data-a=packopen]'); check('買い切りの人は1日1回、動画なしで3問開く', J(pg, "packOpen(ymNow())") == 6 and 'rewarded:pack' not in sent()[n0:] and J(pg, "!document.querySelector('[data-a=packopen]')"))
+    J(pg, "window.onNative({type:'premium',on:false,pass:false})"); check('期限が切れたら戻る', not J(pg, 'P.pass||P.premium'))
+    J(pg, "flushSave()"); sv = J(pg, "localStorage.getItem('zentei-v2')"); pg.evaluate("s=>localStorage.setItem('zentei-v2',s)", sv); pg.reload(); pg.wait_for_timeout(300)
+    check('開けた数・過去の記録が保存される', J(pg, "P.pku[ymNow()]") == 3 and J(pg, f"P.past['{d0}']") == 1 and J(pg, "Object.keys(P.pk).length") >= 2)
+    check('JSエラーなし(収益)', not pg.errs, pg.errs); pg.close()
     # 14. ブラウザ版の制限(#all なし)
     ctx = b.new_context(viewport={'width': 375, 'height': 667}); pg = ctx.new_page(); pg.goto(URL.replace('#all', ''), wait_until='domcontentloaded'); pg.wait_for_timeout(200)
     J(pg, "for(let n=1;n<=60;n++)P.stars[n]=3;V.view='home';render()"); tap(pg, '[data-a=stages]')
@@ -282,6 +339,14 @@ with sync_playwright() as pw:
                 for sh in ["start('rank',0);V.sheet='rankintro'", "V.rk='blitz';start('rank',12);V.cur.result={n:12,best:false};P.blitzBest=15;V.cur.pen=3;V.sheet='blitzres'", "V.rk='ten';start('rank',9);V.cur.result={sec:245,g:4,best:false};P.rankBest=3;P.rankSec=200;V.cur.pen=2;V.sheet='rankres'", "P.premium=false;P.chAds={3:4};start('stage',90);V.cur.won=true;V.cur.chClear=true;V.cur.newNote=12;V.sheet='win'", "P.premium=false;start('stage',50);V.sheet='nohint'"]:
                     o = J(pg, f"(()=>{{P.lang='{L}';P.large={lg};{sh};render();const m=document.querySelector('main');return m.scrollHeight>innerHeight+1||[...m.querySelectorAll('button,span,strong,p')].some(e=>{{const r=e.getBoundingClientRect();return r.right>innerWidth+0.5||r.bottom>innerHeight+0.5}})}})()")
                     if o: check(f'  シート {sh[:30]} {L} {"大" if lg=="true" else "標準"} {w}x{h}', False)
+        # プラン・今月の30問・過去の1問のシート・★の取り返し・スキップ・バナーつきのホーム
+        for L in ['ja', 'en', 'zh-Hans', 'zh-Hant', 'ko', 'es', 'pt']:
+            for lg in ['false', 'true']:
+                for sh in ["V.view='home'", "V.view='pack';V.ym=ymNow()", "V.view='cal';V.archDate='2026-11-03';V.sheet='arch'", "P.premium=true;P.tk={a:today(),p:today()};V.view='pack'", "P.stars[90]=1;start('stage',90);V.cur.won=true;V.cur.newNote=12;V.sheet='win'", "delete P.stars[170];start('stage',170);V.cur.tries=4;V.cur.msg=t().near(2,3)+explain([3,4],['same','dbl'])", "P.stars[170]=3;start('pack','2026-12-30');V.cur.won=true;V.sheet='win'", "V.view='set'"]:
+                    o = J(pg, f"(()=>{{P.lang='{L}';P.large={lg};P.premium=false;P.pass=false;V.sheet=null;V.month=null;V.plans={{y:'US$14.99',ym:'US$1.25',m:'US$2.99',life:'US$19.99',trial:7}};document.documentElement.style.setProperty('--ad','68px');{sh};render();const m=document.querySelector('main');return m.scrollHeight>innerHeight+1||[...m.querySelectorAll('button,span,strong,p,small')].some(e=>{{const r=e.getBoundingClientRect();return r.right>innerWidth+0.5||r.left<-0.5||r.bottom>innerHeight+0.5}})}})()")
+                    if o: check(f'  新画面 {sh[:44]} {L} {"大" if lg=="true" else "標準"} {w}x{h}', False)
+                o = J(pg, f"(()=>{{P.lang='{L}';P.large={lg};P.premium=false;P.pass=false;V.view='shop';V.sheet=null;render();const m=document.querySelector('.shop');return m.scrollWidth>m.clientWidth+1||[...m.querySelectorAll('button,em,b,small,a')].some(e=>{{const r=e.getBoundingClientRect();return r.right>innerWidth+0.5||e.scrollWidth>e.clientWidth+1&&e.tagName==='BUTTON'}})}})()")
+                if o: check(f'  プラン {L} {"大" if lg=="true" else "標準"} {w}x{h}', False)
         pg.close()
     b.close()
 print('\n結果:', '全部OK' if not fails else f'{len(fails)}件 失敗'); sys.exit(1 if fails else 0)

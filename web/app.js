@@ -232,6 +232,15 @@ for (const [k, v] of Object.entries({
   es: ['Pago único', ['Sin anuncios', 'Pistas sin límite', 'Continuar y salvar tu racha sin videos']],
   pt: ['Compra única', ['Sem anúncios', 'Dicas sem limite', 'Continuar e salvar a sequência sem vídeos']],
 })) Object.assign(TXT[k], { oneTime: v[0], perks: v[1] });
+// ---- 収益の強化(2026-12): 前提パス・今月の30問・過去の1問・★の取り返し・スキップ。{0} は数や値段が入る
+Object.assign(TXT["ja"], {"shop": "プラン", "pack": "今月の30問", "packSub": "毎月届く", "pass_": "前提パス", "passPerks": ["「今月の30問」をぜんぶ遊べる（毎月追加）", "過去の「今日の1問」をぜんぶ遊べる", "広告なし・ヒント使い放題・動画なし"], "year": "1年プラン", "month": "1か月プラン", "perM": "月あたり {0}", "trial": "最初の{0}日間は無料", "life": "ずっと使える前提パス", "lifeSub": "買い切り（1回払うだけ）", "autoR": "1年・1か月プランは自動で更新。更新日の24時間前までに解約すれば、次の料金はかからない。解約は iPhone の設定から。", "terms": "利用規約", "manage": "プランを管理", "active": "利用中", "mDone": "{0} / 30", "lockP": "ここから先は、動画を見ると3問ずつ開く", "openP": "動画を見て3問開く", "tickP": "今日の無料分で3問開く", "usedT": "今日の無料分は使った", "arch": "過去の「今日の1問」", "archV": "動画を見てこの日の問題を解く", "tickA": "今日の無料分で解く", "seeP": "前提パスを見る", "star": "動画を見て ★3 にする", "starF": "★3 にする", "skip": "動画を見てこの問題をとばす", "skipF": "この問題をとばす", "more": "動画を見て +30秒", "moreF": "+30秒つづける", "contFree": "続ける", "calNote": "白い日をタップすると、その日の問題を解ける", "nudge": "こまったら、右上のヒントをどうぞ", "none": "プランを読み込めなかった。通信を確認してね"});
+Object.assign(TXT["en"], {"shop": "Plans", "pack": "Monthly 30", "packSub": "New every month", "pass_": "Rule Pass", "passPerks": ["All of the Monthly 30 (new every month)", "Every past daily puzzle", "No ads, unlimited hints, no videos"], "year": "Yearly", "month": "Monthly", "perM": "{0} per month", "trial": "First {0} days free", "life": "Rule Pass forever", "lifeSub": "One-time purchase", "autoR": "Yearly and monthly plans renew automatically unless canceled at least 24 hours before the renewal date. Cancel any time in iPhone Settings.", "terms": "Terms of Use", "manage": "Manage plan", "active": "Active", "mDone": "{0} / 30", "lockP": "From here, each video opens 3 more puzzles", "openP": "Watch a video to open 3", "tickP": "Open 3 with today's free ticket", "usedT": "Today's free ticket is used", "arch": "Past daily puzzle", "archV": "Watch a video to play this day", "tickA": "Play with today's free ticket", "seeP": "See Rule Pass", "star": "Watch a video for ★3", "starF": "Get ★3", "skip": "Watch a video to skip this one", "skipF": "Skip this one", "more": "Watch a video for +30 s", "moreF": "Continue +30 s", "contFree": "Continue", "calNote": "Tap an unsolved day to play its puzzle", "nudge": "Stuck? Try a hint (top right)", "none": "Could not load plans. Check your connection"});
+Object.assign(TXT["zh-Hans"], {"shop": "方案", "pack": "本月30题", "packSub": "每月更新", "pass_": "规则通行证", "passPerks": ["畅玩全部「本月30题」（每月新增）", "畅玩过去所有「今日一题」", "无广告・提示无限・免看视频"], "year": "年度方案", "month": "月度方案", "perM": "每月约 {0}", "trial": "前{0}天免费", "life": "永久规则通行证", "lifeSub": "一次性购买", "autoR": "年度和月度方案会自动续订，在续订日24小时前取消即不再扣费。可在 iPhone 设置中随时取消。", "terms": "使用条款", "manage": "管理方案", "active": "使用中", "mDone": "{0} / 30", "lockP": "之后的题目，看一次视频解锁3题", "openP": "看视频解锁3题", "tickP": "用今天的免费次数解锁3题", "usedT": "今天的免费次数已用完", "arch": "过去的「今日一题」", "archV": "看视频解这一天的题", "tickA": "用今天的免费次数解题", "seeP": "查看规则通行证", "star": "看视频变成 ★3", "starF": "变成 ★3", "skip": "看视频跳过这一题", "skipF": "跳过这一题", "more": "看视频 +30秒", "moreF": "继续 +30秒", "contFree": "继续", "calNote": "点击未解的日期，就能解那天的题", "nudge": "卡住了？试试右上角的提示", "none": "无法加载方案，请检查网络"});
+Object.assign(TXT["zh-Hant"], {"shop": "方案", "pack": "本月30題", "packSub": "每月更新", "pass_": "規則通行證", "passPerks": ["暢玩全部「本月30題」（每月新增）", "暢玩過去所有「今日一題」", "無廣告・提示無限・免看影片"], "year": "年度方案", "month": "月度方案", "perM": "每月約 {0}", "trial": "前{0}天免費", "life": "永久規則通行證", "lifeSub": "一次性購買", "autoR": "年度與月度方案會自動續訂，在續訂日24小時前取消即不再扣款。可在 iPhone 設定中隨時取消。", "terms": "使用條款", "manage": "管理方案", "active": "使用中", "mDone": "{0} / 30", "lockP": "之後的題目，看一次影片解鎖3題", "openP": "看影片解鎖3題", "tickP": "用今天的免費次數解鎖3題", "usedT": "今天的免費次數已用完", "arch": "過去的「今日一題」", "archV": "看影片解這一天的題", "tickA": "用今天的免費次數解題", "seeP": "查看規則通行證", "star": "看影片變成 ★3", "starF": "變成 ★3", "skip": "看影片跳過這一題", "skipF": "跳過這一題", "more": "看影片 +30秒", "moreF": "繼續 +30秒", "contFree": "繼續", "calNote": "點擊未解的日期，就能解那天的題", "nudge": "卡住了？試試右上角的提示", "none": "無法載入方案，請檢查網路"});
+Object.assign(TXT["ko"], {"shop": "플랜", "pack": "이달의 30문제", "packSub": "매달 추가", "pass_": "규칙 패스", "passPerks": ["'이달의 30문제' 전부 (매달 추가)", "지난 '오늘의 문제' 전부", "광고 없음・힌트 무제한・동영상 없이"], "year": "1년 플랜", "month": "1개월 플랜", "perM": "월 {0}", "trial": "처음 {0}일 무료", "life": "평생 규칙 패스", "lifeSub": "1회 구매", "autoR": "1년・1개월 플랜은 자동으로 갱신돼요. 갱신일 24시간 전까지 해지하면 다음 요금이 청구되지 않아요. 해지는 iPhone 설정에서 언제든 가능해요.", "terms": "이용 약관", "manage": "플랜 관리", "active": "이용 중", "mDone": "{0} / 30", "lockP": "여기부터는 동영상 1개로 3문제씩 열려요", "openP": "동영상 보고 3문제 열기", "tickP": "오늘의 무료권으로 3문제 열기", "usedT": "오늘의 무료권을 다 썼어요", "arch": "지난 '오늘의 문제'", "archV": "동영상 보고 이날 문제 풀기", "tickA": "오늘의 무료권으로 풀기", "seeP": "규칙 패스 보기", "star": "동영상 보고 ★3 만들기", "starF": "★3 만들기", "skip": "동영상 보고 이 문제 건너뛰기", "skipF": "이 문제 건너뛰기", "more": "동영상 보고 +30초", "moreF": "+30초 이어하기", "contFree": "이어하기", "calNote": "안 푼 날을 누르면 그날 문제를 풀 수 있어요", "nudge": "막혔다면 오른쪽 위 힌트를 써 보세요", "none": "플랜을 불러오지 못했어요. 통신을 확인해 주세요"});
+Object.assign(TXT["es"], {"shop": "Planes", "pack": "30 del mes", "packSub": "Nuevos cada mes", "pass_": "Pase de reglas", "passPerks": ["Todos los 30 del mes (nuevos cada mes)", "Todos los retos del día anteriores", "Sin anuncios, pistas sin límite, sin videos"], "year": "Anual", "month": "Mensual", "perM": "{0} al mes", "trial": "Primeros {0} días gratis", "life": "Pase para siempre", "lifeSub": "Pago único", "autoR": "Los planes anual y mensual se renuevan solos salvo que canceles al menos 24 horas antes. Cancela cuando quieras en Ajustes del iPhone.", "terms": "Términos de uso", "manage": "Gestionar plan", "active": "Activo", "mDone": "{0} / 30", "lockP": "Desde aquí, cada video abre 3 retos más", "openP": "Ver un video y abrir 3", "tickP": "Abrir 3 con el pase gratis de hoy", "usedT": "Ya usaste el pase gratis de hoy", "arch": "Reto de un día anterior", "archV": "Ver un video y jugar este día", "tickA": "Jugar con el pase gratis de hoy", "seeP": "Ver el Pase de reglas", "star": "Ver un video para ★3", "starF": "Conseguir ★3", "skip": "Ver un video para saltar este", "skipF": "Saltar este", "more": "Ver un video: +30 s", "moreF": "Seguir +30 s", "contFree": "Continuar", "calNote": "Toca un día sin resolver para jugarlo", "nudge": "¿Atascado? Prueba una pista (arriba)", "none": "No se pudieron cargar los planes. Revisa tu conexión"});
+Object.assign(TXT["pt"], {"shop": "Planos", "pack": "30 do mês", "packSub": "Novos todo mês", "pass_": "Passe de regras", "passPerks": ["Todos os 30 do mês (novos todo mês)", "Todos os desafios diários anteriores", "Sem anúncios, dicas sem limite, sem vídeos"], "year": "Anual", "month": "Mensal", "perM": "{0} por mês", "trial": "Primeiros {0} dias grátis", "life": "Passe para sempre", "lifeSub": "Compra única", "autoR": "Os planos anual e mensal renovam sozinhos, a menos que você cancele pelo menos 24 horas antes. Cancele quando quiser nos Ajustes do iPhone.", "terms": "Termos de uso", "manage": "Gerenciar plano", "active": "Ativo", "mDone": "{0} / 30", "lockP": "Daqui em diante, cada vídeo abre mais 3", "openP": "Ver um vídeo e abrir 3", "tickP": "Abrir 3 com o passe grátis de hoje", "usedT": "O passe grátis de hoje já foi usado", "arch": "Desafio de um dia anterior", "archV": "Ver um vídeo e jogar este dia", "tickA": "Jogar com o passe grátis de hoje", "seeP": "Ver o Passe de regras", "star": "Ver um vídeo para ★3", "starF": "Conseguir ★3", "skip": "Ver um vídeo para pular este", "skipF": "Pular este", "more": "Ver um vídeo: +30 s", "moreF": "Continuar +30 s", "contFree": "Continuar", "calNote": "Toque num dia não resolvido para jogar", "nudge": "Travou? Tente uma dica (no alto)", "none": "Não foi possível carregar os planos. Verifique a conexão"});
+const fmt = (s, x) => s.replace('{0}', x);
 const LANGS = [['ja', '日本語'], ['en', 'English'], ['zh-Hans', '简体中文'], ['zh-Hant', '繁體中文'], ['ko', '한국어'], ['es', 'Español'], ['pt', 'Português']];
 function detectLang() {
   const l = String(window.__appLang || navigator.language || 'en').toLowerCase();   // __appLang はiOSの外枠が入れる(アプリの言語)
@@ -243,8 +252,8 @@ function detectLang() {
 const KEY = 'zentei-v2', EPOCH = new Date(2026, 10, 21);   // EPOCH: 今日の1問の通し番号 #1 の日。公開日に合わせて変えてよい(問題の中身は変わらない)
 // ---- 公開前に決めて入れる値(引き継ぎ書を参照) ----
 const CONFIG = {
-  shareUrl: '',          // シェア文の最後に付けるURL(ブラウザ版の今日の1問のページ)。空なら付けない
-  appStoreUrl: '',       // ブラウザ版から誘導するアプリのURL(https://apps.apple.com/app/idXXXX)。空ならリンクを出さない
+  shareUrl: 'https://apps.apple.com/app/id6840276053',          // シェア文の最後に付けるURL(ブラウザ版の今日の1問のページ)。空なら付けない
+  appStoreUrl: 'https://apps.apple.com/app/id6840276053',       // ブラウザ版から誘導するアプリのURL(https://apps.apple.com/app/idXXXX)。空ならリンクを出さない
   privacyUrl: 'https://koshinstudio.com/zentei/privacy/',   // プライバシーポリシー。アプリ版では必須(Swift の Config と同じ)
   contactUrl: 'https://koshinstudio.com/zentei/contact/',   // 問い合わせ(不適切な広告の報告もここで受ける)
   webStageLimit: 60,     // ブラウザ版で遊べるステージ数。アプリ版は300問すべて
@@ -264,16 +273,23 @@ function addNotes(keys) { let added = 0; for (const k of keys) if (NOTE_KEYS.inc
   P.at = Number.isFinite(d.at) ? d.at : 0;
   P.lang = Object.prototype.hasOwnProperty.call(TXT, d.lang) ? d.lang : detectLang();
   P.large = d.large === true || (d.large === undefined && window.__largeText === true); P.sound = d.sound !== false; P.bgm = d.bgm !== false; P.premium = d.premium === true;
-  P.hints = int(d.hints, 0, 99999) ? d.hints : 5; P.best = int(d.best, 0, 99999) ? d.best : 0;
+  P.hints = int(d.hints, 0, 99999) ? d.hints : 3; P.best = int(d.best, 0, 99999) ? d.best : 0;
   P.stars = {}; for (const [k, v] of Object.entries(obj(d.stars))) if (int(+k, 1, 300) && int(v, 1, 3)) P.stars[+k] = v;
   P.tries = {}; for (const [k, v] of Object.entries(obj(d.tries))) if (int(+k, 1, 300) && int(v, 1, 99)) P.tries[+k] = v;
   P.daily = {}; for (const [k, v] of Object.entries(obj(d.daily))) if (/^\d{4}-\d\d-\d\d$/.test(k) && int(v, 0, 199)) P.daily[k] = v;   // 値: 何回目で正解したか(ヒント使用は+100)。0は記録を守った日
   P.ads = int(d.ads, 0, 9999) ? d.ads : 0;   // 見た全画面広告の数(買い切りの案内を出す回に使う)
   P.asked = Array.isArray(d.asked) ? d.asked.filter(x => typeof x === 'string').slice(0, 50) : []; P.lastAsk = Number.isFinite(d.lastAsk) ? Math.min(d.lastAsk, Date.now()) : 0;   // 時計を進めたあと戻しても、依頼が止まりっぱなしにならない
-  P.hs = {}; for (const [k, v] of Object.entries(obj(d.hs))) if (/^(s\d{1,3}|d\d{4}-\d\d-\d\d)$/.test(k) && v && typeof v === 'object') P.hs[k] = { lock: v.lock === true, gone: Array.isArray(v.gone) ? v.gone.filter(x => typeof x === 'string').slice(0, 6) : [], out: Array.isArray(v.out) ? v.out.filter(Number.isInteger).slice(0, 4) : [], e: typeof v.e === 'string' && Object.prototype.hasOwnProperty.call(PH.ja.e, v.e) ? v.e : null };   // 使ったヒントの効果(入り直しても消えない)
+  P.hs = {}; for (const [k, v] of Object.entries(obj(d.hs))) if (/^(s\d{1,3}|[dm]\d{4}-\d\d-\d{1,2})$/.test(k) && v && typeof v === 'object') P.hs[k] = { lock: v.lock === true, gone: Array.isArray(v.gone) ? v.gone.filter(x => typeof x === 'string').slice(0, 6) : [], out: Array.isArray(v.out) ? v.out.filter(Number.isInteger).slice(0, 4) : [], e: typeof v.e === 'string' && Object.prototype.hasOwnProperty.call(PH.ja.e, v.e) ? v.e : null };   // 使ったヒントの効果(入り直しても消えない)
   P.notes = Array.isArray(d.notes) ? d.notes.filter(x => typeof x === 'string' && NOTE_KEYS.includes(x)).slice(0, 200) : [];   // 前提ノート(見つけた順)
   P.chAds = {}; for (const [k, v] of Object.entries(obj(d.chAds))) if (int(+k, 1, 10) && int(v, 0, 9999)) P.chAds[+k] = v;   // 章ごとに見た全画面広告
   P.txs = Array.isArray(d.txs) ? d.txs.filter(x => typeof x === 'string').slice(-50) : [];   // 受け取り済みのヒント購入(二重に足さない)
+  P.pass = d.pass === true;
+  P.skip = {}; for (const k of Object.keys(obj(d.skip))) if (int(+k, 1, 299)) P.skip[+k] = 1;   // とばしたステージ(あとで解ける)
+  P.past = {}; for (const [k, v] of Object.entries(obj(d.past))) if (/^\d{4}-\d\d-\d\d$/.test(k) && int(v, 1, 199)) P.past[k] = v;   // あとから解いた「今日の1問」(連続記録には数えない)
+  P.arch = {}; for (const k of Object.keys(obj(d.arch))) if (/^\d{4}-\d\d-\d\d$/.test(k)) P.arch[k] = 1;   // 開けた過去の日
+  P.pk = {}; for (const [k, v] of Object.entries(obj(d.pk))) if (/^\d{4}-\d\d-\d{1,2}$/.test(k) && int(v, 1, 3)) P.pk[k] = v;   // 今月の30問の星
+  P.pku = {}; for (const [k, v] of Object.entries(obj(d.pku))) if (/^\d{4}-\d\d$/.test(k) && int(v, 0, 30)) P.pku[k] = v;   // 今月の30問: 開けた数(最初の3問は無料)
+  { const tk = obj(d.tk); P.tk = { a: typeof tk.a === 'string' ? tk.a : '', p: typeof tk.p === 'string' ? tk.p : '' }; }   // 買い切りの人の、1日1回の無料分を使った日
   P.gift = typeof d.gift === 'string' ? d.gift : '';   // 毎日のヒントを贈った日
   for (const n of Object.keys(P.stars)) addNotes(rulesOf(stage(+n)));                      // 前からの記録もノートに入れる
   P.blitzBest = int(d.blitzBest, 0, 9999) ? d.blitzBest : 0;   // 3分で何問の自己ベスト
@@ -299,7 +315,11 @@ function streak() { let d = today(); if (!solved(d)) d = shift(d, -1); let n = 0
 const repairedStreak = () => { let d = shift(today(), -2), n = 0; while (solved(d)) { n++; d = shift(d, -1); } return n + 1 + (solved(today()) ? 1 : 0); };
 const canRepair = () => { const y = shift(today(), -1); return !solved(y) && solved(shift(y, -1)) && P.daily[shift(y, -1)] !== 0; };   // 救済した日の次の日は救済できない(解かずに伸ばし続けられない)
 const cleared = () => Object.keys(P.stars).length;
-const nextStage = () => { for (let n = 1; n <= 300; n++) if (!P.stars[n]) return n; return 300; };
+const reach = () => { for (let n = 1; n <= 300; n++) if (!P.stars[n] && !P.skip[n]) return n; return 300; };   // ここまで開いている
+const PACK_FROM = '2026-12', ARCH_FROM = '2026-01-01', ymNow = () => today().slice(0, 7), ymShift = (ym, k) => { const [y, m] = ym.split('-').map(Number), d = new Date(y, m - 1 + k, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+const packOpen = ym => (P.pass ? 30 : Math.min(30, 3 + (P.pku[ym] | 0)));
+const canPast = d => d >= ARCH_FROM && d < today() && !solved(d) && !P.past[d];
+const nextStage = () => { for (let n = 1; n <= 300; n++) if (!P.stars[n] && !P.skip[n]) return n; for (let n = 1; n <= 300; n++) if (!P.stars[n]) return n; return 300; };
 const dailyNo = d => { const [y, m, dd] = d.split('-').map(Number); return Math.max(1, Math.round((new Date(y, m - 1, dd) - EPOCH) / 864e5) + 1); };
 
 // ネイティブ(iOSの外枠)との橋渡し。ブラウザでは has() が false になり、広告なしでそのまま進む。
@@ -308,7 +328,8 @@ const Native = {
   post(type, data) { try { window.webkit.messageHandlers.native.postMessage(Object.assign({ type }, data || {})); return true; } catch (e) { return false; } },
 };
 let pendingReward = null, pendingAt = 0, waitTimer = null, adGuard = null, lastKind = null, lastKindAt = 0;
-function askReward(kind) {
+function askReward(kind, arg) {
+  if (!(V.adOn || (pendingReward && Date.now() - pendingAt < 20000))) V.rw = arg;
   if (V.adOn || (pendingReward && Date.now() - pendingAt < 20000)) return;
   if (P.premium || !Native.has()) { if (WEB()) return; applyReward(kind); return; }      // ブラウザ版には動画の報酬はない
   pendingReward = kind; pendingAt = Date.now(); lastKind = kind; lastKindAt = Date.now(); V.wait = kind; V.notice = '';
@@ -318,8 +339,13 @@ function askReward(kind) {
 function applyReward(kind) {
   lastKind = null; pendingReward = null; V.wait = null; clearTimeout(waitTimer); const c = V.cur;
   if (kind === 'hint') { P.hints += 3; V.sheet = null; }
-  else if (kind === 'continue' && V.view === 'play' && c && c.mode === 'endless' && c.over && !c.contUsed) { const n = c.n; start('endless', n); V.cur.contUsed = true; }
+  else if (kind === 'continue' && V.view === 'play' && c && c.mode === 'endless' && c.over && c.contUsed < 3) { const n = c.n, k = c.contUsed + 1; start('endless', n); V.cur.contUsed = k; }
   else if (kind === 'streak' && canRepair()) P.daily[shift(today(), -1)] = 0;
+  else if (kind === 'star' && V.rw >= 1 && P.stars[V.rw]) P.stars[V.rw] = 3;
+  else if (kind === 'skip' && c && c.mode === 'stage' && c.n === V.rw && !c.won) { if (!P.stars[c.n]) P.skip[c.n] = 1; if (V.view === 'play') start('stage', c.n + 1); }
+  else if (kind === 'arch' && V.rw) { P.arch[V.rw] = 1; V.sheet = null; if (V.view === 'cal') start('past', V.rw); }
+  else if (kind === 'pack' && V.rw) { P.pku[V.rw] = Math.min(27, (P.pku[V.rw] | 0) + 3); V.sheet = null; }
+  else if (kind === 'time' && V.view === 'play' && c && c.mode === 'rank' && V.sheet === 'blitzres' && !RK.bonus) { const n = c.n, pen = c.pen; RK.bonus = 30; start('rank', n); V.cur.pen = pen; rkRun(true); }
   save();
 }
 window.onNative = m => {
@@ -329,8 +355,9 @@ window.onNative = m => {
     else if (m.ok && lastKind && Date.now() - lastKindAt < 180000) { const k = lastKind; lastKind = null; applyReward(k); }   // 待ちを打ち切ったあとに届いた返事
     else { pendingReward = null; V.wait = null; clearTimeout(waitTimer); if (m.reason === 'noad') V.notice = t().noAd; }
   }
-  else if (m.type === 'premium') { P.premium = m.on === true; V.buying = false; save(); }
-  else if (m.type === 'product') { const s = x => (typeof x === 'string' ? x.replace(/[<>&"'`]/g, '').slice(0, 20) : ''); V.price = s(m.price); V.hprice = s(m.hintsPrice); }
+  else if (m.type === 'premium') { P.premium = m.on === true; P.pass = m.pass === true; V.sub = m.sub === true; V.buying = false; if (P.pass && V.sheet === 'arch') V.sheet = null; save(); }
+  else if (m.type === 'banner') document.documentElement.style.setProperty('--ad', (Number.isFinite(m.h) && m.h > 0 && m.h < 200 ? m.h + 8 : 0) + 'px');
+  else if (m.type === 'product') { const s = x => (typeof x === 'string' ? x.replace(/[<>&"'`]/g, '').slice(0, 20) : ''); V.price = s(m.price); V.hprice = s(m.hintsPrice); const q = m.plans && typeof m.plans === 'object' ? m.plans : {}; V.plans = { y: s(q.y), ym: s(q.ym), m: s(q.m), life: s(q.life), trial: Number.isInteger(q.trial) && q.trial > 0 ? q.trial : 0 }; }
   else if (m.type === 'hints') { V.buying = false; const tx = String(m.tx || ''); if (Number.isInteger(m.n) && m.n > 0 && m.n <= 100 && tx && !P.txs.includes(tx)) { P.txs.push(tx); P.txs = P.txs.slice(-50); P.hints = Math.min(99999, P.hints + m.n); V.notice = t().hintsAdded(m.n); if (V.sheet === 'nohint') V.sheet = null; save(); flushSave(); } Native.post('hintsDone', { tx }); }   // 受け取ったら iOS に「足した」と返す(そこで取引を完了する)
   else if (m.type === 'purchaseEnd') { V.buying = false; if (m.pending === true) V.notice = t().pending; }
   else if (m.type === 'restoreNone') { V.buying = false; V.notice = t().restoreNone; }
@@ -428,21 +455,21 @@ const recent = [];
 const endlessCap = () => { const n = nextStage(); return n <= 122 ? Math.min(4, Math.ceil(n / 30)) : Math.ceil(n / 30); };
 const V = { view: 'home', cur: null, sheet: null, month: null, chap: 1, copied: false };
 function start(mode, n) {
-  const date = today(), p = mode === 'stage' ? stage(n) : mode === 'daily' ? daily(date) : mode === 'rank' ? endless(V.rk === 'blitz' ? Math.min(24, n * 2) : Math.floor(n / 2) * 3, 10, recent.slice(-5)) : endless(n, endlessCap(), recent.slice(-5));   // 検定は2〜6章の難しさを2問ずつ
+  const date = today(), p = mode === 'stage' ? stage(n) : mode === 'daily' ? daily(date) : mode === 'past' ? daily(n) : mode === 'pack' ? monthly(n.slice(0, 7), Number(n.slice(8)) - 1) : mode === 'rank' ? endless(V.rk === 'blitz' ? Math.min(24, n * 2) : Math.floor(n / 2) * 3, 10, recent.slice(-5)) : endless(n, endlessCap(), recent.slice(-5));   // 検定は2〜6章の難しさを2問ずつ
   if (mode === 'endless' || mode === 'rank') { recent.push(answerKey(p)); if (recent.length > 20) recent.shift(); }
   const prevPen = V.cur && V.cur.mode === 'rank' && mode === 'rank' && n > 0 ? V.cur.pen : 0;   // 検定の中では、まちがいの数を引き継ぐ
-  const c = V.cur = { mode, n, p, date, pen: prevPen, tries: 0, hinted: false, out: [], gone: [], msg: '', bad: null, sel: { c: null, e: null }, lock: false, won: false, over: false, contUsed: false };
+  const c = V.cur = { mode, n, p, date: mode === 'past' ? n : date, pen: prevPen, tries: 0, hinted: false, out: [], gone: [], msg: '', bad: null, sel: { c: null, e: null }, lock: false, won: false, over: false, contUsed: 0 };
   V.view = 'play'; V.sheet = null; V.copied = false; V.readyAt = Date.now() + 500;   // 「つぎへ」の二度押しが新しい問題に当たらないように
   if (mode === 'stage' && !P.stars[n]) c.tries = P.tries[n] || 0;
   if (mode === 'daily') {
     if (P.daily[date] > 0) { const v = P.daily[date]; c.tries = Math.max(0, v % 100 - 1); c.hinted = v >= 100; c.won = true; c.sel = { c: p.ans[0], e: p.ans[1] }; V.sheet = 'win'; }   // 解いた日は結果を見せる
     else if (P.dtry.d === date) { c.tries = P.dtry.t; c.hinted = P.dtry.h; }
   }
-  if (mode === 'daily' && !c.won && !P.premium && !WEB() && P.gift !== date && P.hints < 9) { P.gift = date; P.hints++; save(); c.msg = t().gift; }   // 今日の1問を開いた日にヒントを1つ(9個まで)
+  if (mode === 'daily' && !c.won && !P.premium && !WEB() && P.gift !== date && P.hints < 5) { P.gift = date; P.hints++; save(); c.msg = t().gift; }   // 今日の1問を開いた日にヒントを1つ(5個まで)
   const hs = !c.won && P.hs[hsKey(c)];
   if (hs) { c.lock = hs.lock; c.gone = hs.gone.filter(h => p.t !== 'fill' || (h !== 'c:' + p.ans[0] && h !== 'e:' + p.ans[1])); c.out = hs.out.filter(i => i !== p.ans).slice(0, Math.max(0, (p.choices || p.opts || []).length - 2)); c.hinted = true; if (p.t === 'fill' && hs.lock) c.sel.c = p.ans[0]; if (p.t === 'fill' && hs.e && p.hand.includes('e:' + hs.e)) c.sel.e = hs.e; if (p.t === 'fill') c.gone = c.gone.filter(h => p.hand.includes(h)); }
 }
-const hsKey = c => c.mode === 'stage' ? 's' + c.n : c.mode === 'daily' ? 'd' + c.date : null;
+const hsKey = c => c.mode === 'stage' ? 's' + c.n : c.mode === 'daily' || c.mode === 'past' ? 'd' + c.date : c.mode === 'pack' ? 'm' + c.n : null;
 function keepHint(c) { const k = hsKey(c); if (k) P.hs[k] = { lock: c.lock, gone: c.gone.slice(), out: c.out.slice(), e: c.lock && c.sel.e === c.p.ans[1] ? c.sel.e : null }; }
 // 式の表示。o は数の間の演算子('×+' など。省略は全部 +)
 const eqHtml = (e, o) => e.map((x, i) => { if (!i) return x; const op = opsOf(o, e.length - 1)[i - 1]; return (op === '+' ? ' + ' : ` <span class="op">${op}</span> `) + x; }).join('');   // 画面用(記号は読みやすい字で)
@@ -485,9 +512,10 @@ function nextHint(c) {
   return left > floor ? 'drop' : null;
 }
 const hintOk = c => !!nextHint(c);
+const canSkip = c => c.mode === 'stage' && c.tries >= 4 && !c.won && c.n < 299 && !P.stars[c.n] && !WEB();   // 4回まちがえたら、とばせる
 function playView() {
   const c = V.cur, p = c.p, T = t(), dead = c.won || c.over;
-  const where = c.mode === 'stage' ? T.stage(c.n) : c.mode === 'daily' ? T.daily : c.mode === 'rank' ? (V.rk === 'blitz' ? `${T.solvedN(c.n)} <span id="clock" class="clock">${fmtTime(blitzLeft())}</span>` : `${T.rankQ(c.n + 1)} <span id="clock" class="clock">${fmtTime(rkNow() + c.pen * 10)}</span>`) : T.run(c.n + 1);
+  const where = c.mode === 'stage' ? T.stage(c.n) : c.mode === 'daily' ? T.daily : c.mode === 'past' ? `${T.daily} ${c.date.slice(5).replace('-', '/')}` : c.mode === 'pack' ? `${T.pack} ${Number(c.n.slice(8))}` : c.mode === 'rank' ? (V.rk === 'blitz' ? `${T.solvedN(c.n)} <span id="clock" class="clock">${fmtTime(blitzLeft())}</span>` : `${T.rankQ(c.n + 1)} <span id="clock" class="clock">${fmtTime(rkNow() + c.pen * 10)}</span>`) : T.run(c.n + 1);
   const long = p.eqs ? p.eqs.some(q => q[0].length > 2) : p.eq.length > 2;
   let ask = p.t === 'pick' ? T.askPick : p.t === 'calc' ? T.askCalc : T.askFill;
   if (c.mode === 'stage' && T.coach[c.n]) ask = T.coach[c.n];
@@ -515,9 +543,9 @@ function playView() {
   const four = p.eqs ? p.eqs.some(q => q[0].length > 3) : p.eq.length > 3;
   const learned = (c.mode === 'stage' ? c.n : nextStage()) > 180 && !four;                // 7章からは、計算のきまりの注記を出さない(もう覚えている)。4つ並ぶ式があるときは出す
   const note = c.won ? '' : [(p.eqs ? p.eqs.some(q => q[2]) : !!p.ops) && c.mode === 'stage' && c.n <= 75 && !c.bad ? T.opsNote : '', long && !coached && !learned && !c.bad ? T.l2r : '', p.t === 'calc' && p.rules.length > 1 ? T.first : '', usesEven && hasZero ? T.zeroEven : ''].filter(Boolean).join('<br>');
-  return `<main class="play"><header><button class="back" data-a="home">‹ ${T.home}</button><div class="where">${where}</div><button class="hintb${hintOk(c) ? '' : ' spent'}" data-a="hint"${c.won || c.over || c.mode === 'rank' ? ' disabled' : ''}>${T.hint} ${c.mode === 'rank' ? '—' : P.premium ? '∞' : P.hints}</button></header>` +
+  return `<main class="play"><header><button class="back" data-a="home">‹ ${T.home}</button><div class="where">${where}</div><button class="hintb${hintOk(c) ? (c.tries >= 2 && !c.hinted && !dead && ['stage', 'daily', 'past', 'pack'].includes(c.mode) ? ' nudge' : '') : ' spent'}" data-a="hint"${c.won || c.over || c.mode === 'rank' ? ' disabled' : ''}>${T.hint} ${c.mode === 'rank' ? '—' : P.premium ? '∞' : P.hints}</button></header>` +
     `<p class="ask">${ask}</p><section class="board"><div class="inner">${V.sheet === 'rankintro' ? '<p class="bigq">?</p>' : board + (note ? `<p class="note">${note}</p>` : '')}</div></section>` +
-    (V.sheet ? sheetView() : `<p class="msg${(c.bad || c.err) && !V.notice ? '' : ' info'}" role="status">${V.notice || c.msg || '&nbsp;'}</p><section class="answer">${answer}</section>`) + `</main>`;
+    (V.sheet ? sheetView() : `<p class="msg${(c.bad || c.err) && !V.notice ? '' : ' info'}" role="status">${V.notice || c.msg || '&nbsp;'}</p>${canSkip(c) ? `<button class="promo skip" data-a="skip"${V.wait ? ' disabled' : ''}>${V.wait ? T.loading : P.premium || !Native.has() ? T.skipF : T.skip}</button>` : ''}<section class="answer">${answer}</section>`) + `</main>`;
 }
 function answerHtml(p) { return p.t === 'calc' ? `<p class="made num">${eqHtml(p.eq, p.ops)} = ${p.opts[p.ans]}</p>` : `<p class="made">${sentence(p.t === 'fill' ? p.ans : p.choices[p.ans])}</p>`; }
 function sheetView() { const h = sheetHtml(); return V.wait ? h.replace('<div class="sheet', '<div class="waiting sheet') : h; }
@@ -530,38 +558,45 @@ function sheetHtml() {
   if (s === 'nohint') {
     if (WEB()) return `<div class="sheet"><strong class="plainh">${T.noHint}</strong><p>${T.webHint}</p>` + (CONFIG.appStoreUrl ? `<button class="go" data-a="getapp">${T.getApp}</button>` : '') + `<button class="ghost2" data-a="closesheet">${T.close}</button></div>`;
     return `<div class="sheet"><strong class="plainh">${T.noHint}</strong><button class="go" data-a="gethint"${waiting}>${V.wait ? T.loading : free ? T.getHintFree : T.getHint}</button>` +
-      (Native.has() && !P.premium ? `<button class="ghost2 best" data-a="buy"${V.buying ? ' disabled' : ''}>${T.premium}${V.price ? ' ' + V.price : ''}</button>` + (V.hprice ? `<button class="ghost2" data-a="buyhints"${V.buying ? ' disabled' : ''}>${T.hintPack} ${V.hprice}</button>` : '') : '') + note + `<button class="ghost2" data-a="closesheet">${T.close}</button></div>`;   // 動画・買い切り・ヒント10個(買い切りが割安に見える並び)
+      (Native.has() && !P.premium ? `<button class="ghost2 best" data-a="buy"${V.buying ? ' disabled' : ''}>${T.premium}${V.price ? ' ' + V.price : ''}</button>` + passBtn() + (V.hprice ? `<button class="ghost2" data-a="buyhints"${V.buying ? ' disabled' : ''}>${T.hintPack} ${V.hprice}</button>` : '') : '') + note + `<button class="ghost2" data-a="closesheet">${T.close}</button></div>`;   // 動画・買い切り・ヒント10個(買い切りが割安に見える並び)
   }
+  if (s === 'arch') { const d = V.archDate, used = P.tk.a === today();
+    if (WEB()) return `<div class="sheet"><strong class="plainh">${T.arch}</strong>` + (CONFIG.appStoreUrl ? `<button class="go" data-a="getapp">${T.getApp}</button>` : '') + `<button class="ghost2" data-a="closesheet">${T.close}</button></div>`;
+    return `<div class="sheet"><strong class="plainh">${T.arch} ${d.slice(5).replace('-', '/')}</strong>` + (P.premium && Native.has() && used ? `<p class="small">${T.usedT}</p>` : `<button class="go" data-a="archgo"${waiting}>${V.wait ? T.loading : free ? T.tickA : T.archV}</button>`) + passBtn() + note + `<button class="ghost2" data-a="closesheet">${T.close}</button></div>`; }
   if (s === 'rankintro') return `<div class="sheet"><strong class="plainh">${T.rank}</strong>` +
     `<button class="go" data-a="rankgo" data-v="ten">${T.goTen}</button><p class="small">${T.rankIntro}${P.rankBest >= 0 ? '<br>' + T.bestG(T.grades[P.rankBest] + ' ' + fmtTime(P.rankSec)) : ''}</p>` +
     `<button class="go" data-a="rankgo" data-v="blitz">${T.goBlitz}</button><p class="small">${T.blitzIntro}${P.blitzBest ? '<br>' + T.blitzBest(P.blitzBest) : ''}</p><button class="ghost2" data-a="home">${T.home}</button></div>`;
   if (s === 'blitzres') { const r = c.result; return `<div class="sheet win"><strong class="plainh">${T.blitz}</strong><p class="grade">${T.blitzRes(r.n)}</p>${c.pen ? `<p class="small">${T.penBlitz} × ${c.pen}</p>` : ''}<p class="small">${r.best ? T.newBest : T.blitzBest(P.blitzBest | 0)}</p>` +
-    `<div class="row"><button class="go" data-a="rankshare">${V.copied ? T.copied : T.share}</button><button class="ghost2" data-a="rankagain">${T.again}</button></div><button class="ghost2" data-a="home">${T.home}</button></div>`; }
+    `<div class="row"><button class="go" data-a="rankshare">${V.copied ? T.copied : T.share}</button><button class="ghost2" data-a="rankagain">${T.again}</button></div>${RK.bonus || WEB() ? '' : `<button class="ghost2" data-a="more30"${waiting}>${V.wait ? T.loading : free ? T.moreF : T.more}</button>${note}`}<button class="ghost2" data-a="home">${T.home}</button></div>`; }
   if (s === 'rankres') { const r = c.result; return `<div class="sheet win"><strong class="plainh">${T.rankRes}</strong><p class="grade">${T.grades[r.g]}</p><p class="num">${fmtTime(r.sec)}</p>${c.pen ? `<p class="small">${T.pen(c.pen)}</p>` : ''}<p class="small">${r.best ? T.newBest : T.bestG(T.grades[P.rankBest] + ' ' + fmtTime(P.rankSec))}</p>` +
     `<div class="row"><button class="go" data-a="rankshare">${V.copied ? T.copied : T.share}</button><button class="ghost2" data-a="rankagain">${T.again}</button></div><button class="ghost2" data-a="home">${T.home}</button></div>`; }
   if (s === 'over') return `<div class="sheet"><strong class="plainh">${T.over}</strong><p>${c.n > 0 ? T.ran(c.n) + T.dot : ''}${T.best(P.best)}</p>${c.msg ? `<p class="small">${c.msg}</p>` : ''}<p class="small">${T.answerWas}</p>${answerHtml(c.p)}` +
-    (c.contUsed || WEB() ? '' : `<button class="go" data-a="continue"${waiting}>${V.wait ? T.loading : free ? T.contFree : T.cont}</button>`) + note + `<div class="row"><button class="${c.contUsed || WEB() ? 'go' : 'ghost2 wide'}" data-a="endless">${T.again}</button><button class="ghost2" data-a="home">${T.home}</button></div></div>`;
-  const stars = c.mode === 'stage' ? (P.stars[c.n] || 1) : 0;
+    (c.contUsed >= 3 || WEB() ? '' : `<button class="go" data-a="continue"${waiting}>${V.wait ? T.loading : free ? T.contFree : T.cont}</button>`) + note + `<div class="row"><button class="${c.contUsed >= 3 || WEB() ? 'go' : 'ghost2 wide'}" data-a="endless">${T.again}</button><button class="ghost2" data-a="home">${T.home}</button></div></div>`;
+  const stars = c.mode === 'stage' ? (P.stars[c.n] || 1) : c.mode === 'pack' ? (P.pk[c.n] || 1) : 0;
   let h = `<div class="sheet win"><strong>${T.right}</strong>`;
   if (c.chClear) h = `<div class="sheet win"><strong>${T.chClear(c.n / 30)}</strong>`;
   h += c.p.t === 'calc' ? `<p class="trace">${traceLines(c.p).join('<br>')}</p>` : answerHtml(c.p);
   if (c.newNote) h += `<p class="newnote">${T.noteNew(c.newNote)}</p>`;
-  if (c.mode === 'stage') h += `<span class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3 - stars)}</i></span>`;
+  if (stars) h += `<span class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3 - stars)}</i></span>`;
   if (c.mode === 'daily') h += `<p>${T.try(c.tries + 1)}${T.dot}${T.streak(streak())}</p><div class="row"><button class="go" data-a="share">${V.copied ? T.copied : T.share}</button><button class="ghost2" data-a="home">${T.home}</button></div>`;
+  else if (c.mode === 'past') h += `<p>${T.try(c.tries + 1)}</p><button class="go" data-a="tocal">${T.cal}</button>`;
   else if (c.mode === 'stage' && c.n >= 300) h += `<p>${T.allDone}</p><button class="go" data-a="home">${T.home}</button>`;
   else {
-    if (c.chClear && Native.has() && !P.premium && !V.promo) h += `<p class="small">${(P.chAds[c.n / 30] | 0) ? T.adsSeen(P.chAds[c.n / 30]) + '<br>' : ''}${T.pitch}</p><button class="promo" data-a="buy"${V.buying ? ' disabled' : ''}>${T.premium}${V.price ? ' ' + V.price : ''}</button>`;   // 章クリア(ピーク)で1回だけ
+    if (c.chClear && Native.has() && !P.premium && !V.promo) h += `<p class="small">${(P.chAds[c.n / 30] | 0) ? T.adsSeen(P.chAds[c.n / 30]) + '<br>' : ''}${T.pitch}</p><button class="promo" data-a="buy"${V.buying ? ' disabled' : ''}>${T.premium}${V.price ? ' ' + V.price : ''}</button>${passBtn()}`;   // 章クリア(ピーク)で1回だけ
     else if (V.promo && Native.has() && !P.premium) h += `<button class="promo" data-a="buy"${V.buying ? ' disabled' : ''}>${T.premium}${V.price ? ' ' + V.price : ''}</button>`;   // 全画面広告の3回目・10回目のあとだけ。「つぎへ」の位置は動かさない(上に小さく)
+    else if (c.mode === 'stage' && stars < 3 && !WEB()) h += `<button class="promo" data-a="star3"${V.wait ? ' disabled' : ''}>${V.wait ? T.loading : free ? T.starF : T.star}</button>`;   // 取り返しのリワード
     h += (V.notice ? `<p class="notice">${V.notice}</p>` : '') + `<button class="go" data-a="next">${T.next}</button>`;
   }
   return h + `</div>`;
 }
+const hasPlans = () => Native.has() && !P.pass && V.plans && (V.plans.y || V.plans.m || V.plans.life);
+const passBtn = () => (hasPlans() ? `<button class="promo" data-a="shop">${t().seeP}</button>` : '');
 const GRADE_CUT = [100, 130, 160, 200, 240, 290, 350, 420, 500, 600, Infinity];
 const gradeOf = sec => GRADE_CUT.findIndex(x => sec <= x);
 const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 // 検定の時計: 裏に回っている間は止める
-const RK = { acc: 0, from: 0, timer: null }, BLITZ = 180;   // 3分で何問: 180秒、まちがえると -5秒
-const blitzLeft = () => Math.max(0, BLITZ - rkNow() - V.cur.pen * 5);
+const RK = { acc: 0, from: 0, timer: null, bonus: 0 }, BLITZ = 180;   // 3分で何問: 180秒、まちがえると -5秒
+const blitzLeft = () => Math.max(0, BLITZ + RK.bonus - rkNow() - V.cur.pen * 5);
 const rkNow = () => RK.acc + (RK.from ? (Date.now() - RK.from) / 1000 : 0);
 function rkRun(on) { if (on && !RK.from) RK.from = Date.now(); if (!on && RK.from) { RK.acc += (Date.now() - RK.from) / 1000; RK.from = 0; } clearInterval(RK.timer); RK.timer = on ? setInterval(() => { const el = document.getElementById('clock'), b = V.rk === 'blitz'; if (el) el.textContent = fmtTime(b ? blitzLeft() : rkNow() + V.cur.pen * 10); if (b && blitzLeft() <= 0 && V.view === 'play' && V.cur.mode === 'rank' && !V.sheet) blitzEnd(); }, 250) : null; }
 function blitzEnd() { const c = V.cur; rkRun(false); c.won = true; c.result = { n: c.n, best: c.n > (P.blitzBest | 0) }; if (c.result.best) P.blitzBest = c.n; V.sheet = 'blitzres'; save(); bgmDuck(); tone([660, 880, 1320], 0.09); Native.post('cleared', { mode: 'rank', review: false }); render(); }
@@ -574,11 +609,11 @@ function homeView() {
     (openD ? `<span class="tr"><span class="dots" aria-label="${T.thisWeek}">${dots}</span><small>${st ? T.streak(st) : '&nbsp;'}</small></span>` : '') + `</button>`;
   const stageBtn = `<button class="big primary cont" data-a="stages"><span>${n ? T.cont2 : T.begin}</span><small>${n >= 300 ? '300 / 300' : T.stage(nx)}</small>` + (n ? `<span class="bar"><i style="width:${inCh / 30 * 100}%"></i></span><small class="prog">${T.chapProg(ch, inCh)}</small>` : '') + `</button>`;
   return `<main class="home"><div class="brand"><div class="logo">1+1=4</div><div class="sub">${T.title}</div></div><div class="menu">` + dailyCard + stageBtn +
-    `<div class="three"><button class="mid" data-a="endless"${openE ? '' : ' disabled'}><span>${T.endless}</span><small>${openE ? T.best(P.best) : T.lockE}</small></button>` +
+    `<div class="three four"><button class="mid" data-a="pack"${openD ? '' : ' disabled'}><span>${T.pack}</span><small>${openD ? fmt(T.mDone, packDone(ymNow())) : T.lockD}</small></button><button class="mid" data-a="endless"${openE ? '' : ' disabled'}><span>${T.endless}</span><small>${openE ? T.best(P.best) : T.lockE}</small></button>` +
     `<button class="mid" data-a="rank"${n >= 60 ? '' : ' disabled'}><span>${T.rank}</span><small>${n < 60 ? T.rankLock : P.rankBest >= 0 ? T.grades[P.rankBest] : T.rankSub}</small></button>` +
     `<button class="mid" data-a="notes"${n ? '' : ' disabled'}><span>${T.notes}</span><small>${T.noteCount(P.notes.length, NOTE_KEYS.length)}</small></button></div>` +
     (canRepair() && !WEB() ? `<button class="repair" data-a="repair"${V.wait ? ' disabled' : ''}>${V.wait ? T.loading : (free ? T.repairFree : T.repair) + T.dot + T.streak(repairedStreak())}</button>` : '') + `</div>` +
-    `<nav class="foot"><button data-a="list">${T.list}</button><button data-a="cal">${T.cal}</button><button data-a="set">${T.set}</button></nav></main>`;
+    `<nav class="foot"><button data-a="list">${T.list}</button><button data-a="cal">${T.cal}</button>${hasPlans() ? `<button data-a="shop">${T.shop}</button>` : ''}<button data-a="set">${T.set}</button></nav></main>`;
 }
 const notesPer = () => (innerHeight < 620 ? 5 : innerHeight < 720 ? 6 : 8);   // 画面の高さで1ページの数を決める(スクロールなし)
 // 前提ノート: 1ページ最大8個。見つけていないものは「？？？」
@@ -589,28 +624,48 @@ function notesView() {
   return `<main class="sub-view">${topBar(T.notes)}<p class="nsum">${T.noteCount(P.notes.length, NOTE_KEYS.length)}${P.notes.length ? '' : T.dot + T.noteEmpty}</p><ol class="notes">${items}</ol>` +
     `<div class="calhead"><button class="icon" data-a="npage" data-v="-1"${pg ? '' : ' disabled'} aria-label="‹">‹</button><strong>${T.page(pg + 1, pages)}</strong><button class="icon" data-a="npage" data-v="1"${pg < pages - 1 ? '' : ' disabled'} aria-label="›">›</button></div></main>`;
 }
-const topBar = title => `<header><button class="back" data-a="${V.view === 'chap' ? 'list' : 'home'}">‹ ${V.view === 'chap' ? t().list : t().home}</button><div class="where">${title}</div><span class="hintb ghostsp"></span></header>`;
+const topBar = title => `<header><button class="back" data-a="${V.view === 'chap' ? 'list' : 'home'}">‹ ${V.view === 'chap' ? t().list : V.view === 'shop' ? t().close : t().home}</button><div class="where">${title}</div><span class="hintb ghostsp"></span></header>`;
 function listView() {
-  const nx = nextStage();
+  const nx = reach();
   return `<main class="sub-view">${topBar(t().list)}<div class="chaps">` + Array.from({ length: 10 }, (_, i) => {
     const ch = i + 1, from = i * 30 + 1; let n = 0, st = 0; for (let k = from; k < from + 30; k++) if (P.stars[k]) { n++; st += P.stars[k]; }
     return `<button class="chrow" data-a="chap" data-v="${ch}"${from <= nx ? '' : ' disabled'}><span>${t().ch(ch)}</span><span class="bar"><i style="width:${n / 30 * 100}%"></i></span><small class="st">★${st}</small><small>${n}/30</small></button>`;
   }).join('') + `</div></main>`;
 }
 function chapView() {
-  const from = (V.chap - 1) * 30 + 1, nx = nextStage();
+  const from = (V.chap - 1) * 30 + 1, nx = reach();
   return `<main class="sub-view">${topBar(t().ch(V.chap))}<div class="grid">` + Array.from({ length: 30 }, (_, i) => {
     const n = from + i, s = P.stars[n] || 0;
     return `<button class="cell${s ? ' done' : ''}${n === nx && !s ? ' next' : ''}" data-a="stage" data-v="${n}"${n <= nx ? '' : ' disabled'}><b>${n}</b><small>${'★'.repeat(s)}</small></button>`;
   }).join('') + `</div></main>`;
 }
+const packDone = ym => { let n = 0; for (let i = 1; i <= 30; i++) if (P.pk[ym + '-' + i]) n++; return n; };
+const ymHead = ym => { const [y, m] = ym.split('-').map(Number); return P.lang === 'ja' ? `${y}年${m}月` : new Date(y, m - 1, 1).toLocaleDateString(t().loc, { year: 'numeric', month: 'long' }); };
+// 今月の30問: 最初の3問は無料。つづきは動画1本で3問ずつ(買い切りの人は1日1回無料)。前提パスなら全部
+function packView() {
+  const T = t(), ym = V.ym || (V.ym = ymNow()), open = WEB() ? 3 : packOpen(ym), used = P.tk.p === today(), free = P.premium || !Native.has();
+  const cells = Array.from({ length: 30 }, (_, i) => { const k = ym + '-' + (i + 1), s = P.pk[k] || 0; return `<button class="cell${s ? ' done' : ''}" data-a="packgo" data-v="${k}"${i < open ? '' : ' disabled'}><b>${i + 1}</b><small>${'★'.repeat(s)}</small></button>`; }).join('');
+  const more = open >= 30 ? '' : WEB() ? `<button class="go packb" data-a="getapp">${T.getApp}</button>` :
+    (P.premium && Native.has() && used ? `<p class="nsum">${T.usedT}</p>` : `<p class="nsum">${free ? '' : T.lockP}</p><button class="go packb" data-a="packopen"${V.wait ? ' disabled' : ''}>${V.wait ? T.loading : free ? T.tickP : T.openP}</button>`) + passBtn();
+  return `<main class="sub-view">${topBar(T.pack)}<div class="calhead"><button class="icon" data-a="pmonth" data-v="-1"${ym > PACK_FROM ? '' : ' disabled'} aria-label="‹">‹</button><strong>${ymHead(ym)}${T.dot}${fmt(T.mDone, packDone(ym))}</strong><button class="icon" data-a="pmonth" data-v="1"${ym < ymNow() ? '' : ' disabled'} aria-label="›">›</button></div><div class="grid">${cells}</div>${V.notice ? `<p class="notice">${V.notice}</p>` : ''}${more}</main>`;
+}
+// プラン: 1年(おすすめ)・1か月・ずっと・買い切り(広告なし)。値段・期間・自動更新・解約・規約をここに全部書く(App Store の決まり 3.1.2)
+function shopView() {
+  const T = t(), q = V.plans || {}, dis = V.buying ? ' disabled' : '', has = q.y || q.m || q.life;
+  const plan = (id, name, sub, price, best) => (price ? `<button class="plan${best ? ' best' : ''}" data-a="plan" data-v="${id}"${dis}><span><b>${name}</b>${sub ? `<small>${sub}</small>` : ''}</span><em>${price}</em></button>` : '');
+  const trial = q.trial ? fmt(T.trial, q.trial) : '';
+  return `<main class="sub-view">${topBar(T.shop)}<div class="settings shop"><div class="shopcard${P.pass ? ' owned' : ''}"><strong>${T.pass_}</strong><ul class="perks">${T.passPerks.map(x => `<li>${x}</li>`).join('')}</ul>` +
+    (P.pass ? `<p class="bought">✓ ${T.active}</p>${V.sub ? `<button class="ghost2" data-a="manage">${T.manage}</button>` : ''}` : has ? plan('yearly', T.year, [trial, q.ym ? fmt(T.perM, q.ym) : ''].filter(Boolean).join(T.dot), q.y, true) + plan('monthly', T.month, '', q.m) + plan('lifetime', T.life, T.lifeSub, q.life) + (q.y || q.m ? `<p class="small">${T.autoR}</p>` : '') : `<p class="small">${T.none}</p>`) + `</div>` +
+    (P.premium ? '' : `<div class="shopcard">${plan('buy', T.premium, T.oneTime, V.price)}${plan('hints10', T.hintPack, '', V.hprice)}</div>`) + (V.notice ? `<p class="notice">${V.notice}</p>` : '') +
+    `<div class="links"><button data-a="restore"${dis}>${T.restore}</button><a href="#" data-a="open" data-v="terms">${T.terms}</a><a href="${CONFIG.privacyUrl}" data-a="open" data-v="privacy">${T.privacy}</a></div></div></main>`;
+}
 function calView() {
   const m = V.month || (V.month = new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate(), pad = m.getDay(), td = today();
   let cells = t().week.map(w => `<span class="wk">${w}</span>`).join('') + '<span></span>'.repeat(pad);
-  for (let d = 1; d <= days; d++) { const k = ymd(new Date(m.getFullYear(), m.getMonth(), d)); cells += `<span class="day${solved(k) ? ' done' : ''}${k === td ? ' today' : ''}">${d}</span>`; }
+  for (let d = 1; d <= days; d++) { const k = ymd(new Date(m.getFullYear(), m.getMonth(), d)); const cls = `day${solved(k) ? ' done' : P.past[k] ? ' late' : ''}${k === td ? ' today' : ''}`; cells += canPast(k) && cleared() >= 3 ? `<button class="${cls} open" data-a="past" data-v="${k}">${d}</button>` : `<span class="${cls}">${d}</span>`; }
   const head = P.lang === 'ja' ? `${m.getFullYear()}年${m.getMonth() + 1}月` : m.toLocaleDateString(t().loc, { year: 'numeric', month: 'long' });
-  return `<main class="sub-view">${topBar(t().cal)}<div class="calhead"><button class="icon" data-a="month" data-v="-1" aria-label="‹">‹</button><strong>${head}</strong><button class="icon" data-a="month" data-v="1" aria-label="›">›</button></div><div class="cal">${cells}</div><p class="streak">${t().streak(streak())}</p></main>`;
+  return `<main class="sub-view${V.sheet === 'arch' ? ' archopen' : ''}">${topBar(t().cal)}<div class="calhead"><button class="icon" data-a="month" data-v="-1" aria-label="‹">‹</button><strong>${head}</strong><button class="icon" data-a="month" data-v="1" aria-label="›">›</button></div><div class="cal">${cells}</div><p class="streak">${t().streak(streak())}</p>${V.sheet === 'arch' ? sheetView() : cleared() >= 3 ? `<p class="nsum">${t().calNote}</p>` : ''}</main>`;
 }
 function setView() {
   const T = t(), seg = (a, opts, cur) => `<div class="seg">` + opts.map(([v, l]) => `<button data-a="${a}" data-v="${v}" class="${String(cur) === v ? 'on' : ''}">${l}</button>`).join('') + `</div>`;
@@ -626,10 +681,13 @@ function fit() {
   b.style.setProperty('--s', s);
   while (s > 0.45 && (inner.offsetHeight > b.clientHeight + 0.5 || inner.scrollWidth > b.clientWidth + 0.5)) { s -= 0.05; b.style.setProperty('--s', s); }
 }
+// 下の帯の広告(バナー): 問題を解く画面・プラン・設定には出さない(誤タップと購入の邪魔を防ぐ)。画面が低い機種にも出さない
+const adView = () => Native.has() && !P.premium && innerHeight >= 660 && cleared() >= 3 && ['home', 'list', 'chap', 'cal', 'notes', 'pack'].includes(V.view);
 function render() {
   document.documentElement.lang = P.lang; document.documentElement.classList.toggle('large', !!P.large); document.title = t().doc;
-  const v = { home: homeView, play: playView, list: listView, chap: chapView, cal: calView, set: setView, notes: notesView }[V.view];
-  if ((V.view === 'play' ? V.sheet : null) !== lastSheet) { lastSheet = V.view === 'play' ? V.sheet : null; sheetAt = Date.now(); }   // シートが出た時刻
+  const v = { home: homeView, play: playView, list: listView, chap: chapView, cal: calView, set: setView, notes: notesView, pack: packView, shop: shopView }[V.view];
+  const bn = adView(); document.documentElement.classList.toggle('ad', bn); if (V.lastBn !== bn || V.lastView !== V.view) { V.lastBn = bn; V.lastView = V.view; Native.post('view', { name: V.view, banner: bn }); }
+  if ((V.view === 'play' || V.view === 'cal' ? V.sheet : null) !== lastSheet) { lastSheet = V.view === 'play' || V.view === 'cal' ? V.sheet : null; sheetAt = Date.now(); }   // シートが出た時刻
   document.getElementById('app').innerHTML = v(); fit();
 }
 let lastSheet = null, sheetAt = 0;
@@ -654,6 +712,9 @@ function win() {
   if (c.p.t === 'fill') c.sel = { c: c.p.ans[0], e: c.p.ans[1] };
   if (hsKey(c)) delete P.hs[hsKey(c)];
   if (c.mode === 'stage') { if (!P.stars[c.n]) P.stars[c.n] = c.tries === 0 ? 3 : c.tries === 1 ? 2 : 1; delete P.tries[c.n]; }   // 星は最初にクリアしたときの成績
+  if (c.mode === 'stage') delete P.skip[c.n];
+  if (c.mode === 'past' && !solved(c.date) && !P.past[c.date]) P.past[c.date] = Math.min(99, c.tries + 1) + (c.hinted ? 100 : 0);   // 連続記録には数えない
+  if (c.mode === 'pack' && !P.pk[c.n]) P.pk[c.n] = c.tries === 0 ? 3 : c.tries === 1 ? 2 : 1;
   if (c.mode === 'daily' && !solved(c.date)) { P.daily[c.date] = Math.min(99, c.tries + 1) + (c.hinted ? 100 : 0); P.dtry = { d: '', t: 0, h: false }; }
   if (c.mode === 'endless') { c.n++; if (c.n > P.best) P.best = c.n; }
   save(); bgmDuck(); tone([660, 880, 1320], 0.09); Native.post('haptic', { kind: 'success' }); const asked = Native.has() ? maybeAskReview(c) : false; Native.post('cleared', { mode: c.mode, review: asked });   // 評価を頼んだクリアでは全画面広告を出さない
@@ -672,6 +733,7 @@ function miss(msg, bad) {
   if (V.cur.mode === 'rank') { const c = V.cur; c.pen++; c.msg = (V.rk === 'blitz' ? t().penBlitz : t().penNote) + (/^(ja|zh)/.test(P.lang) ? '。' : '. ') + msg; if (V.rk === 'blitz' && blitzLeft() <= 0) { blitzEnd(); return; } c.bad = bad || null; c.err = true; c.tries++; tone([196], 0.16); Native.post('haptic', { kind: 'error' }); return; }
   const c = V.cur; c.tries++; c.msg = msg; c.bad = bad || null; c.err = true;
   if (c.mode === 'stage' && !P.stars[c.n]) P.tries[c.n] = Math.min(99, c.tries);
+  if (c.tries === 2 && !c.hinted && hintOk(c) && c.mode !== 'endless') c.msg += (/^(ja|zh)/.test(P.lang) ? '。' : '. ') + t().nudge;   // 2回まちがえたらヒントをすすめる
   if (c.mode === 'daily') P.dtry = { d: c.date, t: Math.min(99, c.tries), h: c.hinted };
   if (c.mode === 'endless') { c.over = true; V.sheet = 'over'; Native.post('over', { n: c.n }); }
   save(); tone([196], 0.16); Native.post('haptic', { kind: 'error' });
@@ -686,20 +748,34 @@ document.getElementById('app').addEventListener('click', ev => {
   if ((a === 'word' || a === 'unslot') && swallow) return;                                   // ドラッグを離した瞬間のクリックだけ無視する
   if (['word', 'unslot', 'emptyslot', 'decide', 'pick', 'opt', 'hint'].includes(a) && Date.now() < (V.readyAt || 0)) return;   // 問題の始めの0.5秒は効かない(「つぎへ」の二度押し対策)
   V.notice = '';
+  if (a === 'home' && V.view === 'shop' && V.shopFrom && V.shopFrom !== 'shop') { V.view = V.shopFrom; V.shopFrom = null; render(); return; }
   if (a === 'home') { V.view = 'home'; V.sheet = null; V.promo = false; rkRun(false); }
   else if (a === 'daily') start('daily', 0);
   else if (a === 'stages') { if (cleared() >= 300) { V.view = 'list'; render(); return; } const n = nextStage(); if (WEB() && n > CONFIG.webStageLimit) { start('stage', CONFIG.webStageLimit); V.sheet = 'getapp'; } else start('stage', n); }
-  else if (a === 'continue') { if (V.view === 'play' && c && c.mode === 'endless' && c.over && !c.contUsed) askReward('continue'); }
+  else if (a === 'pack') { V.ym = ymNow(); V.view = 'pack'; V.sheet = null; }
+  else if (a === 'pmonth') { const ym = ymShift(V.ym, Number(v)); if (ym >= PACK_FROM && ym <= ymNow()) V.ym = ym; }
+  else if (a === 'packgo') { if (Number(v.slice(8)) <= (WEB() ? 3 : packOpen(v.slice(0, 7)))) start('pack', v); }
+  else if (a === 'packopen') { if (P.premium && Native.has()) { if (P.tk.p === today()) { render(); return; } P.tk.p = today(); } askReward('pack', V.ym); }
+  else if (a === 'past') { if (P.pass || P.arch[v]) start('past', v); else { V.archDate = v; V.sheet = 'arch'; } }
+  else if (a === 'archgo') { if (P.premium && Native.has()) { if (P.tk.a === today()) { render(); return; } P.tk.a = today(); } askReward('arch', V.archDate); }
+  else if (a === 'tocal') { Native.post('breakpoint'); const [y, m] = c.date.split('-').map(Number); V.month = new Date(y, m - 1, 1); V.view = 'cal'; V.sheet = null; }
+  else if (a === 'star3') askReward('star', c.n);
+  else if (a === 'skip') { if (canSkip(c)) askReward('skip', c.n); }
+  else if (a === 'more30') askReward('time');
+  else if (a === 'shop') { V.shopFrom = V.view; V.view = 'shop'; V.sheet = V.shopFrom === 'play' ? V.sheet : null; Native.post('plans'); }
+  else if (a === 'plan') { if (!V.buying) { V.buying = true; Native.post('purchase', v === 'buy' ? {} : { id: v }); } }
+  else if (a === 'manage') Native.post('manage');
+  else if (a === 'continue') { if (V.view === 'play' && c && c.mode === 'endless' && c.over && c.contUsed < 3) askReward('continue'); }
   else if (a === 'stage') { const n = Number(v); if (WEB() && n > CONFIG.webStageLimit) { start('stage', CONFIG.webStageLimit); V.sheet = 'getapp'; } else start('stage', n); }
-  else if (a === 'endless') start('endless', 0);
+  else if (a === 'endless') { if (V.view === 'play' && V.sheet === 'over') Native.post('breakpoint'); start('endless', 0); }
   else if (a === 'rank') { start('rank', 0); V.sheet = 'rankintro'; rkRun(false); RK.acc = 0; }
-  else if (a === 'rankgo') { V.rk = v === 'blitz' ? 'blitz' : 'ten'; start('rank', 0); V.sheet = null; RK.acc = 0; RK.from = 0; rkRun(true); V.readyAt = Date.now() + 300; }
+  else if (a === 'rankgo') { V.rk = v === 'blitz' ? 'blitz' : 'ten'; start('rank', 0); V.sheet = null; RK.acc = 0; RK.from = 0; RK.bonus = 0; rkRun(true); V.readyAt = Date.now() + 300; }
   else if (a === 'rankagain') { Native.post('breakpoint'); start('rank', 0); V.sheet = 'rankintro'; RK.acc = 0; }
   else if (a === 'rankshare') { const r = c.result, text = V.rk === 'blitz' ? t().blitzShare(r.n) : t().rankShare(t().grades[r.g], fmtTime(r.sec)), full = CONFIG.shareUrl ? text + '\n' + CONFIG.shareUrl : text;
     if (!Native.post('share', { text: full })) { if (navigator.share) navigator.share({ text: full }).catch(() => {}); else { try { navigator.clipboard.writeText(full).then(() => { V.copied = true; render(); }, () => {}); } catch (e) {} } } }
   else if (a === 'list') V.view = 'list';
   else if (a === 'chap') { V.chap = Number(v); V.view = 'chap'; }
-  else if (a === 'cal') { V.month = null; V.view = 'cal'; }
+  else if (a === 'cal') { V.sheet = null; V.month = null; V.view = 'cal'; }
   else if (a === 'notes') { V.view = 'notes'; V.npage = Math.floor(Math.max(0, NOTE_KEYS.indexOf(P.notes[P.notes.length - 1])) / notesPer()); }
   else if (a === 'npage') V.npage = (V.npage | 0) + Number(v);
   else if (a === 'month') V.month = new Date(V.month.getFullYear(), V.month.getMonth() + Number(v), 1);
@@ -719,7 +795,7 @@ document.getElementById('app').addEventListener('click', ev => {
   else if (a === 'repair') askReward('streak');
   else if (a === 'closesheet') V.sheet = null;
   else if (a === 'gethint') askReward('hint');
-  else if (a === 'next') { V.promo = false; sfx('next'); Native.post('breakpoint'); if (c.mode === 'stage') { const n = Math.min(300, c.n + 1); if (WEB() && n > CONFIG.webStageLimit) V.sheet = 'getapp'; else start('stage', n); } else { const n = c.n, used = c.contUsed; start('endless', n); V.cur.contUsed = used; } }
+  else if (a === 'next') { V.promo = false; sfx('next'); Native.post('breakpoint'); if (c.mode === 'stage') { const n = Math.min(300, c.n + 1); if (WEB() && n > CONFIG.webStageLimit) V.sheet = 'getapp'; else start('stage', n); } else if (c.mode === 'pack') { const ym = c.n.slice(0, 7), i = Number(c.n.slice(8)) + 1; if (i <= (WEB() ? 3 : packOpen(ym))) start('pack', ym + '-' + i); else { V.ym = ym; V.view = 'pack'; V.sheet = null; } } else { const n = c.n, used = c.contUsed; start('endless', n); V.cur.contUsed = used; } }
   else if (a === 'share') {
     const p = c.p, eq = p.eqs[0], n = c.tries + 1, sq = '🟥'.repeat(Math.min(4, n - 1)) + '🟩';
     const text = t().shareText(dailyNo(c.date), `${eqText(eq[0], eq[2])} = ${eq[1]}`, sq, n, c.hinted, streak());

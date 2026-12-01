@@ -8,11 +8,12 @@ import AVFoundation
 // 広告(AdMob・UMP・ATT)は Ads.swift。
 //
 // Web → ネイティブ: window.webkit.messageHandlers.native.postMessage({type: ...})
-//   share {text} / haptic {kind} / rewarded {for: hint|continue|streak} / cleared {mode, review} / breakpoint / over {n}
-//   purchase {id?: 'hints10'} / hintsDone {tx} / restore / review / writeReview / open {what: privacy|contact} / privacyOptions / save {data}
+//   share {text} / haptic {kind} / rewarded {for: hint|continue|streak|star|skip|arch|pack|time} / cleared {mode, review} / breakpoint / over {n}
+//   view {name, banner} 今の画面(バナーを出すか) / plans 値段をもう一度ほしい / manage サブスクの管理
+//   purchase {id?: 'hints10'|'monthly'|'yearly'|'lifetime'} / hintsDone {tx} / restore / review / writeReview / open {what: privacy|contact|terms} / privacyOptions / save {data}
 // ネイティブ → Web: window.onNative({...})
 //   {type:'rewarded', ok:Bool, reason?:'noad'}  ← rewarded には必ず返事をする(返さないとWeb側が20秒待つ)
-//   {type:'premium', on:Bool} / {type:'product', price:String, hintsPrice:String} / {type:'purchaseEnd', pending?:true} / {type:'restoreNone'}
+//   {type:'premium', on:Bool, pass:Bool, sub:Bool} / {type:'product', price, hintsPrice, plans:{y,ym,m,life,trial}} / {type:'banner', h:Number} / {type:'purchaseEnd', pending?:true} / {type:'restoreNone'}
 //   {type:'hints', n:10, tx:String} ヒント10個が買えた(Web は足したら hintsDone {tx} を返す。同じ tx は二重に足さない)
 //   {type:'pause'} 広告を出す直前 / {type:'resume', interstitial?:true} 広告を閉じたあと(全画面広告なら interstitial:true)
 //   rewarded への返事は1回の依頼につき1回だけ / {type:'privacyOptions', on:Bool}
@@ -20,6 +21,12 @@ import AVFoundation
 enum Config {
     static let premiumProductID = "com.koshin.zentei.premium"   // TODO: App Store Connect の App内課金ID に合わせる
     static let hintsProductID = "com.koshin.zentei.hints10"      // 消耗型「ヒント10個」(¥160)
+    // 前提パス(2026-12)。App Store Connect に商品を作るまでは、アプリに出ない
+    static let monthlyProductID = "com.koshin.zentei.pass.monthly"     // 自動更新 1か月
+    static let yearlyProductID = "com.koshin.zentei.pass.yearly"       // 自動更新 1年(7日間無料)
+    static let lifetimeProductID = "com.koshin.zentei.pass.lifetime"   // 非消耗型「ずっと使える前提パス」
+    static let allProductIDs = [premiumProductID, hintsProductID, monthlyProductID, yearlyProductID, lifetimeProductID]
+    static let termsURL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"   // Apple の標準使用許諾契約
     static let appStoreID = "6840276053"                        // App Store Connect のアプリ ID(「1+1=4 前提パズル」)
     static let privacyURL = "https://koshinstudio.com/zentei/privacy/"   // web/app.js の CONFIG と同じもの
     static let contactURL = "https://koshinstudio.com/zentei/contact/"
@@ -89,6 +96,9 @@ struct GameView: UIViewRepresentable {
         private var pageReady = false
         private let defaults = UserDefaults.standard
         private var adReady = false
+        private var leftAt: Date?
+        private var viewName = "home"
+        private var bannerWanted = false
         // 前回の全画面広告の時刻は保存しておく(起動し直してすぐに出さない)
         private var lastFullscreenAd: Date {
             get { UserDefaults.standard.object(forKey: "lastFullscreenAd") as? Date ?? .distantPast }
@@ -98,24 +108,62 @@ struct GameView: UIViewRepresentable {
 
         override init() {
             super.init()
-            store.onChange = { [weak self] premium in self?.send("{type:'premium',on:\(premium)}") }
+            store.onChange = { [weak self] in self?.sendPremium() }
+            ads.onBanner = { [weak self] h in self?.send("{type:'banner',h:\(Int(h.rounded(.up)))}") }
             store.onHints = { [weak self] tx in self?.send("{type:'hints',n:10,tx:\(jsString(tx))}") }
             // 広告が画面をおおう間は Web を止める(BGM・二度押し)。resume は閉じたときと表示に失敗したときの両方で届く
             ads.onPresent = { [weak self] in self?.send("{type:'pause'}") }
             ads.onDismiss = { [weak self] interstitial in self?.send(interstitial ? "{type:'resume',interstitial:true}" : "{type:'resume'}") }
             // 前面に戻ったら、始められていなかった広告をやり直し、期限切れを読み直す
+            NotificationCenter.default.addObserver(self, selector: #selector(appDidEnterBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
             NotificationCenter.default.addObserver(self, selector: #selector(appDidBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
         }
 
-        @objc private func appDidBecomeActive() { startAds() }
+        @objc private func appDidBecomeActive() {
+            startAds()
+            showAppOpenIfDue()
+            guard pageReady else { return }
+            // サブスクの期限切れ・別の端末での購入を反映する
+            Task {
+                let before = (store.isPremium, store.isPass)
+                await store.refresh()
+                if before != (store.isPremium, store.isPass) { sendPremium() }
+            }
+        }
+        @objc private func appDidEnterBackground() { leftAt = Date() }
+
+        /// 戻ってきたときの広告。10分以上離れていて、ホームにいて、15問より多く解いた人に、4時間に1回まで。問題の途中では出さない
+        private func showAppOpenIfDue() {
+            let now = Date()
+            guard let left = leftAt, now.timeIntervalSince(left) > 600, viewName == "home", !store.isPremium,
+                  defaults.integer(forKey: "totalClears") > 15,
+                  now.timeIntervalSince(lastFullscreenAd) > 120,
+                  now.timeIntervalSince(defaults.object(forKey: "lastAppOpenAd") as? Date ?? .distantPast) > 4 * 3600 else { return }
+            leftAt = nil
+            guard ads.showAppOpen() else { return }
+            defaults.set(now, forKey: "lastAppOpenAd")
+            lastFullscreenAd = now
+        }
+
+        private func sendPremium() {
+            if store.isPremium { ads.removeBanner() }
+            send("{type:'premium',on:\(store.isPremium),pass:\(store.isPass),sub:\(store.isSubscription)}")
+        }
 
         /// 広告の準備(同意 → ATT → SDK 開始)。買い切りの人には何もしない。何度呼んでもよい
+        /// 最初の3問を解くまでは始めない(遊ぶ前に許可を聞かない。どのみち広告は出ない)。動画を頼まれたら、その場で始める
         private func startAds() {
-            guard pageReady, !store.isPremium else { return }
+            guard pageReady, !store.isPremium, defaults.integer(forKey: "totalClears") >= 3 else { return }
             Task {
                 await ads.start()
+                updateBanner()
                 if ads.privacyOptionsRequired { send("{type:'privacyOptions',on:true}") }
             }
+        }
+
+        private func updateBanner() {
+            guard let web = web else { return }
+            ads.setBanner(bannerWanted && !store.isPremium, in: web)
         }
 
         private func send(_ js: String) {
@@ -127,9 +175,8 @@ struct GameView: UIViewRepresentable {
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             Task {
                 await store.refresh()
-                send("{type:'premium',on:\(store.isPremium)}")
-                let price = await store.displayPrice() ?? "", hintsPrice = await store.hintsPrice() ?? ""
-                if !price.isEmpty || !hintsPrice.isEmpty { send("{type:'product',price:\(jsString(price)),hintsPrice:\(jsString(hintsPrice))}") }
+                sendPremium()
+                send(await store.productMessage())
                 store.flushHints()   // 前回受け取り損ねたヒント購入を渡す
                 pageReady = true
                 startAds()
@@ -178,19 +225,20 @@ struct GameView: UIViewRepresentable {
 
             case "cleared":
                 // 全画面広告を出す「権利」だけ決める。出すのは次の区切り(breakpoint = 「つぎへ」を押したとき)。
-                // premium・今日の1問・評価を頼んだクリアでは出さない。最初の10問は出さず、5問に1回。
+                // premium・今日の1問・評価を頼んだクリアでは出さない。最初の8問は出さず、3問に1回。
                 guard !store.isPremium, (body["mode"] as? String) != "daily" else { return }
                 let total = defaults.integer(forKey: "totalClears") + 1
                 let since = defaults.integer(forKey: "clearsSinceAd") + 1
                 defaults.set(total, forKey: "totalClears"); defaults.set(since, forKey: "clearsSinceAd")
                 if (body["review"] as? Bool) == true { adReady = false; return }
-                adReady = total > 10 && since >= 5
+                adReady = total > 8 && since >= 3
+                if total == 3 { startAds() }
 
             case "breakpoint":
                 // 「つぎへ」を押した瞬間。作業の途中ではなく区切りで出す(AdMob の禁止事項「予期しない表示」を避ける)
                 let now = Date()
                 guard adReady, !store.isPremium,
-                      now.timeIntervalSince(lastFullscreenAd) > 90,
+                      now.timeIntervalSince(lastFullscreenAd) > 75,
                       now.timeIntervalSince(lastRewardedAd) > 60 else { return }
                 // 読み込めていなければ adReady を残し、次の区切りで出す。pause / resume は Ads が送る
                 guard ads.showInterstitial() else { return }
@@ -201,10 +249,21 @@ struct GameView: UIViewRepresentable {
             case "over":
                 break   // エンドレスの終わり。全画面広告を「終わったとき」にまとめる場合はここで出す(オーナーの判断)
 
+            case "view":
+                viewName = body["name"] as? String ?? ""
+                bannerWanted = body["banner"] as? Bool ?? false
+                updateBanner()
+
+            case "plans":
+                Task { send(await store.productMessage()) }
+
+            case "manage":
+                if let scene = web?.window?.windowScene { Task { try? await AppStore.showManageSubscriptions(in: scene) } }
+
             case "purchase":
                 if (body["id"] as? String) == "hints10" {
                     Task {
-                        switch await store.buyHints() {
+                        switch await store.purchase(Config.hintsProductID) {
                         case .restoredOrPurchased: break                                   // {type:'hints'} が届く
                         case .pending: send("{type:'purchaseEnd',pending:true}")
                         default: send("{type:'purchaseEnd'}")
@@ -212,10 +271,11 @@ struct GameView: UIViewRepresentable {
                     }
                     return
                 }
+                let ids = ["monthly": Config.monthlyProductID, "yearly": Config.yearlyProductID, "lifetime": Config.lifetimeProductID]
+                let id = ids[body["id"] as? String ?? ""] ?? Config.premiumProductID
                 Task {
-                    let result = await store.purchase()
-                    switch result {
-                    case .restoredOrPurchased: send("{type:'premium',on:true}")
+                    switch await store.purchase(id) {
+                    case .restoredOrPurchased: sendPremium()
                     case .pending: send("{type:'purchaseEnd',pending:true}")   // 承認待ち(ファミリー共有の承認など)。承認されたら Transaction.updates で premium が届く
                     default: send("{type:'purchaseEnd'}")
                     }
@@ -229,7 +289,7 @@ struct GameView: UIViewRepresentable {
             case "restore":
                 Task {
                     let ok = await store.restore()
-                    if store.isPremium { send("{type:'premium',on:true}") } else if ok { send("{type:'restoreNone'}") } else { send("{type:'purchaseEnd'}") }   // サインインを取り消したときは何も言わない
+                    if store.isPremium { sendPremium() } else if ok { send("{type:'restoreNone'}") } else { send("{type:'purchaseEnd'}") }   // サインインを取り消したときは何も言わない
                 }
 
             case "review":
@@ -247,7 +307,7 @@ struct GameView: UIViewRepresentable {
 
             case "open":
                 let what = body["what"] as? String
-                let s = what == "privacy" ? Config.privacyURL : what == "contact" ? Config.contactURL : nil
+                let s = what == "privacy" ? Config.privacyURL : what == "contact" ? Config.contactURL : what == "terms" ? Config.termsURL : nil
                 if let s = s, let url = URL(string: s) { openSafari(url) }
 
             case "privacyOptions":
@@ -266,56 +326,94 @@ func jsString(_ s: String) -> String {
     return String(a.dropFirst().dropLast())
 }
 
-// MARK: - 買い切り「広告なし＋ヒント使い放題」(StoreKit 2、非消耗型)
+// MARK: - 課金(StoreKit 2)
+// 買い切り「広告なし＋ヒント使い放題」/ 前提パス(1年・1か月の自動更新、ずっと使える買い切り)/ ヒント10個(消耗型)
 @MainActor
 final class Store {
     enum Result { case restoredOrPurchased, cancelled, pending, failed }
+    /// 広告なし・ヒント使い放題(買い切りか、前提パスを持っている)
     private(set) var isPremium = false
-    var onChange: ((Bool) -> Void)?
-    private var product: Product?
+    /// 前提パス(自動更新の期間中か、ずっと使える買い切り)
+    private(set) var isPass = false
+    /// 前提パスが自動更新のもの(「プランを管理」を出す)
+    private(set) var isSubscription = false
+    var onChange: (() -> Void)?
+    private var products: [String: Product] = [:]
     private var buying = false
     private var updates: Task<Void, Never>?
 
     /// ヒント10個(消耗型)。Web に渡して「足した」と返事が来るまで finish しない
     var onHints: ((String) -> Void)?
-    private var hintsProduct: Product?
     private var pendingHints: [String: StoreKit.Transaction] = [:]
 
     init() {
-        // 返金・家族共有の取り消し・別の端末での購入・承認待ちだった購入を拾う
+        // 更新・返金・家族共有の取り消し・別の端末での購入・承認待ちだった購入を拾う
         updates = Task { [weak self] in
             for await update in StoreKit.Transaction.updates {
                 if case .verified(let t) = update, t.productID == Config.hintsProductID { self?.deliver(t); continue }
                 if case .verified(let t) = update { await t.finish() }
                 await self?.refresh()
-                if let self = self { self.onChange?(self.isPremium) }
+                self?.onChange?()
             }
         }
     }
 
     func refresh() async {
-        var owned = false
+        var owned = false, life = false, sub = false
         for await entitlement in StoreKit.Transaction.currentEntitlements {
-            if case .verified(let t) = entitlement, t.productID == Config.premiumProductID, t.revocationDate == nil { owned = true }
+            guard case .verified(let t) = entitlement, t.revocationDate == nil else { continue }
+            switch t.productID {
+            case Config.premiumProductID: owned = true
+            case Config.lifetimeProductID: life = true
+            case Config.monthlyProductID, Config.yearlyProductID: sub = true
+            default: break
+            }
         }
-        isPremium = owned
+        isPass = life || sub
+        isSubscription = sub
+        isPremium = owned || isPass
     }
 
-    func hintsPrice() async -> String? {
-        if hintsProduct == nil { hintsProduct = try? await Product.products(for: [Config.hintsProductID]).first }
-        return hintsProduct?.displayPrice
+    /// 商品の情報。まだ App Store Connect に無い商品は入らない(Web はその商品を出さない)
+    func load() async {
+        guard products.count < Config.allProductIDs.count else { return }
+        for p in (try? await Product.products(for: Config.allProductIDs)) ?? [] { products[p.id] = p }
     }
 
-    func buyHints() async -> Result {
+    private func price(_ id: String) -> String { products[id]?.displayPrice ?? "" }
+
+    /// Web に渡す値段の一覧(JS のオブジェクト)
+    func productMessage() async -> String {
+        await load()
+        var perMonth = "", trial = 0
+        if let y = products[Config.yearlyProductID] {
+            perMonth = (y.price / 12).formatted(y.priceFormatStyle)
+            // 無料期間は、まだ使っていない人にだけ見せる
+            if let sub = y.subscription, let offer = sub.introductoryOffer, offer.paymentMode == .freeTrial, await sub.isEligibleForIntroOffer {
+                switch offer.period.unit {
+                case .day: trial = offer.period.value
+                case .week: trial = offer.period.value * 7
+                case .month: trial = offer.period.value * 30
+                default: trial = 0
+                }
+            }
+        }
+        return "{type:'product',price:\(jsString(price(Config.premiumProductID))),hintsPrice:\(jsString(price(Config.hintsProductID)))," +
+            "plans:{y:\(jsString(price(Config.yearlyProductID))),ym:\(jsString(perMonth)),m:\(jsString(price(Config.monthlyProductID))),life:\(jsString(price(Config.lifetimeProductID))),trial:\(trial)}}"
+    }
+
+    func purchase(_ id: String) async -> Result {
         guard !buying else { return .failed }
         buying = true; defer { buying = false }
-        if hintsProduct == nil { _ = await hintsPrice() }
-        guard let product = hintsProduct else { return .failed }
+        if products[id] == nil { await load() }
+        guard let product = products[id] else { return .failed }
         do {
             switch try await product.purchase() {
             case .success(let verification):
                 guard case .verified(let t) = verification else { return .failed }
-                deliver(t); return .restoredOrPurchased
+                if id == Config.hintsProductID { deliver(t); return .restoredOrPurchased }
+                await t.finish(); await refresh()
+                return isPremium ? .restoredOrPurchased : .failed
             case .pending: return .pending
             case .userCancelled: return .cancelled
             @unknown default: return .failed
@@ -340,29 +438,6 @@ final class Store {
 
     func finishHints(_ id: String) async {
         if let t = pendingHints.removeValue(forKey: id) { await t.finish() }
-    }
-
-    func displayPrice() async -> String? {
-        if product == nil { product = try? await Product.products(for: [Config.premiumProductID]).first }
-        return product?.displayPrice
-    }
-
-    func purchase() async -> Result {
-        guard !buying else { return .failed }
-        buying = true; defer { buying = false }
-        if product == nil { _ = await displayPrice() }
-        guard let product = product else { return .failed }
-        do {
-            switch try await product.purchase() {
-            case .success(let verification):
-                guard case .verified(let t) = verification else { return .failed }
-                await t.finish(); await refresh()
-                return isPremium ? .restoredOrPurchased : .failed
-            case .pending: return .pending
-            case .userCancelled: return .cancelled
-            @unknown default: return .failed
-            }
-        } catch { return .failed }
     }
 
     /// 復元。サインインの取り消し・失敗なら false

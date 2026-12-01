@@ -10,7 +10,7 @@ import UserMessagingPlatform
 /// - 読み込んだ広告は1時間で期限が切れるので、50分たったものは捨てて読み直す
 /// 広告ユニット ID は project.yml のビルド設定(ADMOB_*)から Info.plist 経由で読む。未設定なら Google のテスト用 ID
 @MainActor
-final class Ads: NSObject, FullScreenContentDelegate {
+final class Ads: NSObject, FullScreenContentDelegate, BannerViewDelegate {
     enum RewardOutcome { case earned, closed, noAd }
 
     /// 広告の表示が始まる / 閉じた ことを Web に伝える(Coordinator が設定する)
@@ -30,7 +30,11 @@ final class Ads: NSObject, FullScreenContentDelegate {
     private var rewardedRetries = 0
     static let adLifetime: TimeInterval = 50 * 60
 
-    private enum Showing { case none, rewarded, interstitial }
+    private var appOpen: AppOpenAd?
+    private var appOpenAt = Date.distantPast
+    private var loadingAppOpen = false
+
+    private enum Showing { case none, rewarded, interstitial, appOpen }
     private var showing = Showing.none
     var isShowing: Bool { showing != .none }
     private var earned = false
@@ -41,12 +45,19 @@ final class Ads: NSObject, FullScreenContentDelegate {
         return test
     }
     private var rewardedUnit: String { Self.unit("ADMOB_REWARDED_UNIT_ID", test: "ca-app-pub-3940256099942544/1712485313") }
+    /// バナーと起動時の広告は、ID が入っているときだけ使う(空なら出さない。テスト用 ID には落とさない)
+    private static func optionalUnit(_ key: String) -> String? {
+        guard let v = Bundle.main.object(forInfoDictionaryKey: key) as? String, v.hasPrefix("ca-app-pub-") else { return nil }
+        return v
+    }
+    private var bannerUnit: String? { Self.optionalUnit("ADMOB_BANNER_UNIT_ID") }
+    private var appOpenUnit: String? { Self.optionalUnit("ADMOB_APPOPEN_UNIT_ID") }
     private var interstitialUnit: String { Self.unit("ADMOB_INTERSTITIAL_UNIT_ID", test: "ca-app-pub-3940256099942544/4411468910") }
 
     /// 何度呼んでもよい。開始済みなら、期限切れを捨てて足りない広告を読み込むだけ
     func start() async {
         guard !starting else { return }
-        if started { dropExpired(); await loadRewarded(); await loadInterstitial(); return }
+        if started { dropExpired(); await loadRewarded(); await loadInterstitial(); await loadAppOpen(); return }
         starting = true
         defer { starting = false }
         await requestConsent()
@@ -58,6 +69,7 @@ final class Ads: NSObject, FullScreenContentDelegate {
         started = true
         await loadRewarded()
         await loadInterstitial()
+        await loadAppOpen()
     }
 
     // MARK: 同意・ATT
@@ -95,6 +107,7 @@ final class Ads: NSObject, FullScreenContentDelegate {
     private func dropExpired() {
         guard showing == .none else { return }
         if rewarded != nil, Date().timeIntervalSince(rewardedAt) > Self.adLifetime { rewarded = nil }
+        if appOpen != nil, Date().timeIntervalSince(appOpenAt) > 3.5 * 3600 { appOpen = nil }   // 起動時の広告の期限は4時間
         if interstitial != nil, Date().timeIntervalSince(interstitialAt) > Self.adLifetime { interstitial = nil }
     }
 
@@ -130,10 +143,88 @@ final class Ads: NSObject, FullScreenContentDelegate {
         interstitialAt = Date()
     }
 
+    func loadAppOpen() async {
+        guard started, appOpen == nil, !loadingAppOpen, let unit = appOpenUnit else { return }
+        loadingAppOpen = true
+        defer { loadingAppOpen = false }
+        let ad: AppOpenAd? = await withCheckedContinuation { c in
+            AppOpenAd.load(with: unit, request: Request()) { ad, _ in c.resume(returning: ad) }
+        }
+        ad?.fullScreenContentDelegate = self
+        appOpen = ad
+        appOpenAt = Date()
+    }
+
     // MARK: 表示
+
+    /// アプリに戻ってきたときの広告(App Open)。読み込めていて出せたら true
+    func showAppOpen() -> Bool {
+        guard started, showing == .none else { return false }
+        dropExpired()
+        guard let ad = appOpen, let vc = Self.topViewController() else { return false }
+        showing = .appOpen
+        ad.present(from: vc)
+        return true
+    }
+
+    // MARK: 下の帯(バナー)
+
+    /// 帯の高さが変わった(0 = 消えた)。Web はその分だけ下をあける
+    var onBanner: ((CGFloat) -> Void)?
+    private var banner: BannerView?
+    private var bannerLoaded = false
+    private var bannerWanted = false
+
+    /// 画面の下に帯を出す / 隠す。親(WebView)の上に重ねる。隠すときも作り直さない(読み込みのむだを防ぐ)
+    func setBanner(_ on: Bool, in host: UIView) {
+        bannerWanted = on
+        guard started, let unit = bannerUnit else { return }
+        if on, banner == nil {
+            let v = BannerView(adSize: currentOrientationAnchoredAdaptiveBanner(width: host.bounds.width))
+            v.adUnitID = unit
+            v.rootViewController = host.window?.rootViewController
+            v.delegate = self
+            v.translatesAutoresizingMaskIntoConstraints = false
+            v.isHidden = true
+            host.addSubview(v)
+            NSLayoutConstraint.activate([
+                v.centerXAnchor.constraint(equalTo: host.centerXAnchor),
+                v.bottomAnchor.constraint(equalTo: host.safeAreaLayoutGuide.bottomAnchor),
+            ])
+            banner = v
+            v.load(Request())
+        }
+        refreshBanner()
+    }
+
+    /// 買い切り・プランを買ったとき: 帯を外す
+    func removeBanner() {
+        banner?.removeFromSuperview()
+        banner = nil
+        bannerLoaded = false
+        onBanner?(0)
+    }
+
+    private func refreshBanner() {
+        guard let banner else { return }
+        banner.isHidden = !(bannerWanted && bannerLoaded)
+        onBanner?(bannerLoaded ? banner.bounds.height : 0)
+    }
+
+    nonisolated func bannerViewDidReceiveAd(_ bannerView: BannerView) {
+        Task { @MainActor in
+            self.bannerLoaded = true
+            self.banner?.layoutIfNeeded()
+            self.refreshBanner()
+        }
+    }
+    nonisolated func bannerView(_ bannerView: BannerView, didFailToReceiveAdWithError error: Error) {
+        Task { @MainActor in self.refreshBanner() }   // SDK が自動で読み直す。前に出た広告があれば、そのまま
+    }
 
     /// リワード広告。読み込めていなければ最大6秒だけ読み込みを待ち、だめなら .noAd
     func showRewarded() async -> RewardOutcome {
+        if !started { await start() }   // 最初の3問の間に頼まれたとき
         guard started, showing == .none else { return .noAd }
         dropExpired()
         if rewarded == nil {
@@ -190,6 +281,10 @@ final class Ads: NSObject, FullScreenContentDelegate {
             rewardDone = nil
             done?(failed ? .noAd : earned ? .earned : .closed)
             await loadRewarded()
+        case .appOpen:
+            appOpen = nil
+            onDismiss?(false)
+            await loadAppOpen()
         case .none:
             break
         }

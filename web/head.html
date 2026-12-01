@@ -211,6 +211,22 @@ html[lang=es] .mid span,html[lang=pt] .mid span{font-size:.86rem}
   button:active:not(:disabled){transform:scale(.97)}
 }
 .op{font-family:system-ui,-apple-system,'Hiragino Sans',sans-serif;font-weight:800;font-size:.9em}
+/* ---- プラン・今月の30問・バナー(2026-12) ---- */
+html.ad main{padding-bottom:calc(12px + var(--ad,0px) + env(safe-area-inset-bottom))}
+.three.four{grid-template-columns:1fr 1fr} .three.four .mid{min-height:62px}
+@media (max-height:700px){.three.four .mid{min-height:50px;padding:3px 4px}.home .menu{gap:8px}.big.cont{min-height:84px}.tcard{min-height:64px;padding:6px 14px}}
+.hintb.nudge{border-color:var(--red);border-width:2.5px;color:var(--red)}
+.promo.skip{min-height:30px;flex:none}
+.plan{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:54px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:6px 14px;margin:6px 0 0;text-align:left}
+.plan.best{border:2.5px solid var(--red)} .plan b{display:block;font-size:1rem} .plan small{display:block;font-size:.78rem;color:var(--soft);font-weight:700} .plan em{font-style:normal;font-weight:800;font-size:1.05rem;white-space:nowrap}
+.shop .shopcard .small{margin:8px 0 0;font-weight:500} .shop .shopcard .ghost2{width:100%}
+.foot button{flex:1 1 auto} html[lang=ja] .foot button{white-space:nowrap}
+@media (max-height:700px){.archopen .cal,.archopen .streak{display:none}}   /* 低い画面では、シートの間だけ暦をしまう */
+@media (max-height:700px){.settings:not(.shop) .shopcard .perks,.settings:not(.shop) .shopcard .once{display:none}.settings:not(.shop) .shopcard{padding:8px 12px}.settings:not(.shop) .shopcard .row{margin-top:6px}.settings label{margin:4px 0 3px}}   /* 低い画面の設定は1画面に(中身の説明はプランの画面に) */
+@media (max-width:340px){.settings .shopcard .row .go,.settings .shopcard .row .ghost2{flex:1 1 0;min-width:0;padding:0 4px;font-size:.8rem;white-space:normal;line-height:1.1}}
+.packb{flex:none} .day.late{border:2px dashed var(--red);color:var(--red);font-weight:800}
+button.day{padding:0;background:var(--card);border:1.5px solid var(--line)}
+@media (prefers-reduced-motion:no-preference){.hintb.nudge{animation:nudge 1.2s ease-in-out 3}@keyframes nudge{50%{transform:scale(1.06)}}}
 </style>
 </head>
 <body>

@@ -31,6 +31,9 @@ console.log('stages', Date.now() - t0, 'ms', JSON.stringify(st));
 console.log('fill: 式1本で決まる', (st.oneEq / st.fillN * 100).toFixed(1) + '%', ' 1本目だけで決まる', (st.firstEq / st.fillN * 100).toFixed(1) + '%');
 t0 = Date.now(); for (let d = 0; d < 730; d++) check(daily(new Date(Date.UTC(2026, 10, 21) + d * 864e5).toISOString().slice(0, 10)), 'd' + d);
 console.log('daily', Date.now() - t0, 'ms');
+t0 = Date.now(); let mm = 0; for (let m = 0; m < 24; m++) { const ym = `${2026 + Math.floor((11 + m) / 12)}-${String((11 + m) % 12 + 1).padStart(2, '0')}`; for (let i = 0; i < 30; i++) { const a = Date.now(); check(C.monthly(ym, i), ym + '#' + i); mm = Math.max(mm, Date.now() - a);
+  for (let k = 1; k <= 4 && k <= i; k++) if (C.semKey(C.monthly(ym, i)) === C.semKey(C.monthly(ym, i - k)) || C.eqOverlap(C.monthly(ym, i), C.monthly(ym, i - k))) fail('month near dup', ym + '#' + i); } }
+console.log('monthly', Date.now() - t0, 'ms, max', mm);
 t0 = Date.now(); let mx = 0; for (let k = 0; k < 3000; k++) { const a = Date.now(); check(endless(k % 40), 'e' + k); mx = Math.max(mx, Date.now() - a); }
 console.log('endless', Date.now() - t0, 'ms, max', mx, 'ms/問  nan placements', st.nan, ' bad', bad);
 if (mx > 300) fail('endless too slow ' + mx + 'ms', 'perf');
@@ -58,7 +61,7 @@ for (const [e, r, want, o] of HAND) { const got = calc(e, r, o).v; if (got !== w
 // 指紋: 公開後に問題の中身が変わっていないか。変えるつもりで変えたときだけ tests/fingerprint.json を作り直す(node web/test.js --update)
 const crypto = require('crypto'), fs = require('fs'), fp = require('path').join(__dirname, '../tests/fingerprint.json');
 const hash = x => crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 16);
-const now = { stages: hash(Array.from({ length: 300 }, (_, i) => stage(i + 1))), daily: hash(Array.from({ length: 1100 }, (_, d) => daily(new Date(Date.UTC(2026, 10, 1) + d * 864e5).toISOString().slice(0, 10)))) };
+const now = { stages: hash(Array.from({ length: 300 }, (_, i) => stage(i + 1))), daily: hash(Array.from({ length: 1100 }, (_, d) => daily(new Date(Date.UTC(2026, 10, 1) + d * 864e5).toISOString().slice(0, 10)))), monthly: hash(['2026-12', '2027-01', '2027-06'].map(ym => Array.from({ length: 30 }, (_, i) => C.monthly(ym, i)))) };
 if (process.argv.includes('--update')) { fs.writeFileSync(fp, JSON.stringify(now, null, 2) + '\n'); console.log('fingerprint updated', now); }
 else { const old = JSON.parse(fs.readFileSync(fp, 'utf8')); for (const k of Object.keys(now)) if (old[k] !== now[k]) fail(`fingerprint ${k} changed (${old[k]} -> ${now[k]}). 公開済みの問題が変わる。意図した変更なら --update`, 'fp'); }
 console.log(bad ? `NG ${bad}件` : 'OK'); process.exit(bad ? 1 : 0);
